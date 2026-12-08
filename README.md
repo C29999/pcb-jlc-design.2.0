@@ -6,6 +6,8 @@
 
 PCB-JLC-Design · AI-assisted board design, interactive schematics and native EDA verification.
 
+当前开发仓库：[C29999/pcb-jlc-design.2.0](https://github.com/C29999/pcb-jlc-design.2.0)。2026-12-08建立公开仓库并承接[原仓库](https://github.com/C29999/pcb-jlc-design)的完整提交历史；技能调用名称仍为 `pcb-jlc-design`。
+
 这是一个面向不同开发板项目的 Codex Skill。它把从需求分析、硬件方案、引脚和电源预算、器件与嘉立创料号选型、原理图、嘉立创EDA专业版 PCB、验证到制造交付的工作整理成可复用流程。方案和原理图以可本地打开的交互式HTML交付，同时保留可编辑SVG及连接数据。
 
 它不绑定任何单一项目的 MCU、接口数量、线宽、层叠、器件型号或机械尺寸。每个新项目都必须根据自己的芯片手册、模块资料、负载、机械约束和板厂能力重新确认。
@@ -65,6 +67,13 @@ python -X utf8 scripts/agent_evidence.py check ../openai-case-a/run.json
 - `LICENSE`：MIT 许可证正文，版权署名为春之雪（C29999）。
 
 ## 使用
+
+克隆当前仓库时指定目录名，保持与技能名称一致：
+
+```sh
+git clone https://github.com/C29999/pcb-jlc-design.2.0.git pcb-jlc-design
+cd pcb-jlc-design
+```
 
 将本仓库内容放入 Codex 技能目录下名为 `pcb-jlc-design` 的文件夹，确保入口为 `skills/pcb-jlc-design/SKILL.md`。未安装时也可以在任务中直接指定本目录的 `SKILL.md` 路径。安装后调用：
 

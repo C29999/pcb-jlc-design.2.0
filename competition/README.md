@@ -18,7 +18,7 @@ Skill组织模型任务；生成脚本只包装已绘制并通过检查的SVG，
 克隆公开仓库：
 
 ```sh
-git clone https://github.com/C29999/pcb-jlc-design.git
+git clone https://github.com/C29999/pcb-jlc-design.2.0.git pcb-jlc-design
 cd pcb-jlc-design
 ```
 
@@ -73,7 +73,8 @@ python -X utf8 scripts/run_contest_cases.py --case all --out ../pcb-contest-case
 
 ## 开发来源与验收
 
-- 保留根仓库Git历史；当前本地最早可见提交为2026-12-04，这只是代码记录，不证明远端仓库建立日期或参赛资格。
+- 当前公开仓库为 [pcb-jlc-design.2.0](https://github.com/C29999/pcb-jlc-design.2.0)，GitHub元数据记录创建时间为2026-12-08 15:06:04（北京时间）。该时间落在官方公布的2026-12-03至2027-02-12赛期内；公开状态和创建日期已核对，不能据此推定“赛期新立项”或最终参赛资格。
+- 新仓库承接 [pcb-jlc-design](https://github.com/C29999/pcb-jlc-design) 的完整Git历史，首批推送为 `4edad07cd6373760203b91ffe635fb96b2980971`，最早可见提交为2026-12-04。继续按实际改动提交，不重置提交日期或把迁移描述为从零开发。
 - 历史无人船输入来源见 [来源清单](../demos/boat-controller/docs/provenance.json)。将其与赛期新增工具、模型运行记录分开。
 - 2026-12-08新增比赛模式、原生`.eprj3`校验指引、三个可执行离线案例、目标验收及运行模板。真实工程端到端证据与视频待完成。
 - 2026-12-08继续增加只读CLI诊断、案例输入与判据冻结、版本2运行记录和证据检查；工具测试与真实模型案例分别报告。
