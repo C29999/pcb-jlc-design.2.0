@@ -65,7 +65,7 @@ python -X utf8 scripts/run_contest_cases.py --case all --out ../pcb-contest-case
 
 ## 真实模型与EDA验证
 
-按 [Agent案例](agent-cases.md) 准备真实输入和三个任务；每次复制 [运行模板](../assets/competition-run.json)。模型厂商计划先用OpenAI，具体名称、版本和宿主版本必须按实测填写，目前未声明任何厂商全套通过。
+按 [Agent案例](agent-cases.md) 准备真实输入和三个任务；使用 [准备与证据检查](../references/agent-evidence.md) 中的`probe → prepare → 实际执行 → check`流程生成并填写版本2 [运行记录](../assets/competition-run.json)。准备不会调用模型，检查不会认证电气正确。模型厂商计划先用OpenAI，具体名称、版本和宿主版本必须按实测填写，目前未声明任何厂商全套通过。
 
 不同厂商应使用同一源码提交、相同输入和判据；不能换提示词或降低验收后直接对比通过数。失败、缺少资料及无EDA连接也保留记录。
 
@@ -76,6 +76,7 @@ python -X utf8 scripts/run_contest_cases.py --case all --out ../pcb-contest-case
 - 保留根仓库Git历史；当前本地最早可见提交为2026-12-04，这只是代码记录，不证明远端仓库建立日期或参赛资格。
 - 历史无人船输入来源见 [来源清单](../demos/boat-controller/docs/provenance.json)。将其与赛期新增工具、模型运行记录分开。
 - 2026-12-08新增比赛模式、原生`.eprj3`校验指引、三个可执行离线案例、目标验收及运行模板。真实工程端到端证据与视频待完成。
+- 2026-12-08继续增加只读CLI诊断、案例输入与判据冻结、版本2运行记录和证据检查；工具测试与真实模型案例分别报告。
 - 本仓库采用 [MIT许可证](../LICENSE)。第三方资料按原授权处理；提交前检查可公开范围。
 
 比赛的“赛期新立项、赛期新建公开仓库”等条件须依据实际情况核对，主办方决定资格；新建空仓库或重写历史不能代替新开发。官方来源及核对日期见 [比赛适配](../references/competition.md)。

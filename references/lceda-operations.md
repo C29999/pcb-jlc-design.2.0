@@ -6,7 +6,7 @@
 
 1. 优先 `mcp__lceda_pro__lceda_pro_help`，先无参数看总览，再读具体命令帮助，必要时用`lceda_pro_discover`查找。
 2. 已核对路径：`doctor`、`session.list`、`open`、`doc.api`、`doc.format`、`format.validate`、`invoke`。通过`lceda_pro_call`执行；前两者无需输入参数，其他先读取具体帮助。
-3. 检查`doctor.data.connected`、版本匹配和会话清单。false或空列表就说明未连接；创建技能或离线检查不需要因此启动EDA。
+3. 分开检查桥连接、版本匹配、结果通道和会话清单。当前CLI输出为`{ok,value,logs,...}`，连接字段在`value.connected/versionMatch/resultChannel`；MCP可能另有包装，按实际结果读取，不硬编码`doctor.data.connected`。空会话表示还没有可操作文档，不能据此把已连接的桥判为断开。创建技能或离线检查不需要因此启动EDA。
 4. 按用户工程名/路径选会话，再读取工程、板、原理图页或PCB。歧义时不猜第一个，也不沿用旧sessionId。
 5. `doc.api`可用`search`，或`className`加`methodName`，两种查询不混用。使用返回的`callPath`，不把类名当JS对象路径。
 
@@ -19,6 +19,8 @@
 先获取签名再构造调用。`SCH_Document`入口为`sch_Document`，`PCB_Document`为`pcb_Document`，当前文档上下文须符合方法要求。
 
 MCP不可用且CLI存在时，Windows先用`Get-Command lceda-pro`，其他环境使用相应命令查询，或读取用户提供的安装路径，再执行`--help`并按当前帮助查连接和会话。无可用入口时继续离线工作，说明原生修改未完成。
+
+需要可保存的连接诊断时，可运行`python -X utf8 scripts/agent_evidence.py probe --out ../eda-probe`（目录须未存在）。它只执行`doctor`和`session list`，保留原始输出；`ready_for_selection`只表示可以选择目标会话，未执行模型任务或原生编辑。结果可能含工程路径及窗口标题，默认留在本地，公开前检查隐私。Windows图形子系统的可执行文件在PowerShell中需要等待并捕获输出；此脚本通过`subprocess.run`处理，不能把空控制台直接当成功。
 
 ## 本地 .eprj3 与工程复现
 

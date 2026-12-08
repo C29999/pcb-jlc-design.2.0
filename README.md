@@ -17,6 +17,7 @@ PCB-JLC-Design · AI-assisted board design, interactive schematics and native ED
 - [参赛目标、安装与三个可运行案例](competition/README.md)
 - [目标验收表与当前缺项](competition/acceptance.md)
 - [真实工程Agent案例及输入准备](competition/agent-cases.md)
+- [运行准备与证据检查](references/agent-evidence.md)：只读诊断CLI、冻结案例输入、检查真实模型运行材料。
 - [运行记录模板](assets/competition-run.json)：模型版本、提示词、命令、输入/输出哈希和原生证据。
 
 在仓库根目录使用Python 3.10+运行（标准库，无需模型、EDA或第三方包；输出目录须未存在）：
@@ -28,6 +29,17 @@ python -X utf8 scripts/run_contest_cases.py --case all --out ../pcb-contest-case
 预期三个案例均为 `passed`：生成一张带左侧导航的完整HTML原理图；识别一个指定引脚的网名变化；发现导线未接到引脚的异常。生成的 `summary.json`、逐案例报告及HTML可供检查。它们是合成输入上的离线工具测试；不证明真实芯片正确、模型已通过、嘉立创工程已写入或可投板。逐案例命令及真实工程复现步骤见上述说明。
 
 开发应保留真实连续提交。新立项与仓库建立时间须按事实核对，不能把历史无人船工程作为赛期新设计或重写历史冒充；规则来源和复核日期见 [比赛适配](references/competition.md)。最终提交还需真实模型/EDA运行记录与演示视频。
+
+真实运行新增三个辅助命令，仍只需Python标准库；`probe`另需本机已有CLI。`prepare`的输入目录须按[说明](references/agent-evidence.md)准备，不能直接拿离线合成电路作为真实模型已验证记录：
+
+```powershell
+python -X utf8 scripts/agent_evidence.py probe --out ../eda-probe
+python -X utf8 scripts/agent_evidence.py prepare --case A --inputs ../board-case-a --out ../openai-case-a
+# 由模型实际执行任务、保存原生工程并填写run.json之后：
+python -X utf8 scripts/agent_evidence.py check ../openai-case-a/run.json
+```
+
+准备只创建`not_run`记录，证据检查只说明材料是否齐全；它们不会自动调用模型、修改工程或宣布电气设计通过。普通板卡开发继续按需求执行，不强制生成比赛记录。
 
 ## 目录
 
@@ -41,6 +53,7 @@ python -X utf8 scripts/run_contest_cases.py --case all --out ../pcb-contest-case
 - `references/netlist-audit.md`：只读网表审计工具说明。
 - `references/competition.md`、`competition/`：比赛适配流程、目标验收、复现案例与视频提纲。
 - `scripts/run_contest_cases.py`：三个离线案例的可重复执行、判据检查与证据输出。
+- `scripts/agent_evidence.py`：真实运行的只读连接诊断、冻结输入、证据齐全性/哈希检查。
 - `scripts/compare_netlists.py`：比较两个 JSON 逻辑网表，不修改输入文件。
 - `scripts/test_compare_netlists.py`：网表工具的回归测试。
 - `scripts/build_html_schematic.py`、`scripts/check_schematic_delivery.py`：通用HTML阅读器生成及图形连接检查。

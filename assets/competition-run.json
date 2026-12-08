@@ -1,22 +1,26 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "record_kind": "agent_eda_run",
   "status": "not_run",
   "case_id": null,
+  "prepared_at": null,
   "started_at": null,
   "finished_at": null,
   "source": {
     "commit": null,
     "dirty": null,
+    "snapshot": null,
     "input_files": []
   },
   "model": {
+    "execution_status": "not_run",
     "provider": null,
     "name": null,
     "version": null,
     "host": null,
     "host_version": null,
-    "identity_evidence": null
+    "identity_evidence": null,
+    "execution_log": null
   },
   "tools": {
     "eda_version": null,
@@ -25,6 +29,7 @@
   },
   "prompt_file": null,
   "replay_instructions_file": null,
+  "criteria_file": null,
   "commands": [],
   "expected_checks": [],
   "observed_checks": [],
@@ -42,5 +47,5 @@
   },
   "artifacts": [],
   "limitations": [],
-  "notes": "这是未执行模板。填写相对路径；文件记录用 {path, sha256}，命令记录用 {argv, exit_code, log}。正常案例和故障检测使用各自预期判据；实际模型或工具未运行时保持not_run。未知模型版本保留null并在limitations说明。"
+  "notes": "这是未执行模板。推荐用agent_evidence.py prepare冻结输入。所有文件引用均用{path,sha256}且相对于本记录目录；commands项为{argv,exit_code,log:{path,sha256}}；observed_checks项为{id,status,evidence:[{path,sha256}],detail}。status使用passed/failed/blocked/not_run；model.execution_status使用completed/failed/blocked/not_run。未知模型版本保留null并写入limitations，不阻止继续设计。证据检查只核对材料齐全性与哈希，不认证执行真实性、电气正确或赛事资格。"
 }

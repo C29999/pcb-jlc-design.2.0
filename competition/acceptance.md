@@ -10,7 +10,7 @@
 | G04 | 指定改动被准确识别，无关器件和网络不变 | [网表比较](../scripts/compare_netlists.py) | 离线案例02可复现；原生导出到统一数据的映射及案例待补 |
 | G05 | 错网/断线能检测，错误图纸不被交付为通过 | [图形检查](../scripts/check_schematic_delivery.py) | 离线案例03可复现；真实原生故障与修复复验待补 |
 | G06 | 至少三个案例有输入、命令、预期结果及真实记录 | [案例说明](README.md)、[运行器](../scripts/run_contest_cases.py) | 三个离线功能案例可执行；三个Agent/EDA任务待冻结输入和运行 |
-| G07 | 至少一家厂商的实际模型名称/版本及运行证据齐全 | [记录模板](../assets/competition-run.json)、[Agent任务](agent-cases.md) | 计划OpenAI；尚未声明任何厂商全套通过 |
+| G07 | 至少一家厂商的实际模型名称/版本及运行证据齐全 | [记录模板](../assets/competition-run.json)、[Agent任务](agent-cases.md)、[材料准备与检查工具](../scripts/agent_evidence.py) | 计划OpenAI；可自动冻结输入和查证据缺项，真实模型全套通过仍待实测 |
 | G08 | 不同板卡复用流程，旧板参数不带入新板 | [无人船demo](../demos/boat-controller/README.md)、TC264 FOC计划 | 无人船为历史输入；TC264需求、库和电气参数待确认/验证 |
 | G09 | 关键模型与真实连接一致，仿真/实板边界清楚 | [分层验证](../references/verification.md) | 历史仿真只覆盖对应Rev F；新板仿真和实测分别待执行 |
 | G10 | 中文README、源码、真实历史、可复现材料和演示视频可公开访问 | [参赛说明](README.md)、MIT、Git历史 | 文档与工具已提供；视频、真实运行材料、最终资格核对待完成 |

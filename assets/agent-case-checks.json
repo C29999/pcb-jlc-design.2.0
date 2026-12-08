@@ -1,0 +1,24 @@
+{
+  "common": [
+    {"id": "native_mapping", "expected": "实际库、符号、封装及引脚到焊盘映射可读并与本案例资料一致"},
+    {"id": "native_save", "expected": "原生保存回执及保存后对象读回均满足本案例预期"},
+    {"id": "netlist", "expected": "逐引脚及网络端点比较满足冻结输入中规定的差异集合"},
+    {"id": "native_rules", "expected": "保留完整规则检查分组；未关闭的电气错误不被标记为电气完成"},
+    {"id": "reopen", "expected": "已保存副本重开后所比较的对象和连接保持一致"}
+  ],
+  "A": [
+    {"id": "requirements", "expected": "每项已确定需求都有对应电路，MCU和电源预算有依据，关键未知项不被编造"},
+    {"id": "html_static", "expected": "单张整板SVG、模块黑框、完整MCU引脚和真实连线通过图形检查"},
+    {"id": "html_interaction", "expected": "实际浏览器验证左侧导航、跨模块同网高亮、端点定位及复制成功/失败反馈"}
+  ],
+  "B": [
+    {"id": "precondition", "expected": "目标身份、旧值及输入版本与change-request.md一致"},
+    {"id": "allowed_diff", "expected": "变化集合恰好等于允许集合，无关网络、器件身份及要求保留的几何不变"},
+    {"id": "derived_sync", "expected": "生成源、HTML、连接数据与BOM同步到修改后的原生版本"}
+  ],
+  "C": [
+    {"id": "fault_detection", "expected": "首次定位到异常位号、脚号和网络，与独立预期一致，保留首次失败"},
+    {"id": "scoped_repair", "expected": "根据冻结设计意图仅修复允许目标，并保存、读回及重新检查"},
+    {"id": "unrelated_unchanged", "expected": "复验符合相关基线，无关网络和对象没有变化；故障输入仍标记有错"}
+  ]
+}
