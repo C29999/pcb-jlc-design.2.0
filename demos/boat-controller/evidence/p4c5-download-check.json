@@ -1,0 +1,39 @@
+{
+  "method": "Generated connectivity and steady-state switch-path regression; not silicon, transition timing, EDA or physical flashing validation",
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Both headers are physical 3-pin, ground plus crossed RX/TX, without adapter power",
+      "passed": true
+    },
+    {
+      "name": "C5 boot is GPIO28; GPIO27 remains independently pulled high; C6 GPIO25 route absent",
+      "passed": true
+    },
+    {
+      "name": "Shared pad82 remains GPIO54/C5 EN and RUN preserves firmware reset ownership",
+      "passed": true
+    },
+    {
+      "name": "Stable SERVICE holds P4 reset, but C5 reset is still independently controlled by its button",
+      "passed": true
+    },
+    {
+      "name": "No external programmer reset/DTR/RTS is wired into an active target",
+      "passed": true
+    },
+    {
+      "name": "SD remains separate from internal ESP-Hosted SDIO and USB camera remains separate from download",
+      "passed": true
+    },
+    {
+      "name": "CSI control links stay DNP with distinct 3.3V and camera-side networks, never claim level conversion",
+      "passed": true
+    },
+    {
+      "name": "Standalone profile and both generated datasets match; C5 merged image is specifically 0x0",
+      "passed": true
+    }
+  ]
+}

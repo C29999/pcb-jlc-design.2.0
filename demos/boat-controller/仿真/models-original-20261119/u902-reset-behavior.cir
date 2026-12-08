@@ -1,0 +1,40 @@
+RevF U902 and external reset RC, data-sheet timing model
+* First-order model of U902 for functional sequencing. No switch-level or loop stability results.
+* PWL is a linear approximation of the upstream 5 V average-model ramp.
+V5 v5 0 PWL(0 0 0.2m 0 4.2m 5.007 35m 5.007)
+* EN is tied to V5. Use 3 V input operating floor and approximately 50 us enable delay.
+Bready 0 en_i I=0.5*(1+tanh((v(v5)-3)/0.01))*1u
+Cen en_i 0 1n
+Ren en_i 0 10meg
+* 3.3 nF charged by 2.5 uA to an approximate 1.25 V soft-start target.
+Bss 0 ss I=2.5u*0.5*(1+tanh((v(en_i)-0.05)/0.001))*0.5*(1-tanh((v(ss)-1.25)/0.0001))
+C912 ss 0 3.3n
+Rss ss 0 1g
+Btarget target 0 V=min(3.3,max(0,min(v(v5),3.3*v(ss)/1.25)))
+* Current limited tracking of the reference, with an assumed 10 mOhm output resistance.
+Breg 0 v33 I=min(3,max(0,(v(target)-v(v33))/0.01))
+C911 v33 0 22u
+C_board v33 0 30.6u
+R_load v33 0 11
+R907 v33 pg 100k
+Bpg pg_ctl 0 V=min(4,max(0,(3.14-v(v33))*100))
+Spg pg 0 pg_ctl 0 open_drain
+.model open_drain sw(ron=50 roff=1e10 vt=0.5 vh=0.1)
+R102 v33 nrst 10k
+R_NRST_internal v33 nrst 40k
+C113 nrst 0 100n
+R701 v33 p4_en 10k
+C705 p4_en 0 1u
+.control
+tran 5u 35m
+meas tran v33_at_8ms FIND v(v33) AT=8m
+meas tran v33_reach_3v WHEN v(v33)=3 RISE=1
+meas tran pg_rise WHEN v(pg)=2.8 RISE=1
+meas tran nrst_reach_70pct WHEN v(nrst)=2.31 RISE=1
+meas tran p4_en_reach_75pct WHEN v(p4_en)=2.475 RISE=1
+set wr_vecnames
+set wr_singlescale
+wrdata u902-reset-behavior.dat v(v5) v(v33) v(pg) v(nrst) v(p4_en)
+quit
+.endc
+.end

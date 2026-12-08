@@ -1,0 +1,23 @@
+{
+  "method": "jsdom; owned inline script only; no browser or network",
+  "passed": 17,
+  "results": [
+    "188 physical pins match the JSON in both paired views",
+    "Locate works before a pin is selected",
+    "Upper text click selects the lower counterpart and CAN peers",
+    "Lower text click selects upper counterpart",
+    "Enter and Space work in both directions",
+    "Same-number pins remain isolated by MCU",
+    "USB camera, download and CSI are distinct groups",
+    "NC and supply selections retain their constraints",
+    "CAN filter and enlarged definition inherit all states",
+    "All four MCU modal variants synchronize selection",
+    "PCB enlargement has no duplicate SVG IDs",
+    "Locate scrolls to the selected counterpart in both directions",
+    "New peripheral assignments preserve LED and allocate distinct pads",
+    "AIS, DVP, pump, SD and tether synchronize through enlarged views",
+    "Actual IMU module uses I2C, SPI and UART pins and releases PE0, PE1 and PE2 in both views",
+    "Board test LEDs use five GPIO outputs and stay separate from released pads",
+    "Two servo channels use PA6/PA7 AF2 and synchronize both views"
+  ]
+}

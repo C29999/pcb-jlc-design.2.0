@@ -1,0 +1,28 @@
+{
+  "code": "C2866750",
+  "mpn": "TMUX1511PWR",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "TI"
+  },
+  "properties": {
+    "Package": "TSSOP-14",
+    "Features": "Bidirectional analog channel;Power-off isolation;Fail-safe disconnect",
+    "Turn-on time": "60us",
+    "Turn-off time": "4us",
+    "Voltage - Supply": "1.5V~5.5V",
+    "Number of Channels": "4",
+    "Ron": "4.5Ω",
+    "Switch Circuit": "1:1",
+    "Operating Temperature": "-40℃~+125℃",
+    "Con": "3.3pF",
+    "Bandwidth": "3GHz"
+  },
+  "description": "4 Circuit IC SWITCH SPST 4.5Ω TSSOP-14",
+  "url": "https://www.lcsc.com/product-detail/C2866750.html",
+  "parsedAt": "2026-11-20T03:37:35.147580+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C2866750.html",
+  "archiveSha256": "de7b068f98de4f5d30e081dddfea7007e4517abaeaa81c296fd387d7e1e585b6",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

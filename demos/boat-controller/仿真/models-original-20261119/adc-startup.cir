@@ -1,0 +1,45 @@
+RevF protected battery ADC startup and voltage sweep
+* Applied voltage is BAT_SENSE_PROTECTED, downstream of D901.
+* TLV809EA29DBZR: pin 1 is GND, pin 2 is active-low RESET/BAT_SENSE_EN, and pin 3 is VDD.
+* The last R in DBZR is the reel code. The reverse pinout uses an additional R before DBZ.
+* The STM32 ADC is modeled as high impedance, without its input clamps or sampling capacitor.
+Vbat battery 0 PWL(0 0 1m 24 300m 24 300.01m 36 370m 36 370.01m 42 500m 42)
+V33 v33 0 PWL(0 0 5m 0 6m 3.3 430m 3.3 430.1m 0 500m 0)
+* 2.93 V falling threshold, about 2.965 V rising for 1.2% hysteresis.
+* A switched capacitor timer releases after 200 ms and resets quickly on a failing rail.
+Bvalid valid 0 V=2.5*(1+tanh((v(v33)-2.965)/0.004))
+Vtimer timer_src 0 1
+Rtimer timer_src timer 1meg
+Ctimer timer 0 200n
+Breset reset_ctl 0 V=5-v(valid)
+Sreset timer 0 reset_ctl 0 reset_sw
+.model reset_sw sw(ron=10 roff=1e12 vt=2.5 vh=0.1)
+Bsupervisor bat_sense_en 0 V=v(v33)*0.5*(1+tanh((v(timer)-0.63212)/0.0002))*v(valid)/5
+R306 bat_sense_en 0 100k
+Xadc battery bat_sense_en v33 bat_div bat_adc battery_adc
+.subckt battery_adc battery enable vdd divider out
+R301 battery div_hi 49.9k
+R307 div_hi divider 49.9k
+R302 divider 0 10k
+C301 divider 0 100n
+Bcontrol ctrl 0 V=(v(vdd)>1.5) ? v(enable) : 0
+S301 divider switched ctrl 0 tmux_channel
+.model tmux_channel sw(ron=2 roff=1e12 vt=1 vh=0.1)
+R303 switched link 1k
+R304 link out 1m
+R305 out 0 100k
+.ends battery_adc
+.control
+tran 10u 500m
+meas tran rail_ready WHEN v(v33)=2.965 RISE=1
+meas tran enable_rise WHEN v(bat_sense_en)=1.1 RISE=1
+meas tran adc_24 FIND v(bat_adc) AT=250m
+meas tran adc_36 FIND v(bat_adc) AT=345m
+meas tran adc_42 FIND v(bat_adc) AT=415m
+meas tran div_off_42 FIND v(bat_div) AT=490m
+set wr_vecnames
+set wr_singlescale
+wrdata adc-startup.dat v(battery) v(v33) v(bat_sense_en) v(bat_adc) v(bat_div)
+quit
+.endc
+.end

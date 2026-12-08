@@ -1,0 +1,22 @@
+{
+  "code": "C100114",
+  "mpn": "2.54",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "BOOMELE(Boom Precision Elec)"
+  },
+  "properties": {
+    "Package": "P=2.54mm",
+    "Plastic Color": "Black",
+    "Open Top/Close Top": "Capped",
+    "Number of Positions or Pins": "1x2",
+    "Pitch": "2.54mm"
+  },
+  "description": "Capped 2.54mm P=2.54mm Shunts, Jumpers ",
+  "url": "https://www.lcsc.com/product-detail/C100114.html",
+  "parsedAt": "2026-11-20T03:56:11.913576+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C100114.html",
+  "archiveSha256": "8fe79952682ced893f675562795c7737ca7de9b493045b193b9ffc0d6941181a",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

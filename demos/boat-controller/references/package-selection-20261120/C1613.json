@@ -1,0 +1,22 @@
+{
+  "code": "C1613",
+  "mpn": "CL10B332KB8NNNC",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "Samsung Electro-Mechanics"
+  },
+  "properties": {
+    "Package": "0603",
+    "Capacitance": "3.3nF",
+    "Temperature Coefficient": "X7R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "50V"
+  },
+  "description": "3.3nF ±10% 50V Ceramic Capacitor X7R 0603",
+  "url": "https://www.lcsc.com/product-detail/C1613.html",
+  "parsedAt": "2026-11-20T03:48:38.815222+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C1613.html",
+  "archiveSha256": "4a9fda5edd0b1331b18dffd1df4f505ea01675dae72c6f58215823342e46c6dd",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

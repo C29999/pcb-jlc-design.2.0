@@ -1,0 +1,22 @@
+{
+  "code": "C19702",
+  "mpn": "CL10A106KP8NNNC",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "Samsung Electro-Mechanics"
+  },
+  "properties": {
+    "Package": "0603",
+    "Capacitance": "10uF",
+    "Temperature Coefficient": "X5R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "10V"
+  },
+  "description": "10uF ±10% 10V Ceramic Capacitor X5R 0603",
+  "url": "https://www.lcsc.com/product-detail/C19702.html",
+  "parsedAt": "2026-11-20T03:37:56.050175+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C19702.html",
+  "archiveSha256": "28c1b006981bd5c2c67864afe2c5b782f8b05651bac17f6d7fc047e9aac03328",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

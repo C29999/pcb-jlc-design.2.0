@@ -1,0 +1,22 @@
+{
+  "code": "C87995",
+  "mpn": "CL21F225ZOFNNNE",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "Samsung Electro-Mechanics"
+  },
+  "properties": {
+    "Package": "0805",
+    "Capacitance": "2.2uF",
+    "Temperature Coefficient": "Y5V",
+    "Tolerance": "-20%~+80%",
+    "Voltage Rating": "16V"
+  },
+  "description": "2.2uF -20%~+80% 16V Ceramic Capacitor Y5V 0805",
+  "url": "https://www.lcsc.com/product-detail/C87995.html",
+  "parsedAt": "2026-11-20T03:56:16.785815+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C87995.html",
+  "archiveSha256": "15a04bc95efc3d80d75f210c576259b9d4c5b938dfa0d72acbf327da480885fd",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

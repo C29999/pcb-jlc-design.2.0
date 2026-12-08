@@ -1,0 +1,107 @@
+{
+  "revision": "Rev F / 2026-11-18；P4C5补充及采样修正 2026-11-19；通信/下载复审 2026-11-20",
+  "method": "Static DC calculation, not SPICE or bench verification",
+  "inputNet": "BAT_SENSE_PROTECTED",
+  "inputV": 42,
+  "resistors": [
+    {
+      "ref": "R301",
+      "ohms": 68100,
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R307",
+      "ohms": 68100,
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R302",
+      "ohms": 10000,
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R303",
+      "ohms": 1000,
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R305",
+      "ohms": 100000,
+      "tolerance": 0.001
+    }
+  ],
+  "gain": 16.1282,
+  "assumptions": {
+    "adcReferenceV": 3.3,
+    "ronMaxOhms": 4.5,
+    "offLeakageA": 0.000002,
+    "offLimitV": 3.6,
+    "supervisorMinV": 2.8714
+  },
+  "nominal": [
+    {
+      "inputV": 12.6,
+      "adc": 0.7812403120000992,
+      "divOn": 0.7890527151201001,
+      "divOff": 0.8618331053351573,
+      "upperCurrent": 0.00008671767463201101
+    },
+    {
+      "inputV": 16.8,
+      "adc": 1.0416537493334659,
+      "divOn": 1.0520702868268004,
+      "divOff": 1.1491108071135432,
+      "upperCurrent": 0.00011562356617601468
+    },
+    {
+      "inputV": 24,
+      "adc": 1.4880767847620937,
+      "divOn": 1.5029575526097148,
+      "divOff": 1.6415868673050615,
+      "upperCurrent": 0.0001651765231085924
+    },
+    {
+      "inputV": 25.2,
+      "adc": 1.5624806240001985,
+      "divOn": 1.5781054302402002,
+      "divOff": 1.7236662106703147,
+      "upperCurrent": 0.00017343534926402202
+    },
+    {
+      "inputV": 30,
+      "adc": 1.860095980952617,
+      "divOn": 1.878696940762143,
+      "divOff": 2.0519835841313268,
+      "upperCurrent": 0.0002064706538857405
+    },
+    {
+      "inputV": 36,
+      "adc": 2.2321151771431404,
+      "divOn": 2.2544363289145717,
+      "divOff": 2.462380300957592,
+      "upperCurrent": 0.00024776478466288863
+    },
+    {
+      "inputV": 42,
+      "adc": 2.604134373333664,
+      "divOn": 2.630175717067001,
+      "divOff": 2.8727770177838576,
+      "upperCurrent": 0.0002890589154400367
+    }
+  ],
+  "corners": {
+    "count": 128,
+    "adcMinV": 2.599103235162915,
+    "adcMaxV": 2.609068012848649,
+    "divOffMinV": 2.8488131498255274,
+    "divOffMaxV": 2.8967822927588656,
+    "upperDropMaxV": 19.705831096427833,
+    "upperPowerMaxW": 0.005696502897996896
+  },
+  "exclusions": [
+    "ADC acquisition/accuracy and input leakage",
+    "on-state switch leakage and temperature drift of resistors",
+    "startup/shutdown/transient injection",
+    "TVS clamping and whole-board voltage rating"
+  ]
+}

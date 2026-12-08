@@ -1,0 +1,22 @@
+{
+  "code": "C23630",
+  "mpn": "CL10A225KO8NNNC",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "Samsung Electro-Mechanics"
+  },
+  "properties": {
+    "Package": "0603",
+    "Capacitance": "2.2uF",
+    "Temperature Coefficient": "X5R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "16V"
+  },
+  "description": "2.2uF ±10% 16V Ceramic Capacitor X5R 0603",
+  "url": "https://www.lcsc.com/product-detail/C23630.html",
+  "parsedAt": "2026-11-20T03:37:53.182441+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C23630.html",
+  "archiveSha256": "56ebf757c21fee4223f34b92acb2cb8f7a99b9ee3fe12b2b57faa8a7ed951120",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

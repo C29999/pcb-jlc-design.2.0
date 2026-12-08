@@ -1,0 +1,30 @@
+{
+  "name": "pcb-jlc-boat-controller-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "C29999 PCB Skill工程示例：HTML方案和原理图、布局示意与RevF行为仿真",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "check": "node scripts/check_workspace.cjs",
+    "check:reader": "node scripts/check_reader_ui.cjs",
+    "check:pins": "node scripts/check_pin_sync.cjs",
+    "test": "npm run check && npm run check:design && npm run check:reader && npm run check:pins && npm run check:p4c5 && npm run check:netlist && npm run check:battery && npm run check:packages && npm run check:pcb && npm run check:package-labels && npm run check:polarity && npm run check:electrical",
+    "check:polarity": "node scripts/check_capacitor_polarity.cjs",
+    "check:battery": "node scripts/check_battery_margin.cjs",
+    "export:netlist": "node scripts/export_telesis_netlist.cjs",
+    "check:netlist": "node scripts/check_netlist_export.cjs",
+    "check:p4c5": "node scripts/check_p4c5_download.cjs",
+    "check:design": "node scripts/check_design.cjs",
+    "check:packages": "node scripts/check_package_selection.cjs",
+    "check:pcb": "node scripts/check_pcb_layout.cjs",
+    "check:package-labels": "node scripts/check_schematic_package_labels.cjs",
+    "check:electrical": "python -X utf8 scripts/check_electrical_consistency.py"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1"
+  },
+  "license": "MIT"
+}

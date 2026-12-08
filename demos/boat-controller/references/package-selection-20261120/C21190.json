@@ -1,0 +1,25 @@
+{
+  "code": "C21190",
+  "mpn": "0603WAF1001T5E",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "UNI-ROYAL"
+  },
+  "properties": {
+    "Package": "0603",
+    "Power(Watts)": "100mW",
+    "Resistance": "1kΩ",
+    "Voltage Rating": "75V",
+    "Type": "Thick Film Resistor",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Tolerance": "±1%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "description": "1kΩ ±1% 100mW 0603 Thick Film Resistor",
+  "url": "https://www.lcsc.com/product-detail/C21190.html",
+  "parsedAt": "2026-11-20T03:37:47.589337+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C21190.html",
+  "archiveSha256": "958fa1118bb66e037b90784b8e1747aad9181000ff7001c8a66100f4b3df9150",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

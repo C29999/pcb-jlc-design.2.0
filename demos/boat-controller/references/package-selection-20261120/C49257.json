@@ -1,0 +1,34 @@
+{
+  "code": "C49257",
+  "mpn": "2.54-1*3P",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "BOOMELE(Boom Precision Elec)"
+  },
+  "properties": {
+    "Package": "Through Hole,P=2.54mm",
+    "Connector Type": "Through Hole",
+    "Voltage Rating (Max)": "-",
+    "Contact Material": "Brass",
+    "Number of Rows": "1",
+    "Pitch": "2.54mm",
+    "Circluar Pins/Square Pins": "Square pin",
+    "Current Rating": "3A",
+    "Insulation Height": "2.5mm",
+    "Length of Mating Pin": "6mm",
+    "Number of PINs": "3P",
+    "Length of End Connection Pin": "3mm",
+    "Operating Temperature": "-40℃~+105℃",
+    "Contact Plating": "Gold",
+    "Color": "Black",
+    "Pin Structure": "1x3P",
+    "Row Spacing": "-"
+  },
+  "description": "Pin Header 3 Position 2.54mm Pitch Single Row Through Hole -40℃~+105℃",
+  "url": "https://www.lcsc.com/product-detail/C49257.html",
+  "parsedAt": "2026-11-20T03:37:56.978389+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C49257.html",
+  "archiveSha256": "21405a044a6dc0d7b854ec45c148af796d9543b05e7eee63474c6322d7a384c5",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

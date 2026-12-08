@@ -1,0 +1,29 @@
+{
+  "revision": "2026-11-20 / Rev F communications and programming review",
+  "module": "OSPTEK ESP32-P4C5 88-pad core",
+  "physicalRevision": "待确认；商家资料版本不等于用户实物版本",
+  "evidence": "../docs/P4C5商家资料与接口核对.md",
+  "vendorCarrier": {"revision": "V1.5 / schematic 2026-08-28", "commit": "416e821e0ba84ae5a44f15b2dfa3f81b2d3fa359"},
+  "programming": {
+    "method": "两个3.3V TTL UART口，手动BOOT/RESET，无DTR/RTS自动下载",
+    "p4": {"header": "J701", "rxPad": 65, "txPad": 64, "bootPad": 62, "bootGPIO": 35, "strapHighPad": 63, "resetPad": 87},
+    "c5": {"header": "J702", "rxPad": 4, "txPad": 5, "bootPad": 6, "bootGPIO": 28, "strapHighPad": 7, "strapHighGPIO": 27, "resetPad": 82, "sharedP4GPIO": 54, "serviceSwitch": "SW705", "resetButton": "SW703", "bootButton": "SW704"},
+    "c5Service": "先释放全部按键，SW705拨SERVICE并确认P4_EN稳定低；GPIO54复位态仍待实测。按住BOOT，按RESET并确认C5_EN有效低电平持续至少50µs；释放RESET后保持BOOT至ROM握手完成（strap保持至少3ms）。写入校验后释放按键、拨RUN、复位P4。仅在稳定SERVICE状态操作C5复位。",
+    "validation": "网表路径已检查；电气条件未确定，需核实供电、模块内部RC/上拉、GPIO54复位态与SW705实际料号/焊盘/切换时序；ROM握手、Flash写入校验、实机通信均未测试",
+    "review": "../docs/simulation.md"
+  },
+  "hosted": {
+    "p4": {"slot": 1, "clk": 18, "cmd": 19, "d0": 14, "d1": 15, "d2": 16, "d3": 17, "resetGPIO": 54, "reservedAuxGPIO": 6},
+    "c5": {"clk": 9, "cmd": 10, "d0": 8, "d1": 7, "d2": 14, "d3": 13, "reservedAuxGPIO": 2},
+    "vendorFirmware": {"name": "ESP32-C5_ESP-Hosted_v2.12.9_merged_0x0.bin", "target": "esp32c5", "address": "0x0", "idf": "v5.5.4", "hostComponent": "2.12.x，需验证双方兼容", "scope": "0x0仅适用于这个确切合并镜像；本地未验证该二进制，其他固件按实际构建偏移"},
+    "chipRevisionConstraint": "C5数据手册v1.5注明revision v0.0/v0.1不支持SDIO slave；需读取实物revision后判断内部ESP-Hosted链路适用性"
+  },
+  "sd": {"slot": 0, "d0": 39, "d1": 40, "d2": 41, "d3": 42, "clk": 43, "cmd": 44, "detect": 45, "voltage": 3.3, "uhs": false, "assembly": "R801–807/R840默认DNP；核实I/O域后装配"},
+  "camera": {
+    "vendorDemo": {"commit": "9f51a2187531e17b389faa72572a3316d6f6208d", "sda": 7, "scl": 8, "reset": 26, "pwdn": -1, "clock": "载板24MHz / 1.8V有源振荡器"},
+    "boat": {"sda": 22, "scl": 23, "muxAddress": "0x70", "csiChannel": 0, "expanderAddress": "0x20", "resetPort": 0, "pwdnPort": 1, "clockGPIOCandidate": 48},
+    "compatibility": "保留ESP-IDF/esp_video/ESP-Hosted生态；当前相机GPIO和控制拓扑与商家不同，需移植SCCB/mux/扩展器初始化，不能直接烧商家demo二进制",
+    "blocking": ["镜头与排线未确认", "SC2336规格书23/24脚为2.8V且未列独立1.5V；载板/转接板符号23脚标1.5V，存在冲突", "1.8V SCCB/RESET和时钟适配未定版", "DVP具体型号和接口电压未定"],
+    "controlIsolation": ["R855", "R856", "R857", "R858"]
+  }
+}

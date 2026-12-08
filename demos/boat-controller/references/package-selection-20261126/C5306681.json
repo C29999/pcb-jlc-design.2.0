@@ -1,0 +1,36 @@
+{
+  "code": "C5306681",
+  "mpn": "B8B-ZR-SM4-TFT(LF)(SN)",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "JST"
+  },
+  "properties": {
+    "Package": "SMD,P=1.5mm",
+    "Connector Type": "Surface Mount,Vertical",
+    "Reference Series": "ZH",
+    "Voltage Rating (Max)": "50V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "8",
+    "Number of Rows": "1",
+    "Pitch": "1.5mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "1A",
+    "Supplementary Features": "Auxiliary Solder Pin",
+    "Number of PINs": "8P",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Plastic Material": "PA6T",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "15mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x8P"
+  },
+  "description": "Connector Header 8 position 1.5mm Pitch 1A Surface Mount,Vertical -25℃~+85℃",
+  "url": "https://www.lcsc.com/product-detail/C5306681.html",
+  "parsedAt": "2026-11-26T07:00:37.631610+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261126/C5306681.html",
+  "archiveSha256": "d852aeacbf4185c95ae1e6cd93e66c8e69bcd0df7382edbbed78edfa9e25417c",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

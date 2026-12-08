@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "C812 positive/negative logical pins and exported mapping match USB_VBUS/GND",
+      "passed": true
+    },
+    {
+      "name": "Source capacitor symbol records polarity and shows upright positive/negative marks",
+      "passed": true
+    },
+    {
+      "name": "Wired capacitor polarity follows pins in both orientations, reversed and hidden captions",
+      "passed": true
+    },
+    {
+      "name": "Generated SVG and HTML show C812 polarity beside the correctly connected capacitor plates",
+      "passed": true
+    }
+  ]
+}

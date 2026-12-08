@@ -1,0 +1,40 @@
+{
+  "method": "Read-only JSON endpoint and SVG symbol consistency; not EDA ERC/DRC or hardware validation",
+  "errors": [],
+  "component_count": 243,
+  "network_count": 197,
+  "chip_pins_checked": {
+    "U901": 9,
+    "U903": 9,
+    "U902": 17,
+    "U301": 14,
+    "U303": 3,
+    "U2": 8,
+    "U3": 8,
+    "U4": 8,
+    "U702": 8,
+    "U801": 5,
+    "U802": 16,
+    "U803": 14,
+    "U601": 8,
+    "U1": 100,
+    "U701": 88
+  },
+  "details": [
+    "power-buck5/U901: 9 pins",
+    "power-servo5/U903: 9 pins",
+    "power-buck33/U902: 17 pins",
+    "battery-sense/U301: 14 pins",
+    "battery-sense/U303: 3 pins",
+    "can/U2: 8 pins",
+    "bms/U3: 8 pins",
+    "ultrasonic/U4: 8 pins",
+    "p4-can/U702: 8 pins",
+    "usb-camera/U801: 5 pins",
+    "camera-control/U802: 16 pins",
+    "camera-control/U803: 14 pins",
+    "tether/U601: 8 pins"
+  ],
+  "html_data_matches": true,
+  "net_index_matches": true
+}

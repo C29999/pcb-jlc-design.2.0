@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三路 DC/DC 电源原理图 · Rev F</title>
+<style>
+.panel{fill:#fff;stroke:#bdcbd7;stroke-width:2}.chip{fill:#f2f7fd;stroke:#2c536f;stroke-width:2.2}.connector{fill:#f6fafc;stroke:#2c536f;stroke-width:2}.port{fill:#fff8ed;stroke:#a87932;stroke-width:2;stroke-dasharray:7 4}.wire,.symbol{stroke:#286756;stroke-width:2;fill:none}.symbol{fill:#fff}.junction{fill:#286756}.heading{fill:#164e78;font-weight:700}.muted{fill:#586d7e}.ref{fill:#153a57;font-weight:700}.pin,.value{fill:#244b60}.net{fill:#176b78;cursor:pointer}.net.selected{fill:#a13617;paint-order:stroke;stroke:#ffdf72;stroke-width:8;stroke-linejoin:round}.wire.selected{stroke:#e27225;stroke-width:4}.net:focus{outline:none;paint-order:stroke;stroke:#ffd775;stroke-width:8}text{font-family:'Microsoft YaHei','Segoe UI',sans-serif;fill:#183448}.net,.pin,.value{font-family:Consolas,'Microsoft YaHei',monospace}.nc{fill:#9aa8b4}
+.package-labels text{fill:#b51f2d;font-family:"Microsoft YaHei","Segoe UI",sans-serif;font-size:14px;font-weight:600;pointer-events:none}.package-labels text[data-package-code]{pointer-events:auto;cursor:pointer;user-select:none}.package-labels text[data-package-code]:focus{outline:none;paint-order:stroke;stroke:#ffd775;stroke-width:5;stroke-linejoin:round}
+body{margin:0;background:#eef3f7;color:#183448;font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:24px 16px 54px} h1{font-size:clamp(24px,4vw,36px);margin:.2em 0}
+p{margin:6px 0;color:#455c6c} nav{display:flex;gap:8px 12px;flex-wrap:wrap;margin:18px 0 24px}
+a{color:#075b78} nav a{background:#fff;border:1px solid #bdcbd7;border-radius:6px;padding:6px 12px;text-decoration:none}
+a:hover{text-decoration:underline} section{margin-bottom:28px;scroll-margin-top:12px}
+.diagram{overflow:auto;border-radius:7px} svg{display:block;width:100%;min-width:860px}
+.net{cursor:pointer} .detail{display:inline-block;margin:6px 2px}
+</style>
+</head><body><main><aside id="demo-context" style="margin:12px 0;padding:10px 16px;border-left:4px solid #b78b2d;background:#fff5d8;color:#263c47;font:13px/1.7 system-ui,sans-serif"><a href="../index.html">C29999 工程demo首页</a> · 此页为Rev F生成式设计（U902 TPS62132）；<a href="../native/README.md">后续嘉立创快照</a>已换用TPS563201，版本未合并。<a href="../evidence/README.md">验证范围</a> / <a href="../docs/source-register.html">未分发的原始资料</a></aside>
+<header><p>Rev F / 2026-11-18；P4C5补充及采样修正 2026-11-19；通信/下载复审 2026-11-20 · 电气评审稿</p><h1>三路 DC/DC 电源原理图</h1>
+<p>从左侧输入沿实线看向右侧输出。交叉线只有带圆点才连通。</p>
+<nav aria-label="电源图目录"><a href="#power-buck5">逻辑 5 V · U901</a><a href="#power-servo5">舵机 5 V · U903</a><a href="#power-buck33">主控 3.3 V · U902</a><a href="原理图设计.html?module=power-input-6s#schematic">电池输入与保护</a></nav></header>
+<section id="power-buck5" aria-label="逻辑 5 V · U901"><div class="diagram"><svg viewBox="3640 200 1730 1160" role="img" aria-label="逻辑 5 V · U901"><g data-panel="power-buck5" transform="translate(3600 -450)"><g id="power-buck5"><rect x="40" y="650" width="1730" height="1160" rx="10" class="panel"></rect>
+<text x="62" y="688" font-size="27" class="heading">02  U901 · 电池母线 → 逻辑 +5V</text>
+<text x="62" y="719" font-size="18" class="muted">SCT2650STER 候选 · 5 V / 500 kHz 原厂参考 · 导线交叉处有圆点才连通。</text>
+</g>
+<g transform="translate(40 650)">
+<rect x="480" y="280" width="350" height="356" rx="4" class="chip"></rect>
+<text x="655" y="309" font-size="22" class="ref" text-anchor="middle">U901</text>
+<text x="655" y="337" font-size="20" class="heading" text-anchor="middle">SCT2650STER</text>
+<line x1="454" y1="370" x2="480" y2="370" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<text x="490" y="375" font-size="17" class="pin">2 VIN</text>
+<line x1="454" y1="434" x2="480" y2="434" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<text x="490" y="439" font-size="17" class="pin">3 EN</text>
+<line x1="454" y1="498" x2="480" y2="498" class="wire" data-wire="BUCK5_RT"></line>
+<text x="490" y="503" font-size="17" class="pin">4 RT/CLK</text>
+<line x1="454" y1="562" x2="480" y2="562" class="wire" data-wire="GND"></line>
+<text x="490" y="567" font-size="17" class="pin">7 GND</text>
+<line x1="454" y1="626" x2="480" y2="626" class="wire" data-wire="GND"></line>
+<text x="490" y="631" font-size="17" class="pin">9 EP</text>
+<line x1="830" y1="370" x2="856" y2="370" class="wire" data-wire="BUCK5_BOOT"></line>
+<text x="820" y="375" font-size="17" class="pin" text-anchor="end">BOOT 1</text>
+<line x1="830" y1="434" x2="856" y2="434" class="wire" data-wire="BUCK5_SW"></line>
+<text x="820" y="439" font-size="17" class="pin" text-anchor="end">SW 8</text>
+<line x1="830" y1="498" x2="856" y2="498" class="wire" data-wire="BUCK5_FB"></line>
+<text x="820" y="503" font-size="17" class="pin" text-anchor="end">FB 5</text>
+<line x1="830" y1="562" x2="856" y2="562" class="wire" data-wire="BUCK5_COMP"></line>
+<text x="820" y="567" font-size="17" class="pin" text-anchor="end">COMP 6</text>
+<line x1="62" y1="370" x2="454" y2="370" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<text x="62" y="351" font-size="24" class="net" data-net="BAT_SENSE_PROTECTED" data-area="02  U901 · 电池母线 → 逻辑 +5V" tabindex="0" role="button" aria-label="网络 BAT_SENSE_PROTECTED，02  U901 · 电池母线 → 逻辑 +5V" text-anchor="start">BAT_SENSE_PROTECTED</text>
+<line x1="352" y1="370" x2="352" y2="434" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<line x1="352" y1="434" x2="454" y2="434" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<circle cx="95" cy="370" r="4" class="junction"></circle>
+<circle cx="222" cy="370" r="4" class="junction"></circle>
+<circle cx="352" cy="370" r="4" class="junction"></circle>
+<line x1="95" y1="370" x2="95" y2="559" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<line x1="95" y1="571" x2="95" y2="825" class="wire" data-wire="GND"></line>
+<line x1="79" y1="559" x2="111" y2="559" class="wire"></line>
+<line x1="79" y1="571" x2="111" y2="571" class="wire"></line>
+<text x="115" y="566" font-size="18" class="ref" text-anchor="start">C902</text>
+<text x="115" y="593" font-size="18" class="value" text-anchor="start">10µF / 63V</text>
+<line x1="222" y1="370" x2="222" y2="559" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<line x1="222" y1="571" x2="222" y2="825" class="wire" data-wire="GND"></line>
+<line x1="206" y1="559" x2="238" y2="559" class="wire"></line>
+<line x1="206" y1="571" x2="238" y2="571" class="wire"></line>
+<text x="242" y="566" font-size="18" class="ref" text-anchor="start">C903</text>
+<text x="242" y="593" font-size="18" class="value" text-anchor="start">100nF / 63V</text>
+<line x1="454" y1="498" x2="370" y2="498" class="wire" data-wire="BUCK5_RT"></line>
+<line x1="370" y1="498" x2="370" y2="674" class="wire" data-wire="BUCK5_RT"></line>
+<text x="370" y="479" font-size="17" class="net" data-net="BUCK5_RT" data-area="02  U901 · 电池母线 → 逻辑 +5V" tabindex="0" role="button" aria-label="网络 BUCK5_RT，02  U901 · 电池母线 → 逻辑 +5V" text-anchor="middle">BUCK5_RT</text>
+<line x1="370" y1="674" x2="370" y2="694" class="wire" data-wire="BUCK5_RT"></line>
+<line x1="370" y1="728" x2="370" y2="825" class="wire" data-wire="GND"></line>
+<rect x="361" y="694" width="18" height="34" class="symbol"></rect>
+<text x="350" y="712" font-size="21" class="ref" text-anchor="end">R903</text>
+<text x="350" y="739" font-size="21" class="value" text-anchor="end">200k</text>
+<line x1="454" y1="562" x2="438" y2="562" class="wire" data-wire="GND"></line>
+<line x1="438" y1="562" x2="438" y2="825" class="wire" data-wire="GND"></line>
+<line x1="454" y1="626" x2="438" y2="626" class="wire" data-wire="GND"></line>
+<circle cx="438" cy="626" r="4" class="junction"></circle>
+<line x1="856" y1="370" x2="908" y2="370" class="wire" data-wire="BUCK5_BOOT"></line>
+<line x1="908" y1="370" x2="908" y2="260" class="wire" data-wire="BUCK5_BOOT"></line>
+<line x1="908" y1="260" x2="984" y2="260" class="wire" data-wire="BUCK5_BOOT"></line>
+<line x1="984" y1="244" x2="984" y2="276" class="wire"></line>
+<line x1="996" y1="244" x2="996" y2="276" class="wire"></line>
+<text x="990" y="200" font-size="21" class="ref" text-anchor="middle">C904</text>
+<text x="990" y="227" font-size="21" class="value" text-anchor="middle">100nF</text>
+<text x="893" y="254" font-size="18" class="net" data-net="BUCK5_BOOT" data-area="02  U901 · 电池母线 → 逻辑 +5V" tabindex="0" role="button" aria-label="网络 BUCK5_BOOT，02  U901 · 电池母线 → 逻辑 +5V" text-anchor="end">BUCK5_BOOT</text>
+<line x1="996" y1="260" x2="1084" y2="260" class="wire" data-wire="BUCK5_SW"></line>
+<line x1="1084" y1="260" x2="1084" y2="434" class="wire" data-wire="BUCK5_SW"></line>
+<text x="1084" y="241" font-size="18" class="net" data-net="BUCK5_SW" data-area="02  U901 · 电池母线 → 逻辑 +5V" tabindex="0" role="button" aria-label="网络 BUCK5_SW，02  U901 · 电池母线 → 逻辑 +5V" text-anchor="middle">BUCK5_SW</text>
+<line x1="856" y1="434" x2="1102" y2="434" class="wire" data-wire="BUCK5_SW"></line>
+<path d="M 1102 434 q 10 -27 21 0 q 10 -27 21 0 q 10 -27 21 0 q 10 -27 21 0" class="symbol"></path>
+<text x="1144" y="375" font-size="21" class="ref" text-anchor="middle">L901</text>
+<text x="1144" y="402" font-size="21" class="value" text-anchor="middle">7.8µH</text>
+<line x1="1186" y1="434" x2="1670" y2="434" class="wire" data-wire="+5V"></line>
+<text x="1670" y="414" font-size="24" class="net" data-net="+5V" data-area="02  U901 · 电池母线 → 逻辑 +5V" tabindex="0" role="button" aria-label="网络 +5V，02  U901 · 电池母线 → 逻辑 +5V" text-anchor="end">+5V</text>
+<circle cx="1084" cy="434" r="4" class="junction"></circle>
+<line x1="1084" y1="434" x2="1084" y2="560" class="wire" data-wire="BUCK5_SW"></line>
+<line x1="1084" y1="596" x2="1084" y2="825" class="wire" data-wire="GND"></line>
+<path d="M 1065 596 h 38 l -19 -36 Z" class="symbol"></path>
+<path d="M 1058 552 h 7 v 8 h 38 v 8 h 7" class="wire"></path>
+<text x="1105" y="587" font-size="18" class="ref" text-anchor="start">D903</text>
+<text x="1105" y="614" font-size="18" class="value" text-anchor="start">肖特基 · 型号待定</text>
+<text x="1061" y="554" font-size="16" class="pin" text-anchor="end">K</text>
+<text x="1061" y="613" font-size="16" class="pin" text-anchor="end">A</text>
+<line x1="856" y1="498" x2="1210" y2="498" class="wire" data-wire="BUCK5_FB"></line>
+<text x="1010" y="480" font-size="18" class="net" data-net="BUCK5_FB" data-area="02  U901 · 电池母线 → 逻辑 +5V" tabindex="0" role="button" aria-label="网络 BUCK5_FB，02  U901 · 电池母线 → 逻辑 +5V" text-anchor="end">BUCK5_FB</text>
+<line x1="1210" y1="434" x2="1210" y2="441" class="wire" data-wire="+5V"></line>
+<line x1="1210" y1="475" x2="1210" y2="498" class="wire" data-wire="BUCK5_FB"></line>
+<rect x="1201" y="441" width="18" height="34" class="symbol"></rect>
+<text x="1190" y="459" font-size="17" class="ref" text-anchor="end">R905</text>
+<text x="1190" y="486" font-size="17" class="value" text-anchor="end">53.6k / 1%</text>
+<line x1="1210" y1="498" x2="1210" y2="649" class="wire" data-wire="BUCK5_FB"></line>
+<line x1="1210" y1="683" x2="1210" y2="825" class="wire" data-wire="GND"></line>
+<rect x="1201" y="649" width="18" height="34" class="symbol"></rect>
+<text x="1190" y="667" font-size="18" class="ref" text-anchor="end">R906</text>
+<text x="1190" y="694" font-size="18" class="value" text-anchor="end">10.2k / 1%</text>
+<circle cx="1210" cy="498" r="4" class="junction"></circle>
+<line x1="856" y1="562" x2="976" y2="562" class="wire" data-wire="BUCK5_COMP"></line>
+<text x="970" y="545" font-size="18" class="net" data-net="BUCK5_COMP" data-area="02  U901 · 电池母线 → 逻辑 +5V" tabindex="0" role="button" aria-label="网络 BUCK5_COMP，02  U901 · 电池母线 → 逻辑 +5V" text-anchor="end">BUCK5_COMP</text>
+<line x1="907" y1="562" x2="907" y2="625" class="wire" data-wire="BUCK5_COMP"></line>
+<line x1="907" y1="659" x2="907" y2="703" class="wire" data-wire="BUCK5_COMP_RC"></line>
+<rect x="898" y="625" width="18" height="34" class="symbol"></rect>
+<text x="887" y="643" font-size="18" class="ref" text-anchor="end">R904</text>
+<text x="887" y="670" font-size="18" class="value" text-anchor="end">33.2k</text>
+<line x1="907" y1="703" x2="907" y2="746" class="wire" data-wire="BUCK5_COMP_RC"></line>
+<line x1="907" y1="758" x2="907" y2="825" class="wire" data-wire="GND"></line>
+<line x1="891" y1="746" x2="923" y2="746" class="wire"></line>
+<line x1="891" y1="758" x2="923" y2="758" class="wire"></line>
+<text x="887" y="753" font-size="18" class="ref" text-anchor="end">C907</text>
+<text x="887" y="780" font-size="18" class="value" text-anchor="end">3.3nF</text>
+<text x="888" y="707" font-size="16" class="net" data-net="BUCK5_COMP_RC" data-area="02  U901 · 电池母线 → 逻辑 +5V" tabindex="0" role="button" aria-label="网络 BUCK5_COMP_RC，02  U901 · 电池母线 → 逻辑 +5V" text-anchor="end">BUCK5_COMP_RC</text>
+<line x1="976" y1="562" x2="976" y2="724" class="wire" data-wire="BUCK5_COMP"></line>
+<line x1="976" y1="736" x2="976" y2="825" class="wire" data-wire="GND"></line>
+<line x1="960" y1="724" x2="992" y2="724" class="wire"></line>
+<line x1="960" y1="736" x2="992" y2="736" class="wire"></line>
+<text x="996" y="731" font-size="15" class="ref" text-anchor="start">C908</text>
+<text x="996" y="758" font-size="15" class="value" text-anchor="start">22pF / DNP</text>
+<circle cx="907" cy="562" r="4" class="junction"></circle>
+<line x1="1325" y1="434" x2="1325" y2="606" class="wire" data-wire="+5V"></line>
+<line x1="1325" y1="618" x2="1325" y2="825" class="wire" data-wire="GND"></line>
+<line x1="1309" y1="606" x2="1341" y2="606" class="wire"></line>
+<line x1="1309" y1="618" x2="1341" y2="618" class="wire"></line>
+<text x="1305" y="613" font-size="15" class="ref" text-anchor="end">C905</text>
+<text x="1305" y="640" font-size="15" class="value" text-anchor="end">47µF / 10V</text>
+<line x1="1436" y1="434" x2="1436" y2="606" class="wire" data-wire="+5V"></line>
+<line x1="1436" y1="618" x2="1436" y2="825" class="wire" data-wire="GND"></line>
+<line x1="1420" y1="606" x2="1452" y2="606" class="wire"></line>
+<line x1="1420" y1="618" x2="1452" y2="618" class="wire"></line>
+<text x="1416" y="613" font-size="15" class="ref" text-anchor="end">C906</text>
+<text x="1416" y="640" font-size="15" class="value" text-anchor="end">47µF / 10V</text>
+<line x1="1547" y1="434" x2="1547" y2="606" class="wire" data-wire="+5V"></line>
+<line x1="1547" y1="618" x2="1547" y2="825" class="wire" data-wire="GND"></line>
+<line x1="1531" y1="606" x2="1563" y2="606" class="wire"></line>
+<line x1="1531" y1="618" x2="1563" y2="618" class="wire"></line>
+<text x="1527" y="613" font-size="15" class="ref" text-anchor="end">C913</text>
+<text x="1527" y="640" font-size="15" class="value" text-anchor="end">47µF / 10V</text>
+<line x1="1658" y1="434" x2="1658" y2="606" class="wire" data-wire="+5V"></line>
+<line x1="1658" y1="618" x2="1658" y2="825" class="wire" data-wire="GND"></line>
+<line x1="1642" y1="606" x2="1674" y2="606" class="wire"></line>
+<line x1="1642" y1="618" x2="1674" y2="618" class="wire"></line>
+<text x="1638" y="613" font-size="15" class="ref" text-anchor="end">C914</text>
+<text x="1638" y="640" font-size="15" class="value" text-anchor="end">47µF / 10V</text>
+<circle cx="1210" cy="434" r="4" class="junction"></circle>
+<circle cx="1325" cy="434" r="4" class="junction"></circle>
+<circle cx="1436" cy="434" r="4" class="junction"></circle>
+<circle cx="1547" cy="434" r="4" class="junction"></circle>
+<circle cx="1658" cy="434" r="4" class="junction"></circle>
+<line x1="95" y1="825" x2="1658" y2="825" class="wire" data-wire="GND"></line>
+<circle cx="222" cy="825" r="4" class="junction"></circle>
+<circle cx="370" cy="825" r="4" class="junction"></circle>
+<circle cx="438" cy="825" r="4" class="junction"></circle>
+<circle cx="750" cy="825" r="4" class="junction"></circle>
+<circle cx="907" cy="825" r="4" class="junction"></circle>
+<circle cx="976" cy="825" r="4" class="junction"></circle>
+<circle cx="1084" cy="825" r="4" class="junction"></circle>
+<circle cx="1210" cy="825" r="4" class="junction"></circle>
+<circle cx="1325" cy="825" r="4" class="junction"></circle>
+<circle cx="1436" cy="825" r="4" class="junction"></circle>
+<circle cx="1547" cy="825" r="4" class="junction"></circle>
+<line x1="750" y1="825" x2="750" y2="834" class="wire"></line>
+<line x1="737" y1="834" x2="763" y2="834" class="wire"></line>
+<line x1="742" y1="840" x2="758" y2="840" class="wire"></line>
+<line x1="747" y1="846" x2="753" y2="846" class="wire"></line>
+<text x="775" y="860" font-size="18" class="net" data-net="GND" data-area="02  U901 · 电池母线 → 逻辑 +5V" tabindex="0" role="button" aria-label="网络 GND，02  U901 · 电池母线 → 逻辑 +5V" text-anchor="start">GND</text>
+<text x="40" y="944" font-size="20" class="muted">来源：SCT2650 Rev1.3 p2–3 脚表、p12 分压/频率、p14 二极管、p17 表3。</text>
+<text x="40" y="972" font-size="20" class="muted">用户输入 STC2650；本图采用 SCT2650STER 候选。EN 接输入，低电截止由 BMS / 系统另行确定。</text>
+<text x="40" y="1000" font-size="20" class="muted">两路 5 V 独立稳压、共输入和地；输出不得并联。DNP 默认不装。</text>
+<text x="40" y="1028" font-size="20" class="muted">逻辑 +5V 同时给后级 U902 供电；主控使用 U902 的 +3V3。</text>
+<text x="40" y="1056" font-size="20" class="muted">芯片、续流二极管和电感的温升，以及带载瞬态，均需实测。</text>
+<g class="package-labels" id="package-U901" data-package-ref="U901" data-package-status="条件候选"><text x="655" y="274" text-anchor="middle" data-package-code="C2840771" title="单击选中 C2840771，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C2840771，按 C 复制">C2840771</text></g><g class="package-labels" id="package-C902" data-package-ref="C902" data-package-status="条件候选"><text x="115" y="543" text-anchor="start" data-package-code="C6120029" title="单击选中 C6120029，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C6120029，按 C 复制">C6120029</text></g><g class="package-labels" id="package-C903" data-package-ref="C903" data-package-status="商品已核对"><text x="242" y="543" text-anchor="start" data-package-code="C398816" title="单击选中 C398816，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C398816，按 C 复制">C398816</text></g><g class="package-labels" id="package-R903" data-package-ref="R903" data-package-status="商品已核对"><text x="350" y="686" text-anchor="end" data-package-code="C25811" title="单击选中 C25811，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C25811，按 C 复制">C25811</text></g><g class="package-labels" id="package-C904" data-package-ref="C904" data-package-status="商品已核对"><text x="990" y="174" text-anchor="middle" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-L901" data-package-ref="L901" data-package-status="待选型"><text x="1144" y="349" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-D903" data-package-ref="D903" data-package-status="待选型"><text x="1117" y="564" text-anchor="start">待选型</text></g><g class="package-labels" id="package-R905" data-package-ref="R905" data-package-status="商品已核对"><text x="1230" y="420" text-anchor="start" data-package-code="C23074" title="单击选中 C23074，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C23074，按 C 复制">C23074</text></g><g class="package-labels" id="package-R906" data-package-ref="R906" data-package-status="商品已核对"><text x="1190" y="644" text-anchor="end" data-package-code="C22772" title="单击选中 C22772，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22772，按 C 复制">C22772</text></g><g class="package-labels" id="package-R904" data-package-ref="R904" data-package-status="商品已核对"><text x="887" y="620" text-anchor="end" data-package-code="C23003" title="单击选中 C23003，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C23003，按 C 复制">C23003</text></g><g class="package-labels" id="package-C907" data-package-ref="C907" data-package-status="商品已核对"><text x="887" y="730" text-anchor="end" data-package-code="C1613" title="单击选中 C1613，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C1613，按 C 复制">C1613</text></g><g class="package-labels" id="package-C908" data-package-ref="C908" data-package-status="商品已核对" data-package-dnp="true"><text x="996" y="711" text-anchor="start" data-package-code="C1653" title="单击选中 C1653，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C1653，按 C 复制">C1653</text></g><g class="package-labels" id="package-C905" data-package-ref="C905" data-package-status="条件候选"><text x="1305" y="593" text-anchor="end" data-package-code="C2932477" title="单击选中 C2932477，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C2932477，按 C 复制">C2932477</text></g><g class="package-labels" id="package-C906" data-package-ref="C906" data-package-status="条件候选"><text x="1416" y="593" text-anchor="end" data-package-code="C2932477" title="单击选中 C2932477，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C2932477，按 C 复制">C2932477</text></g><g class="package-labels" id="package-C913" data-package-ref="C913" data-package-status="条件候选"><text x="1527" y="593" text-anchor="end" data-package-code="C2932477" title="单击选中 C2932477，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C2932477，按 C 复制">C2932477</text></g><g class="package-labels" id="package-C914" data-package-ref="C914" data-package-status="条件候选"><text x="1638" y="593" text-anchor="end" data-package-code="C2932477" title="单击选中 C2932477，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C2932477，按 C 复制">C2932477</text></g></g></g></svg></div><a class="detail" href="原理图设计.html?module=power-buck5#schematic">在整板图中追踪网络 →</a></section>
+<section id="power-servo5" aria-label="舵机 5 V · U903"><div class="diagram"><svg viewBox="5390 200 1770 1160" role="img" aria-label="舵机 5 V · U903"><g data-panel="power-servo5" transform="translate(3600 -450)"><g id="power-servo5"><rect x="1790" y="650" width="1770" height="1160" rx="10" class="panel"></rect>
+<text x="1812" y="688" font-size="27" class="heading">03  U903 · 电池母线 → 舵机 +5V_SERVO</text>
+<text x="1812" y="719" font-size="18" class="muted">SCT2650STER 候选 · 5 V / 500 kHz 原厂参考 · 导线交叉处有圆点才连通。</text>
+</g>
+<g transform="translate(1790 650)">
+<rect x="480" y="280" width="350" height="356" rx="4" class="chip"></rect>
+<text x="655" y="309" font-size="22" class="ref" text-anchor="middle">U903</text>
+<text x="655" y="337" font-size="20" class="heading" text-anchor="middle">SCT2650STER</text>
+<line x1="454" y1="370" x2="480" y2="370" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<text x="490" y="375" font-size="17" class="pin">2 VIN</text>
+<line x1="454" y1="434" x2="480" y2="434" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<text x="490" y="439" font-size="17" class="pin">3 EN</text>
+<line x1="454" y1="498" x2="480" y2="498" class="wire" data-wire="SERVO5_RT"></line>
+<text x="490" y="503" font-size="17" class="pin">4 RT/CLK</text>
+<line x1="454" y1="562" x2="480" y2="562" class="wire" data-wire="GND"></line>
+<text x="490" y="567" font-size="17" class="pin">7 GND</text>
+<line x1="454" y1="626" x2="480" y2="626" class="wire" data-wire="GND"></line>
+<text x="490" y="631" font-size="17" class="pin">9 EP</text>
+<line x1="830" y1="370" x2="856" y2="370" class="wire" data-wire="SERVO5_BOOT"></line>
+<text x="820" y="375" font-size="17" class="pin" text-anchor="end">BOOT 1</text>
+<line x1="830" y1="434" x2="856" y2="434" class="wire" data-wire="SERVO5_SW"></line>
+<text x="820" y="439" font-size="17" class="pin" text-anchor="end">SW 8</text>
+<line x1="830" y1="498" x2="856" y2="498" class="wire" data-wire="SERVO5_FB"></line>
+<text x="820" y="503" font-size="17" class="pin" text-anchor="end">FB 5</text>
+<line x1="830" y1="562" x2="856" y2="562" class="wire" data-wire="SERVO5_COMP"></line>
+<text x="820" y="567" font-size="17" class="pin" text-anchor="end">COMP 6</text>
+<line x1="62" y1="370" x2="454" y2="370" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<text x="62" y="351" font-size="24" class="net" data-net="BAT_SENSE_PROTECTED" data-area="03  U903 · 电池母线 → 舵机 +5V_SERVO" tabindex="0" role="button" aria-label="网络 BAT_SENSE_PROTECTED，03  U903 · 电池母线 → 舵机 +5V_SERVO" text-anchor="start">BAT_SENSE_PROTECTED</text>
+<line x1="352" y1="370" x2="352" y2="434" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<line x1="352" y1="434" x2="454" y2="434" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<circle cx="95" cy="370" r="4" class="junction"></circle>
+<circle cx="222" cy="370" r="4" class="junction"></circle>
+<circle cx="352" cy="370" r="4" class="junction"></circle>
+<line x1="95" y1="370" x2="95" y2="559" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<line x1="95" y1="571" x2="95" y2="825" class="wire" data-wire="GND"></line>
+<line x1="79" y1="559" x2="111" y2="559" class="wire"></line>
+<line x1="79" y1="571" x2="111" y2="571" class="wire"></line>
+<text x="115" y="566" font-size="18" class="ref" text-anchor="start">C921</text>
+<text x="115" y="593" font-size="18" class="value" text-anchor="start">10µF / 63V</text>
+<line x1="222" y1="370" x2="222" y2="559" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<line x1="222" y1="571" x2="222" y2="825" class="wire" data-wire="GND"></line>
+<line x1="206" y1="559" x2="238" y2="559" class="wire"></line>
+<line x1="206" y1="571" x2="238" y2="571" class="wire"></line>
+<text x="242" y="566" font-size="18" class="ref" text-anchor="start">C922</text>
+<text x="242" y="593" font-size="18" class="value" text-anchor="start">100nF / 63V</text>
+<line x1="454" y1="498" x2="370" y2="498" class="wire" data-wire="SERVO5_RT"></line>
+<line x1="370" y1="498" x2="370" y2="674" class="wire" data-wire="SERVO5_RT"></line>
+<text x="370" y="479" font-size="17" class="net" data-net="SERVO5_RT" data-area="03  U903 · 电池母线 → 舵机 +5V_SERVO" tabindex="0" role="button" aria-label="网络 SERVO5_RT，03  U903 · 电池母线 → 舵机 +5V_SERVO" text-anchor="middle">SERVO5_RT</text>
+<line x1="370" y1="674" x2="370" y2="694" class="wire" data-wire="SERVO5_RT"></line>
+<line x1="370" y1="728" x2="370" y2="825" class="wire" data-wire="GND"></line>
+<rect x="361" y="694" width="18" height="34" class="symbol"></rect>
+<text x="350" y="712" font-size="21" class="ref" text-anchor="end">R921</text>
+<text x="350" y="739" font-size="21" class="value" text-anchor="end">200k</text>
+<line x1="454" y1="562" x2="438" y2="562" class="wire" data-wire="GND"></line>
+<line x1="438" y1="562" x2="438" y2="825" class="wire" data-wire="GND"></line>
+<line x1="454" y1="626" x2="438" y2="626" class="wire" data-wire="GND"></line>
+<circle cx="438" cy="626" r="4" class="junction"></circle>
+<line x1="856" y1="370" x2="908" y2="370" class="wire" data-wire="SERVO5_BOOT"></line>
+<line x1="908" y1="370" x2="908" y2="260" class="wire" data-wire="SERVO5_BOOT"></line>
+<line x1="908" y1="260" x2="984" y2="260" class="wire" data-wire="SERVO5_BOOT"></line>
+<line x1="984" y1="244" x2="984" y2="276" class="wire"></line>
+<line x1="996" y1="244" x2="996" y2="276" class="wire"></line>
+<text x="990" y="200" font-size="21" class="ref" text-anchor="middle">C923</text>
+<text x="990" y="227" font-size="21" class="value" text-anchor="middle">100nF</text>
+<text x="893" y="254" font-size="18" class="net" data-net="SERVO5_BOOT" data-area="03  U903 · 电池母线 → 舵机 +5V_SERVO" tabindex="0" role="button" aria-label="网络 SERVO5_BOOT，03  U903 · 电池母线 → 舵机 +5V_SERVO" text-anchor="end">SERVO5_BOOT</text>
+<line x1="996" y1="260" x2="1084" y2="260" class="wire" data-wire="SERVO5_SW"></line>
+<line x1="1084" y1="260" x2="1084" y2="434" class="wire" data-wire="SERVO5_SW"></line>
+<text x="1084" y="241" font-size="18" class="net" data-net="SERVO5_SW" data-area="03  U903 · 电池母线 → 舵机 +5V_SERVO" tabindex="0" role="button" aria-label="网络 SERVO5_SW，03  U903 · 电池母线 → 舵机 +5V_SERVO" text-anchor="middle">SERVO5_SW</text>
+<line x1="856" y1="434" x2="1102" y2="434" class="wire" data-wire="SERVO5_SW"></line>
+<path d="M 1102 434 q 10 -27 21 0 q 10 -27 21 0 q 10 -27 21 0 q 10 -27 21 0" class="symbol"></path>
+<text x="1144" y="375" font-size="21" class="ref" text-anchor="middle">L903</text>
+<text x="1144" y="402" font-size="21" class="value" text-anchor="middle">7.8µH</text>
+<line x1="1186" y1="434" x2="1670" y2="434" class="wire" data-wire="+5V_SERVO"></line>
+<text x="1670" y="414" font-size="24" class="net" data-net="+5V_SERVO" data-area="03  U903 · 电池母线 → 舵机 +5V_SERVO" tabindex="0" role="button" aria-label="网络 +5V_SERVO，03  U903 · 电池母线 → 舵机 +5V_SERVO" text-anchor="end">+5V_SERVO</text>
+<circle cx="1084" cy="434" r="4" class="junction"></circle>
+<line x1="1084" y1="434" x2="1084" y2="560" class="wire" data-wire="SERVO5_SW"></line>
+<line x1="1084" y1="596" x2="1084" y2="825" class="wire" data-wire="GND"></line>
+<path d="M 1065 596 h 38 l -19 -36 Z" class="symbol"></path>
+<path d="M 1058 552 h 7 v 8 h 38 v 8 h 7" class="wire"></path>
+<text x="1105" y="587" font-size="18" class="ref" text-anchor="start">D904</text>
+<text x="1105" y="614" font-size="18" class="value" text-anchor="start">肖特基 · 型号待定</text>
+<text x="1061" y="554" font-size="16" class="pin" text-anchor="end">K</text>
+<text x="1061" y="613" font-size="16" class="pin" text-anchor="end">A</text>
+<line x1="856" y1="498" x2="1210" y2="498" class="wire" data-wire="SERVO5_FB"></line>
+<text x="1010" y="480" font-size="18" class="net" data-net="SERVO5_FB" data-area="03  U903 · 电池母线 → 舵机 +5V_SERVO" tabindex="0" role="button" aria-label="网络 SERVO5_FB，03  U903 · 电池母线 → 舵机 +5V_SERVO" text-anchor="end">SERVO5_FB</text>
+<line x1="1210" y1="434" x2="1210" y2="441" class="wire" data-wire="+5V_SERVO"></line>
+<line x1="1210" y1="475" x2="1210" y2="498" class="wire" data-wire="SERVO5_FB"></line>
+<rect x="1201" y="441" width="18" height="34" class="symbol"></rect>
+<text x="1190" y="459" font-size="17" class="ref" text-anchor="end">R922</text>
+<text x="1190" y="486" font-size="17" class="value" text-anchor="end">53.6k / 1%</text>
+<line x1="1210" y1="498" x2="1210" y2="649" class="wire" data-wire="SERVO5_FB"></line>
+<line x1="1210" y1="683" x2="1210" y2="825" class="wire" data-wire="GND"></line>
+<rect x="1201" y="649" width="18" height="34" class="symbol"></rect>
+<text x="1190" y="667" font-size="18" class="ref" text-anchor="end">R923</text>
+<text x="1190" y="694" font-size="18" class="value" text-anchor="end">10.2k / 1%</text>
+<circle cx="1210" cy="498" r="4" class="junction"></circle>
+<line x1="856" y1="562" x2="976" y2="562" class="wire" data-wire="SERVO5_COMP"></line>
+<text x="970" y="545" font-size="18" class="net" data-net="SERVO5_COMP" data-area="03  U903 · 电池母线 → 舵机 +5V_SERVO" tabindex="0" role="button" aria-label="网络 SERVO5_COMP，03  U903 · 电池母线 → 舵机 +5V_SERVO" text-anchor="end">SERVO5_COMP</text>
+<line x1="907" y1="562" x2="907" y2="625" class="wire" data-wire="SERVO5_COMP"></line>
+<line x1="907" y1="659" x2="907" y2="703" class="wire" data-wire="SERVO5_COMP_RC"></line>
+<rect x="898" y="625" width="18" height="34" class="symbol"></rect>
+<text x="887" y="643" font-size="18" class="ref" text-anchor="end">R924</text>
+<text x="887" y="670" font-size="18" class="value" text-anchor="end">33.2k</text>
+<line x1="907" y1="703" x2="907" y2="746" class="wire" data-wire="SERVO5_COMP_RC"></line>
+<line x1="907" y1="758" x2="907" y2="825" class="wire" data-wire="GND"></line>
+<line x1="891" y1="746" x2="923" y2="746" class="wire"></line>
+<line x1="891" y1="758" x2="923" y2="758" class="wire"></line>
+<text x="887" y="753" font-size="18" class="ref" text-anchor="end">C928</text>
+<text x="887" y="780" font-size="18" class="value" text-anchor="end">3.3nF</text>
+<text x="888" y="707" font-size="16" class="net" data-net="SERVO5_COMP_RC" data-area="03  U903 · 电池母线 → 舵机 +5V_SERVO" tabindex="0" role="button" aria-label="网络 SERVO5_COMP_RC，03  U903 · 电池母线 → 舵机 +5V_SERVO" text-anchor="end">SERVO5_COMP_RC</text>
+<line x1="976" y1="562" x2="976" y2="724" class="wire" data-wire="SERVO5_COMP"></line>
+<line x1="976" y1="736" x2="976" y2="825" class="wire" data-wire="GND"></line>
+<line x1="960" y1="724" x2="992" y2="724" class="wire"></line>
+<line x1="960" y1="736" x2="992" y2="736" class="wire"></line>
+<text x="996" y="731" font-size="15" class="ref" text-anchor="start">C929</text>
+<text x="996" y="758" font-size="15" class="value" text-anchor="start">22pF / DNP</text>
+<circle cx="907" cy="562" r="4" class="junction"></circle>
+<line x1="1325" y1="434" x2="1325" y2="606" class="wire" data-wire="+5V_SERVO"></line>
+<line x1="1325" y1="618" x2="1325" y2="825" class="wire" data-wire="GND"></line>
+<line x1="1309" y1="606" x2="1341" y2="606" class="wire"></line>
+<line x1="1309" y1="618" x2="1341" y2="618" class="wire"></line>
+<text x="1305" y="613" font-size="15" class="ref" text-anchor="end">C924</text>
+<text x="1305" y="640" font-size="15" class="value" text-anchor="end">47µF / 10V</text>
+<line x1="1436" y1="434" x2="1436" y2="606" class="wire" data-wire="+5V_SERVO"></line>
+<line x1="1436" y1="618" x2="1436" y2="825" class="wire" data-wire="GND"></line>
+<line x1="1420" y1="606" x2="1452" y2="606" class="wire"></line>
+<line x1="1420" y1="618" x2="1452" y2="618" class="wire"></line>
+<text x="1416" y="613" font-size="15" class="ref" text-anchor="end">C925</text>
+<text x="1416" y="640" font-size="15" class="value" text-anchor="end">47µF / 10V</text>
+<line x1="1547" y1="434" x2="1547" y2="606" class="wire" data-wire="+5V_SERVO"></line>
+<line x1="1547" y1="618" x2="1547" y2="825" class="wire" data-wire="GND"></line>
+<line x1="1531" y1="606" x2="1563" y2="606" class="wire"></line>
+<line x1="1531" y1="618" x2="1563" y2="618" class="wire"></line>
+<text x="1527" y="613" font-size="15" class="ref" text-anchor="end">C926</text>
+<text x="1527" y="640" font-size="15" class="value" text-anchor="end">47µF / 10V</text>
+<line x1="1658" y1="434" x2="1658" y2="606" class="wire" data-wire="+5V_SERVO"></line>
+<line x1="1658" y1="618" x2="1658" y2="825" class="wire" data-wire="GND"></line>
+<line x1="1642" y1="606" x2="1674" y2="606" class="wire"></line>
+<line x1="1642" y1="618" x2="1674" y2="618" class="wire"></line>
+<text x="1638" y="613" font-size="15" class="ref" text-anchor="end">C927</text>
+<text x="1638" y="640" font-size="15" class="value" text-anchor="end">47µF / 10V</text>
+<circle cx="1210" cy="434" r="4" class="junction"></circle>
+<circle cx="1325" cy="434" r="4" class="junction"></circle>
+<circle cx="1436" cy="434" r="4" class="junction"></circle>
+<circle cx="1547" cy="434" r="4" class="junction"></circle>
+<circle cx="1658" cy="434" r="4" class="junction"></circle>
+<line x1="95" y1="825" x2="1658" y2="825" class="wire" data-wire="GND"></line>
+<circle cx="222" cy="825" r="4" class="junction"></circle>
+<circle cx="370" cy="825" r="4" class="junction"></circle>
+<circle cx="438" cy="825" r="4" class="junction"></circle>
+<circle cx="750" cy="825" r="4" class="junction"></circle>
+<circle cx="907" cy="825" r="4" class="junction"></circle>
+<circle cx="976" cy="825" r="4" class="junction"></circle>
+<circle cx="1084" cy="825" r="4" class="junction"></circle>
+<circle cx="1210" cy="825" r="4" class="junction"></circle>
+<circle cx="1325" cy="825" r="4" class="junction"></circle>
+<circle cx="1436" cy="825" r="4" class="junction"></circle>
+<circle cx="1547" cy="825" r="4" class="junction"></circle>
+<line x1="750" y1="825" x2="750" y2="834" class="wire"></line>
+<line x1="737" y1="834" x2="763" y2="834" class="wire"></line>
+<line x1="742" y1="840" x2="758" y2="840" class="wire"></line>
+<line x1="747" y1="846" x2="753" y2="846" class="wire"></line>
+<text x="775" y="860" font-size="18" class="net" data-net="GND" data-area="03  U903 · 电池母线 → 舵机 +5V_SERVO" tabindex="0" role="button" aria-label="网络 GND，03  U903 · 电池母线 → 舵机 +5V_SERVO" text-anchor="start">GND</text>
+<text x="40" y="944" font-size="20" class="muted">来源：SCT2650 Rev1.3 p2–3 脚表、p12 分压/频率、p14 二极管、p17 表3。</text>
+<text x="40" y="972" font-size="20" class="muted">用户输入 STC2650；本图采用 SCT2650STER 候选。EN 接输入，低电截止由 BMS / 系统另行确定。</text>
+<text x="40" y="1000" font-size="20" class="muted">两路 5 V 独立稳压、共输入和地；输出不得并联。DNP 默认不装。</text>
+<text x="40" y="1028" font-size="20" class="muted">舵机仅接 +5V_SERVO；运行/堵转电流、储能、线径和接口配额待验证。</text>
+<text x="40" y="1056" font-size="20" class="muted">芯片、续流二极管和电感的温升，以及带载瞬态，均需实测。</text>
+<g class="package-labels" id="package-U903" data-package-ref="U903" data-package-status="条件候选"><text x="655" y="274" text-anchor="middle" data-package-code="C2840771" title="单击选中 C2840771，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C2840771，按 C 复制">C2840771</text></g><g class="package-labels" id="package-C921" data-package-ref="C921" data-package-status="条件候选"><text x="115" y="543" text-anchor="start" data-package-code="C6120029" title="单击选中 C6120029，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C6120029，按 C 复制">C6120029</text></g><g class="package-labels" id="package-C922" data-package-ref="C922" data-package-status="商品已核对"><text x="242" y="543" text-anchor="start" data-package-code="C398816" title="单击选中 C398816，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C398816，按 C 复制">C398816</text></g><g class="package-labels" id="package-R921" data-package-ref="R921" data-package-status="商品已核对"><text x="350" y="686" text-anchor="end" data-package-code="C25811" title="单击选中 C25811，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C25811，按 C 复制">C25811</text></g><g class="package-labels" id="package-C923" data-package-ref="C923" data-package-status="商品已核对"><text x="990" y="174" text-anchor="middle" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-L903" data-package-ref="L903" data-package-status="待选型"><text x="1144" y="349" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-D904" data-package-ref="D904" data-package-status="待选型"><text x="1117" y="564" text-anchor="start">待选型</text></g><g class="package-labels" id="package-R922" data-package-ref="R922" data-package-status="商品已核对"><text x="1230" y="420" text-anchor="start" data-package-code="C23074" title="单击选中 C23074，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C23074，按 C 复制">C23074</text></g><g class="package-labels" id="package-R923" data-package-ref="R923" data-package-status="商品已核对"><text x="1190" y="644" text-anchor="end" data-package-code="C22772" title="单击选中 C22772，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22772，按 C 复制">C22772</text></g><g class="package-labels" id="package-R924" data-package-ref="R924" data-package-status="商品已核对"><text x="887" y="620" text-anchor="end" data-package-code="C23003" title="单击选中 C23003，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C23003，按 C 复制">C23003</text></g><g class="package-labels" id="package-C928" data-package-ref="C928" data-package-status="商品已核对"><text x="887" y="730" text-anchor="end" data-package-code="C1613" title="单击选中 C1613，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C1613，按 C 复制">C1613</text></g><g class="package-labels" id="package-C929" data-package-ref="C929" data-package-status="商品已核对" data-package-dnp="true"><text x="996" y="711" text-anchor="start" data-package-code="C1653" title="单击选中 C1653，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C1653，按 C 复制">C1653</text></g><g class="package-labels" id="package-C924" data-package-ref="C924" data-package-status="条件候选"><text x="1305" y="593" text-anchor="end" data-package-code="C2932477" title="单击选中 C2932477，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C2932477，按 C 复制">C2932477</text></g><g class="package-labels" id="package-C925" data-package-ref="C925" data-package-status="条件候选"><text x="1416" y="593" text-anchor="end" data-package-code="C2932477" title="单击选中 C2932477，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C2932477，按 C 复制">C2932477</text></g><g class="package-labels" id="package-C926" data-package-ref="C926" data-package-status="条件候选"><text x="1527" y="593" text-anchor="end" data-package-code="C2932477" title="单击选中 C2932477，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C2932477，按 C 复制">C2932477</text></g><g class="package-labels" id="package-C927" data-package-ref="C927" data-package-status="条件候选"><text x="1638" y="593" text-anchor="end" data-package-code="C2932477" title="单击选中 C2932477，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C2932477，按 C 复制">C2932477</text></g></g></g></svg></div><a class="detail" href="原理图设计.html?module=power-servo5#schematic">在整板图中追踪网络 →</a></section>
+<section id="power-buck33" aria-label="主控 3.3 V · U902"><div class="diagram"><svg viewBox="40 690 1730 1160" role="img" aria-label="主控 3.3 V · U902"><g data-panel="power-buck33" transform="translate(0 -1140)"><g id="power-buck33"><rect x="40" y="1830" width="1730" height="1160" rx="10" class="panel"></rect>
+<text x="62" y="1868" font-size="27" class="heading">04  U902 · 逻辑 +5V → 主控 +3V3</text>
+<text x="62" y="1899" font-size="18" class="muted">TPS62132RGT · 同步降压 · 固定 3.3 V：VOS 接输出，FB 接地。</text>
+</g>
+<g transform="translate(40 1830)">
+<rect x="470" y="240" width="370" height="484" rx="4" class="chip"></rect>
+<text x="655" y="269" font-size="22" class="ref" text-anchor="middle">U902</text>
+<text x="655" y="297" font-size="20" class="heading" text-anchor="middle">TPS62132RGT</text>
+<line x1="444" y1="330" x2="470" y2="330" class="wire" data-wire="+5V"></line>
+<text x="480" y="335" font-size="17" class="pin">11 PVIN</text>
+<line x1="444" y1="378" x2="470" y2="378" class="wire" data-wire="+5V"></line>
+<text x="480" y="383" font-size="17" class="pin">12 PVIN</text>
+<line x1="444" y1="426" x2="470" y2="426" class="wire" data-wire="+5V"></line>
+<text x="480" y="431" font-size="17" class="pin">10 AVIN</text>
+<line x1="444" y1="474" x2="470" y2="474" class="wire" data-wire="+5V"></line>
+<text x="480" y="479" font-size="17" class="pin">13 EN</text>
+<line x1="444" y1="522" x2="470" y2="522" class="wire" data-wire="BUCK33_SS"></line>
+<text x="480" y="527" font-size="17" class="pin">9 SS/TR</text>
+<line x1="444" y1="570" x2="470" y2="570" class="wire" data-wire="GND"></line>
+<text x="480" y="575" font-size="17" class="pin">8 DEF</text>
+<line x1="444" y1="618" x2="470" y2="618" class="wire" data-wire="GND"></line>
+<text x="480" y="623" font-size="17" class="pin">5 FB</text>
+<line x1="444" y1="666" x2="470" y2="666" class="wire" data-wire="GND"></line>
+<text x="480" y="671" font-size="17" class="pin">6 AGND</text>
+<line x1="840" y1="330" x2="866" y2="330" class="wire" data-wire="BUCK33_SW"></line>
+<text x="830" y="335" font-size="17" class="pin" text-anchor="end">SW 1</text>
+<line x1="840" y1="378" x2="866" y2="378" class="wire" data-wire="BUCK33_SW"></line>
+<text x="830" y="383" font-size="17" class="pin" text-anchor="end">SW 2</text>
+<line x1="840" y1="426" x2="866" y2="426" class="wire" data-wire="BUCK33_SW"></line>
+<text x="830" y="431" font-size="17" class="pin" text-anchor="end">SW 3</text>
+<line x1="840" y1="474" x2="866" y2="474" class="wire" data-wire="+3V3"></line>
+<text x="830" y="479" font-size="17" class="pin" text-anchor="end">VOS 14</text>
+<line x1="840" y1="522" x2="866" y2="522" class="wire" data-wire="+3V3"></line>
+<text x="830" y="527" font-size="17" class="pin" text-anchor="end">FSW 7</text>
+<line x1="840" y1="570" x2="866" y2="570" class="wire" data-wire="PGOOD_3V3"></line>
+<text x="830" y="575" font-size="17" class="pin" text-anchor="end">PG 4</text>
+<line x1="840" y1="618" x2="866" y2="618" class="wire" data-wire="GND"></line>
+<text x="830" y="623" font-size="17" class="pin" text-anchor="end">PGND 15</text>
+<line x1="840" y1="666" x2="866" y2="666" class="wire" data-wire="GND"></line>
+<text x="830" y="671" font-size="17" class="pin" text-anchor="end">PGND 16</text>
+<line x1="840" y1="714" x2="866" y2="714" class="wire" data-wire="GND"></line>
+<text x="830" y="719" font-size="17" class="pin" text-anchor="end">Thermal Pad EP</text>
+<line x1="62" y1="330" x2="444" y2="330" class="wire" data-wire="+5V"></line>
+<text x="62" y="308" font-size="24" class="net" data-net="+5V" data-area="04  U902 · 逻辑 +5V → 主控 +3V3" tabindex="0" role="button" aria-label="网络 +5V，04  U902 · 逻辑 +5V → 主控 +3V3" text-anchor="start">+5V</text>
+<line x1="379" y1="330" x2="379" y2="474" class="wire" data-wire="+5V"></line>
+<line x1="379" y1="474" x2="444" y2="474" class="wire" data-wire="+5V"></line>
+<line x1="379" y1="378" x2="444" y2="378" class="wire" data-wire="+5V"></line>
+<circle cx="379" cy="378" r="4" class="junction"></circle>
+<line x1="379" y1="426" x2="444" y2="426" class="wire" data-wire="+5V"></line>
+<circle cx="379" cy="426" r="4" class="junction"></circle>
+<circle cx="78" cy="330" r="4" class="junction"></circle>
+<circle cx="210" cy="330" r="4" class="junction"></circle>
+<circle cx="379" cy="330" r="4" class="junction"></circle>
+<line x1="78" y1="330" x2="78" y2="574" class="wire" data-wire="+5V"></line>
+<line x1="78" y1="586" x2="78" y2="840" class="wire" data-wire="GND"></line>
+<line x1="62" y1="574" x2="94" y2="574" class="wire"></line>
+<line x1="62" y1="586" x2="94" y2="586" class="wire"></line>
+<text x="98" y="581" font-size="18" class="ref" text-anchor="start">C909</text>
+<text x="98" y="608" font-size="18" class="value" text-anchor="start">10µF / 25V</text>
+<line x1="210" y1="330" x2="210" y2="574" class="wire" data-wire="+5V"></line>
+<line x1="210" y1="586" x2="210" y2="840" class="wire" data-wire="GND"></line>
+<line x1="194" y1="574" x2="226" y2="574" class="wire"></line>
+<line x1="194" y1="586" x2="226" y2="586" class="wire"></line>
+<text x="230" y="581" font-size="18" class="ref" text-anchor="start">C910</text>
+<text x="230" y="608" font-size="18" class="value" text-anchor="start">100nF / 25V</text>
+<line x1="444" y1="522" x2="350" y2="522" class="wire" data-wire="BUCK33_SS"></line>
+<line x1="350" y1="522" x2="350" y2="675" class="wire" data-wire="BUCK33_SS"></line>
+<text x="350" y="505" font-size="17" class="net" data-net="BUCK33_SS" data-area="04  U902 · 逻辑 +5V → 主控 +3V3" tabindex="0" role="button" aria-label="网络 BUCK33_SS，04  U902 · 逻辑 +5V → 主控 +3V3" text-anchor="middle">BUCK33_SS</text>
+<line x1="350" y1="675" x2="350" y2="708" class="wire" data-wire="BUCK33_SS"></line>
+<line x1="350" y1="720" x2="350" y2="840" class="wire" data-wire="GND"></line>
+<line x1="334" y1="708" x2="366" y2="708" class="wire"></line>
+<line x1="334" y1="720" x2="366" y2="720" class="wire"></line>
+<text x="330" y="715" font-size="18" class="ref" text-anchor="end">C912</text>
+<text x="330" y="742" font-size="18" class="value" text-anchor="end">3.3nF / 25V</text>
+<line x1="444" y1="570" x2="425" y2="570" class="wire" data-wire="GND"></line>
+<line x1="425" y1="570" x2="425" y2="840" class="wire" data-wire="GND"></line>
+<line x1="444" y1="618" x2="425" y2="618" class="wire" data-wire="GND"></line>
+<circle cx="425" cy="618" r="4" class="junction"></circle>
+<line x1="444" y1="666" x2="425" y2="666" class="wire" data-wire="GND"></line>
+<circle cx="425" cy="666" r="4" class="junction"></circle>
+<line x1="866" y1="330" x2="1020" y2="330" class="wire" data-wire="BUCK33_SW"></line>
+<line x1="980" y1="330" x2="980" y2="426" class="wire" data-wire="BUCK33_SW"></line>
+<line x1="980" y1="426" x2="866" y2="426" class="wire" data-wire="BUCK33_SW"></line>
+<line x1="980" y1="378" x2="866" y2="378" class="wire" data-wire="BUCK33_SW"></line>
+<circle cx="980" cy="330" r="4" class="junction"></circle>
+<circle cx="980" cy="378" r="4" class="junction"></circle>
+<text x="876" y="309" font-size="17" class="net" data-net="BUCK33_SW" data-area="04  U902 · 逻辑 +5V → 主控 +3V3" tabindex="0" role="button" aria-label="网络 BUCK33_SW，04  U902 · 逻辑 +5V → 主控 +3V3" text-anchor="start">BUCK33_SW</text>
+<path d="M 1020 330 q 10 -27 21 0 q 10 -27 21 0 q 10 -27 21 0 q 10 -27 21 0" class="symbol"></path>
+<text x="1062" y="271" font-size="21" class="ref" text-anchor="middle">L902</text>
+<text x="1062" y="298" font-size="21" class="value" text-anchor="middle">2.2µH</text>
+<line x1="1104" y1="330" x2="1670" y2="330" class="wire" data-wire="+3V3"></line>
+<text x="1670" y="308" font-size="24" class="net" data-net="+3V3" data-area="04  U902 · 逻辑 +5V → 主控 +3V3" tabindex="0" role="button" aria-label="网络 +3V3，04  U902 · 逻辑 +5V → 主控 +3V3" text-anchor="end">+3V3</text>
+<line x1="1210" y1="330" x2="1210" y2="522" class="wire" data-wire="+3V3"></line>
+<line x1="1210" y1="522" x2="866" y2="522" class="wire" data-wire="+3V3"></line>
+<line x1="866" y1="474" x2="1210" y2="474" class="wire" data-wire="+3V3"></line>
+<circle cx="1210" cy="474" r="4" class="junction"></circle>
+<line x1="1610" y1="330" x2="1610" y2="624" class="wire" data-wire="+3V3"></line>
+<line x1="1610" y1="636" x2="1610" y2="840" class="wire" data-wire="GND"></line>
+<line x1="1594" y1="624" x2="1626" y2="624" class="wire"></line>
+<line x1="1594" y1="636" x2="1626" y2="636" class="wire"></line>
+<text x="1590" y="631" font-size="21" class="ref" text-anchor="end">C911</text>
+<text x="1590" y="658" font-size="21" class="value" text-anchor="end">22µF / 6.3V</text>
+<line x1="866" y1="570" x2="1510" y2="570" class="wire" data-wire="PGOOD_3V3"></line>
+<text x="1494" y="550" font-size="20" class="net" data-net="PGOOD_3V3" data-area="04  U902 · 逻辑 +5V → 主控 +3V3" tabindex="0" role="button" aria-label="网络 PGOOD_3V3，04  U902 · 逻辑 +5V → 主控 +3V3" text-anchor="end">PGOOD_3V3</text>
+<line x1="1320" y1="330" x2="1320" y2="426" class="wire" data-wire="+3V3"></line>
+<line x1="1320" y1="460" x2="1320" y2="570" class="wire" data-wire="PGOOD_3V3"></line>
+<rect x="1311" y="426" width="18" height="34" class="symbol"></rect>
+<text x="1340" y="444" font-size="21" class="ref" text-anchor="start">R907</text>
+<text x="1340" y="471" font-size="21" class="value" text-anchor="start">100k / 1%</text>
+<circle cx="1320" cy="570" r="4" class="junction"></circle>
+<circle cx="1210" cy="330" r="4" class="junction"></circle>
+<circle cx="1320" cy="330" r="4" class="junction"></circle>
+<circle cx="1610" cy="330" r="4" class="junction"></circle>
+<circle cx="1460" cy="279" r="7" class="symbol"></circle>
+<line x1="1460" y1="286" x2="1460" y2="330" class="wire" data-wire="+3V3"></line>
+<circle cx="1460" cy="330" r="4" class="junction"></circle>
+<text x="1445" y="285" font-size="18" class="ref" text-anchor="end">TP902</text>
+<circle cx="1510" cy="507" r="7" class="symbol"></circle>
+<line x1="1510" y1="514" x2="1510" y2="570" class="wire" data-wire="PGOOD_3V3"></line>
+<circle cx="1510" cy="570" r="4" class="junction"></circle>
+<text x="1495" y="513" font-size="18" class="ref" text-anchor="end">TP903</text>
+<line x1="866" y1="618" x2="980" y2="618" class="wire" data-wire="GND"></line>
+<line x1="980" y1="618" x2="980" y2="840" class="wire" data-wire="GND"></line>
+<line x1="866" y1="666" x2="980" y2="666" class="wire" data-wire="GND"></line>
+<circle cx="980" cy="666" r="4" class="junction"></circle>
+<line x1="866" y1="714" x2="980" y2="714" class="wire" data-wire="GND"></line>
+<circle cx="980" cy="714" r="4" class="junction"></circle>
+<line x1="78" y1="840" x2="1610" y2="840" class="wire" data-wire="GND"></line>
+<circle cx="210" cy="840" r="4" class="junction"></circle>
+<circle cx="350" cy="840" r="4" class="junction"></circle>
+<circle cx="425" cy="840" r="4" class="junction"></circle>
+<circle cx="655" cy="840" r="4" class="junction"></circle>
+<circle cx="980" cy="840" r="4" class="junction"></circle>
+<line x1="655" y1="840" x2="655" y2="849" class="wire"></line>
+<line x1="642" y1="849" x2="668" y2="849" class="wire"></line>
+<line x1="647" y1="855" x2="663" y2="855" class="wire"></line>
+<line x1="652" y1="861" x2="658" y2="861" class="wire"></line>
+<text x="680" y="875" font-size="18" class="net" data-net="GND" data-area="04  U902 · 逻辑 +5V → 主控 +3V3" tabindex="0" role="button" aria-label="网络 GND，04  U902 · 逻辑 +5V → 主控 +3V3" text-anchor="start">GND</text>
+<text x="40" y="944" font-size="20" class="muted">来源：TI SLVSAG7F p3 引脚、p13 图 9-1 可调版参考、p14 固定版接法及 LC 选值。</text>
+<text x="40" y="972" font-size="20" class="muted">FSW 接 +3V3：稳定后约 1.25 MHz；DEF 接地：保持标称输出。</text>
+<text x="40" y="1000" font-size="20" class="muted">PGND、AGND、EP 共地；布板时分开开关电流回路与输出采样路径。</text>
+<text x="40" y="1028" font-size="20" class="muted">U902 只接逻辑 +5V，不能接电池母线。带载启动、瞬态及温升待实测。</text>
+<g class="package-labels" id="package-U902" data-package-ref="U902" data-package-status="商品已核对"><text x="655" y="234" text-anchor="middle" data-package-code="C81563" title="单击选中 C81563，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C81563，按 C 复制">C81563</text></g><g class="package-labels" id="package-C909" data-package-ref="C909" data-package-status="待选型"><text x="98" y="558" text-anchor="start">待选型</text></g><g class="package-labels" id="package-C910" data-package-ref="C910" data-package-status="商品已核对"><text x="230" y="558" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-C912" data-package-ref="C912" data-package-status="商品已核对"><text x="330" y="692" text-anchor="end" data-package-code="C1613" title="单击选中 C1613，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C1613，按 C 复制">C1613</text></g><g class="package-labels" id="package-L902" data-package-ref="L902" data-package-status="待选型"><text x="1062" y="245" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-C911" data-package-ref="C911" data-package-status="条件候选"><text x="1590" y="605" text-anchor="end" data-package-code="C45783" title="单击选中 C45783，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C45783，按 C 复制">C45783</text></g><g class="package-labels" id="package-R907" data-package-ref="R907" data-package-status="商品已核对"><text x="1340" y="418" text-anchor="start" data-package-code="C25803" title="单击选中 C25803，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C25803，按 C 复制">C25803</text></g></g></g></svg></div><a class="detail" href="原理图设计.html?module=power-buck33#schematic">在整板图中追踪网络 →</a></section>
+</main>
+<p style="padding: 0px 24px; color: rgb(69, 92, 108);">左键选中网络名或红色商家编号，按 C 复制。</p><script id="schematic-data" type="application/json">{"components":[{"ref":"J901","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"F901","kind":"physical","packageSelection":{"lcscCode":"C46640955","selectionStatus":"不适用"}},{"ref":"D901","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"D902","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C901","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"TP901","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"U901","kind":"physical","packageSelection":{"lcscCode":"C2840771","selectionStatus":"条件候选"}},{"ref":"C902","kind":"physical","packageSelection":{"lcscCode":"C6120029","selectionStatus":"条件候选"}},{"ref":"C903","kind":"physical","packageSelection":{"lcscCode":"C398816","selectionStatus":"商品已核对"}},{"ref":"R903","kind":"physical","packageSelection":{"lcscCode":"C25811","selectionStatus":"商品已核对"}},{"ref":"C904","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"L901","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"D903","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R905","kind":"physical","packageSelection":{"lcscCode":"C23074","selectionStatus":"商品已核对"}},{"ref":"R906","kind":"physical","packageSelection":{"lcscCode":"C22772","selectionStatus":"商品已核对"}},{"ref":"R904","kind":"physical","packageSelection":{"lcscCode":"C23003","selectionStatus":"商品已核对"}},{"ref":"C907","kind":"physical","packageSelection":{"lcscCode":"C1613","selectionStatus":"商品已核对"}},{"ref":"C908","kind":"physical","packageSelection":{"lcscCode":"C1653","selectionStatus":"商品已核对"}},{"ref":"C905","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C906","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C913","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C914","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"U903","kind":"physical","packageSelection":{"lcscCode":"C2840771","selectionStatus":"条件候选"}},{"ref":"C921","kind":"physical","packageSelection":{"lcscCode":"C6120029","selectionStatus":"条件候选"}},{"ref":"C922","kind":"physical","packageSelection":{"lcscCode":"C398816","selectionStatus":"商品已核对"}},{"ref":"R921","kind":"physical","packageSelection":{"lcscCode":"C25811","selectionStatus":"商品已核对"}},{"ref":"C923","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"L903","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"D904","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R922","kind":"physical","packageSelection":{"lcscCode":"C23074","selectionStatus":"商品已核对"}},{"ref":"R923","kind":"physical","packageSelection":{"lcscCode":"C22772","selectionStatus":"商品已核对"}},{"ref":"R924","kind":"physical","packageSelection":{"lcscCode":"C23003","selectionStatus":"商品已核对"}},{"ref":"C928","kind":"physical","packageSelection":{"lcscCode":"C1613","selectionStatus":"商品已核对"}},{"ref":"C929","kind":"physical","packageSelection":{"lcscCode":"C1653","selectionStatus":"商品已核对"}},{"ref":"C924","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C925","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C926","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C927","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"U902","kind":"physical","packageSelection":{"lcscCode":"C81563","selectionStatus":"商品已核对"}},{"ref":"C909","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C910","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C912","kind":"physical","packageSelection":{"lcscCode":"C1613","selectionStatus":"商品已核对"}},{"ref":"L902","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C911","kind":"physical","packageSelection":{"lcscCode":"C45783","selectionStatus":"条件候选"}},{"ref":"R907","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"TP902","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP903","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP904","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP905","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP906","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"R301","kind":"physical","packageSelection":{"lcscCode":"C861521","selectionStatus":"商品已核对"}},{"ref":"R307","kind":"physical","packageSelection":{"lcscCode":"C861521","selectionStatus":"商品已核对"}},{"ref":"R302","kind":"physical","packageSelection":{"lcscCode":"C95204","selectionStatus":"商品已核对"}},{"ref":"C301","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"U303","kind":"physical","packageSelection":{"lcscCode":"C1852110","selectionStatus":"商品已核对"}},{"ref":"C304","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C303","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R306","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"U301","kind":"physical","packageSelection":{"lcscCode":"C2866750","selectionStatus":"商品已核对"}},{"ref":"R303","kind":"physical","packageSelection":{"lcscCode":"C110776","selectionStatus":"商品已核对"}},{"ref":"R304","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R305","kind":"physical","packageSelection":{"lcscCode":"C122538","selectionStatus":"商品已核对"}},{"ref":"TP301","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"C101","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C102","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C103","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C104","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C105","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C106","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C107","kind":"physical","packageSelection":{"lcscCode":"C19666","selectionStatus":"商品已核对"}},{"ref":"C108","kind":"physical","packageSelection":{"lcscCode":"C23630","selectionStatus":"条件候选"}},{"ref":"C109","kind":"physical","packageSelection":{"lcscCode":"C23630","selectionStatus":"条件候选"}},{"ref":"C110","kind":"physical","packageSelection":{"lcscCode":"C15849","selectionStatus":"商品已核对"}},{"ref":"C111","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R101","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"C112","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R102","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C113","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R103","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"R104","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"J101","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"Y101","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C114","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C115","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"TP101","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP102","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"J301","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J302","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"U1","kind":"physical","packageSelection":{"lcscCode":"C28730","selectionStatus":"商品已核对"}},{"ref":"U2","kind":"physical","packageSelection":{"lcscCode":"C12084","selectionStatus":"商品已核对"}},{"ref":"C201","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R201","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"J201","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R202","kind":"physical","packageSelection":{"lcscCode":"C22787","selectionStatus":"商品已核对"}},{"ref":"U3","kind":"physical","packageSelection":{"lcscCode":"C18148","selectionStatus":"商品已核对"}},{"ref":"R211","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C211","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"J211","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R212","kind":"physical","packageSelection":{"lcscCode":"C22787","selectionStatus":"商品已核对"}},{"ref":"R401","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R402","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R403","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R404","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R405","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"J401","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R406","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"J406","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J501","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R501","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R502","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"J510","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J511","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J512","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J513","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J514","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"U4","kind":"physical","packageSelection":{"lcscCode":"C18148","selectionStatus":"商品已核对"}},{"ref":"R513","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C501","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R514","kind":"physical","packageSelection":{"lcscCode":"C22787","selectionStatus":"商品已核对"}},{"ref":"R407","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"J407","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R409","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"C407","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R408","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"J408","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R410","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"C408","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"U701","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C701","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C702","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C703","kind":"physical","packageSelection":{"lcscCode":"C45783","selectionStatus":"条件候选"}},{"ref":"C704","kind":"physical","packageSelection":{"lcscCode":"C15849","selectionStatus":"商品已核对"}},{"ref":"R701","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C705","kind":"physical","packageSelection":{"lcscCode":"C15849","selectionStatus":"商品已核对"}},{"ref":"SW701","kind":"physical","packageSelection":{"lcscCode":"C720477","selectionStatus":"商品已核对"}},{"ref":"U702","kind":"physical","packageSelection":{"lcscCode":"C12084","selectionStatus":"商品已核对"}},{"ref":"C711","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R711","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R712","kind":"physical","packageSelection":{"lcscCode":"C22787","selectionStatus":"商品已核对"}},{"ref":"R721","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"R722","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"SW702","kind":"physical","packageSelection":{"lcscCode":"C720477","selectionStatus":"商品已核对"}},{"ref":"TP701","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP702","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP703","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"J701","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J702","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R731","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R732","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R733","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"R734","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"R735","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"SW704","kind":"physical","packageSelection":{"lcscCode":"C720477","selectionStatus":"商品已核对"}},{"ref":"SW703","kind":"physical","packageSelection":{"lcscCode":"C720477","selectionStatus":"商品已核对"}},{"ref":"R736","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"SW705","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J801","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R801","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R802","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R803","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R804","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R805","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R806","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R807","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"C801","kind":"physical","packageSelection":{"lcscCode":"C19702","selectionStatus":"条件候选"}},{"ref":"C802","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R840","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"U801","kind":"physical","packageSelection":{"lcscCode":"C129581","selectionStatus":"商品已核对"}},{"ref":"J802","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R811","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"R812","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C811","kind":"physical","packageSelection":{"lcscCode":"C15849","selectionStatus":"商品已核对"}},{"ref":"C812","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C813","kind":"physical","packageSelection":{"lcscCode":"C19702","selectionStatus":"条件候选"}},{"ref":"R813","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"U802","kind":"physical","packageSelection":{"lcscCode":"C783615","selectionStatus":"商品已核对"}},{"ref":"U803","kind":"physical","packageSelection":{"lcscCode":"C2653307","selectionStatus":"商品已核对"}},{"ref":"C821","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C822","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R851","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"R852","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"R853","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"R854","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"R821","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R822","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R823","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R824","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R825","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R826","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R831","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R832","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R833","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R834","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R835","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R837","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R838","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R839","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R836","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R855","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R856","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R857","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R858","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"J601","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R630","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R631","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R632","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R633","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R634","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"C601","kind":"physical","packageSelection":{"lcscCode":"C15849","selectionStatus":"商品已核对"}},{"ref":"C602","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"U601","kind":"physical","packageSelection":{"lcscCode":"C18148","selectionStatus":"商品已核对"}},{"ref":"J602","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R601","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C611","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R602","kind":"physical","packageSelection":{"lcscCode":"C22787","selectionStatus":"商品已核对"}},{"ref":"J604","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J606","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J605","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R611","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"C621","kind":"physical","packageSelection":{"lcscCode":"C19702","selectionStatus":"条件候选"}},{"ref":"C622","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R621","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R622","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"J603","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R641","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D641","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}},{"ref":"R642","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D642","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}},{"ref":"R643","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D643","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}},{"ref":"R644","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D644","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}},{"ref":"R645","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D645","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}},{"ref":"R646","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D646","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}}]}</script><script id="package-clipboard-ui">(function(){
+ 'use strict';
+ const source=document.getElementById('schematic-data');if(!source)return;
+ const data=JSON.parse(source.textContent),codes=new Map();
+ for(const c of data.components||[]){
+  const s=c.packageSelection;
+  if(c.kind==='physical'&&s&&typeof s.lcscCode==='string'&&/^C\d+$/.test(s.lcscCode)&&s.lcscCode.trim()===s.lcscCode&&['商品已核对','条件候选','不适用'].includes(s.selectionStatus))codes.set(c.ref,s.lcscCode);
+ }
+ const feedback=document.createElement('div');feedback.id='package-copy-feedback';feedback.hidden=true;
+ feedback.style.cssText='position:fixed;right:16px;bottom:16px;z-index:1000;max-width:calc(100vw - 32px);padding:12px 16px;background:#fff;border:2px solid #b51f2d;border-radius:8px;color:#183448;box-shadow:0 3px 16px #18344830;font:14px/1.6 system-ui,sans-serif';
+ const message=document.createElement('span');message.setAttribute('role','status');message.setAttribute('aria-live','polite');
+ const manual=document.createElement('input');manual.type='text';manual.readOnly=true;manual.hidden=true;manual.setAttribute('aria-label','复制失败，请选择此文本手动复制');manual.style.cssText='width:240px;max-width:100%;margin-left:8px;font:16px monospace;user-select:text';
+ manual.addEventListener('click',()=>manual.select());feedback.append(message,manual);document.body.append(feedback);
+ let request=0;
+ const feedbackHost=()=>document.querySelector('dialog[open]')||document.body;
+ function report(code,ok,id){
+  if(id!==request)return;
+  // Modal dialogs use the top layer; feedback and manual copy must be inside it.
+  feedbackHost().append(feedback);
+  feedback.hidden=false;message.textContent=ok?'已复制 '+code:'复制失败，请手动复制：'+code;
+  manual.hidden=ok;manual.value=code;
+  if(!ok){manual.focus({preventScroll:true});manual.select();}
+ }
+ function fallback(code){
+  const active=document.activeElement,selection=window.getSelection(),ranges=[];
+  if(selection)for(let i=0;i<selection.rangeCount;i++)ranges.push(selection.getRangeAt(i).cloneRange());
+  const start=active?.selectionStart,end=active?.selectionEnd;
+  const field=document.createElement('textarea');field.value=code;field.setAttribute('aria-hidden','true');field.style.cssText='position:fixed;left:0;top:0;opacity:0;pointer-events:none';feedbackHost().append(field);
+  let ok=false;
+  try{field.focus({preventScroll:true});field.select();ok=typeof document.execCommand==='function'&&document.execCommand('copy')===true;}catch(_){}
+  finally{
+   field.remove();
+   try{active?.focus({preventScroll:true});if(typeof start==='number'&&typeof end==='number')active.setSelectionRange(start,end);if(selection){selection.removeAllRanges();for(const range of ranges)selection.addRange(range);}}catch(_){}
+  }
+  return ok;
+ }
+ function copy(code){
+  const id=++request;
+  // Keep the legacy path in the gesture when Clipboard API is absent (file://).
+  try{
+   if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+    Promise.resolve(navigator.clipboard.writeText(code)).then(()=>report(code,true,id),()=>{if(id===request)report(code,fallback(code),id);});return;
+   }
+  }catch(_){}
+  report(code,fallback(code),id);
+ }
+ function bindCopyLabel(label,value,{isolate=false}={}){
+  if(isolate)label.addEventListener('pointerdown',event=>event.stopPropagation());
+  label.addEventListener('click',event=>{
+   if(event.button!==0)return;
+   if(isolate)event.stopPropagation();
+   label.focus({preventScroll:true});
+  });
+  label.addEventListener('keydown',event=>{
+   if(event.key?.toLowerCase()!=='c'||event.ctrlKey||event.metaKey||event.altKey||event.isComposing||event.repeat)return;
+   if(document.activeElement!==label)return;
+   event.preventDefault();
+   event.stopPropagation();
+   copy(value);
+  });
+ }
+ for(const label of document.querySelectorAll('.package-labels text[data-package-code]')){
+  const ref=label.closest('[data-package-ref]')?.dataset.packageRef,code=codes.get(ref);
+  // Copy the registry-derived value, never the rendered label or HTML.
+  if(!code||label.dataset.packageCode!==code)continue;
+  bindCopyLabel(label,code,{isolate:true});
+ }
+ for(const label of document.querySelectorAll('svg text[data-net]')){
+  const name=label.dataset.net;
+  if(name)bindCopyLabel(label,name);
+ }
+})();
+</script></body></html>

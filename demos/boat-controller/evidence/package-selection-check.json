@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-04T03:05:50.375Z",
+  "method": "Historical supplier-field consistency and omitted-source register; original supplier pages/mechanical PDFs are NOT reverified; authorized value changes and the authorized IMU/LED rework (REWORK references excluded, new nets enumerated) with normalized baseline pin/network/assembly/switch and TEL $NETS connectivity equality; generated BOM and jsdom UI checks. Not EDA binding, SPICE, procurement approval or physical validation.",
+  "summary": {
+    "physical": 236,
+    "withCode": 183,
+    "uniqueCodes": 40,
+    "byStatus": {
+      "商品已核对": 163,
+      "条件候选": 19,
+      "待选型": 41,
+      "不适用": 13
+    }
+  },
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Every physical reference has exactly one selection; virtual ports are excluded",
+      "passed": true
+    },
+    {
+      "name": "Historical supplier fields match the registry (original snapshots not redistributed or reverified)",
+      "passed": true
+    },
+    {
+      "name": "Omitted mechanical sources have traceable source-register entries, not bundled PDFs",
+      "passed": true
+    },
+    {
+      "name": "Authorized package/value changes preserve pins, networks, switches, assembly and TEL connectivity",
+      "passed": true
+    },
+    {
+      "name": "Board, selection export, TEL mapping and supplier registry stay synchronized",
+      "passed": true
+    },
+    {
+      "name": "Static BOM preserves every reference, assembly status, supplier identity and evidence",
+      "passed": true
+    },
+    {
+      "name": "Key package distinctions and unresolved power/interface risks remain explicit",
+      "passed": true
+    },
+    {
+      "name": "All nine 47uF capacitors remain ceramic MLCCs with explicit DC-bias limits",
+      "passed": true
+    },
+    {
+      "name": "Exactly 23 connectors target ZH 1.50mm and retain retired supplier selections as history only",
+      "passed": true
+    },
+    {
+      "name": "SOD-323 diodes remain mechanical targets and F901 retains the incompatible 0603 product ratings",
+      "passed": true
+    },
+    {
+      "name": "The retired ZH short-lead jumper accessories stay empty and outside the electrical BOM and TEL",
+      "passed": true
+    },
+    {
+      "name": "Selection page searches words and whitespace, filters statuses, clears and links to existing evidence",
+      "passed": true
+    },
+    {
+      "name": "F4 subset retains selection identity and downloads the expanded 14-column BOM",
+      "passed": true
+    }
+  ]
+}

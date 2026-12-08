@@ -1,0 +1,67 @@
+{
+  "method": "jsdom + SVG consistency, no browser or EDA validation",
+  "passed": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Default fits all six board regions with no module selected",
+      "passed": true
+    },
+    {
+      "name": "Select and reselect navigation flashes only current panel; animation ends at a persistent outline",
+      "passed": true
+    },
+    {
+      "name": "C5 locates its wired service circuit; P4 locates recovery",
+      "passed": true
+    },
+    {
+      "name": "All domains remain visible when navigating, with URL/nav synchronized",
+      "passed": true
+    },
+    {
+      "name": "Zoom invalid values restore current value; upper clamp is 400%; readable75 and whole fit work",
+      "passed": true
+    },
+    {
+      "name": "Sidebar controls, search, notes and flash modal work without external navigation script",
+      "passed": true
+    },
+    {
+      "name": "Selecting the supplier code focuses it without copying or changing the network selection",
+      "passed": true
+    },
+    {
+      "name": "C copies the selected registry value and reports success",
+      "passed": true
+    },
+    {
+      "name": "Network trace, endpoint dialog and clear retain functionality",
+      "passed": true
+    },
+    {
+      "name": "CSS animates stroke only, never fills circuit; reduced motion supported",
+      "passed": true
+    },
+    {
+      "name": "Unsupported fullscreen is reported safely",
+      "passed": true
+    },
+    {
+      "name": "Rejected fullscreen is handled without unhandled promise",
+      "passed": true
+    },
+    {
+      "name": "Drawing toolbar exports the current TEL offline from a button next to clear",
+      "passed": true
+    },
+    {
+      "name": "Export contains electrical board only and runtime controls do not alter component pins",
+      "passed": true
+    },
+    {
+      "name": "No jsdom errors",
+      "passed": true
+    }
+  ]
+}

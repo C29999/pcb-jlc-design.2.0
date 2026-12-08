@@ -1,0 +1,1494 @@
+<svg id="sheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 2546" role="img" aria-label="无人船统一主板 STM32F407VET6 主控与接口原理图 Rev F"><style>.panel{fill:#fff;stroke:#bdcbd7;stroke-width:2}.chip{fill:#f2f7fd;stroke:#2c536f;stroke-width:2.2}.connector{fill:#f6fafc;stroke:#2c536f;stroke-width:2}.port{fill:#fff8ed;stroke:#a87932;stroke-width:2;stroke-dasharray:7 4}.wire,.symbol{stroke:#286756;stroke-width:2;fill:none}.symbol{fill:#fff}.junction{fill:#286756}.heading{fill:#164e78;font-weight:700}.muted{fill:#586d7e}.ref{fill:#153a57;font-weight:700}.pin,.value{fill:#244b60}.net{fill:#176b78;cursor:pointer}.net.selected{fill:#a13617;paint-order:stroke;stroke:#ffdf72;stroke-width:8;stroke-linejoin:round}.wire.selected{stroke:#e27225;stroke-width:4}.net:focus{outline:none;paint-order:stroke;stroke:#ffd775;stroke-width:8}text{font-family:'Microsoft YaHei','Segoe UI',sans-serif;fill:#183448}.net,.pin,.value{font-family:Consolas,'Microsoft YaHei',monospace}.nc{fill:#9aa8b4}</style><rect width="3600" height="2546" fill="#fff"/><rect x="18" y="18" width="3564" height="2510" rx="5" fill="none" stroke="#9db3c5" stroke-width="2"/>
+<text x="48" y="77" font-size="40" class="heading">无人船统一主板 · STM32F4 主控与接口原理图</text>
+<text x="48" y="119" font-size="22" class="muted">STM32F407VET6 · LQFP100 · 经典 CAN · 五路驱动 PWM + 两路舵机 + LED PWM · 6S BMS RS485 · AIS UART5</text>
+<text x="3550" y="75" font-size="27" class="heading" text-anchor="end">Rev F / 2026-11-18</text>
+<text x="3550" y="116" font-size="22" class="muted" text-anchor="end">01 · 主控页 / 方案评审稿</text>
+<g id="power"><rect x="40" y="160" width="1040" height="570" rx="10" class="panel"/>
+<text x="62" y="198" font-size="27" class="heading">01  F4 供电与去耦</text>
+<text x="62" y="229" font-size="18" class="muted">本页输入为稳压 +3V3；6S 输入保护 / DC-DC 在电源页设计。</text>
+</g>
+<g data-wired-module="power" transform="translate(40 160)">
+<rect x="35" y="104" width="162" height="99" rx="4" class="port"/>
+<text x="116" y="123" font-size="17" class="ref" text-anchor="middle">PWR1</text>
+<text x="116" y="141" font-size="14" class="muted" text-anchor="middle">电源页端口</text>
+<line x1="197" y1="156" x2="221" y2="156" class="wire" data-wire="+3V3"/>
+<text x="189" y="160" font-size="15" class="pin" text-anchor="end">+3V3</text>
+<line x1="197" y1="188" x2="221" y2="188" class="wire" data-wire="GND"/>
+<text x="189" y="192" font-size="15" class="pin" text-anchor="end">GND</text>
+<line x1="227" y1="156" x2="968" y2="156" class="wire" data-wire="+3V3"/>
+<circle cx="276" cy="156" r="4" class="junction"/>
+<circle cx="391" cy="156" r="4" class="junction"/>
+<circle cx="506" cy="156" r="4" class="junction"/>
+<circle cx="621" cy="156" r="4" class="junction"/>
+<circle cx="736" cy="156" r="4" class="junction"/>
+<circle cx="851" cy="156" r="4" class="junction"/>
+<line x1="221" y1="156" x2="227" y2="156" class="wire" data-wire="+3V3"/>
+<text x="342" y="147" font-size="17" class="net" data-net="+3V3" data-area="01  F4 供电与去耦" tabindex="0" role="button" aria-label="网络 +3V3，01  F4 供电与去耦" text-anchor="start">+3V3</text>
+<line x1="227" y1="308" x2="968" y2="308" class="wire" data-wire="GND"/>
+<circle cx="276" cy="308" r="4" class="junction"/>
+<circle cx="391" cy="308" r="4" class="junction"/>
+<circle cx="506" cy="308" r="4" class="junction"/>
+<circle cx="621" cy="308" r="4" class="junction"/>
+<circle cx="736" cy="308" r="4" class="junction"/>
+<circle cx="851" cy="308" r="4" class="junction"/>
+<line x1="221" y1="188" x2="227" y2="188" class="wire" data-wire="GND"/>
+<line x1="227" y1="188" x2="227" y2="308" class="wire" data-wire="GND"/>
+<line x1="968" y1="308" x2="968" y2="318" class="wire"/>
+<line x1="955" y1="318" x2="981" y2="318" class="wire"/>
+<line x1="960" y1="324" x2="976" y2="324" class="wire"/>
+<line x1="965" y1="330" x2="971" y2="330" class="wire"/>
+<text x="958" y="331" font-size="15" class="net" data-net="GND" data-area="01  F4 供电与去耦" tabindex="0" role="button" aria-label="网络 GND，01  F4 供电与去耦" text-anchor="end">GND</text>
+<line x1="276" y1="156" x2="276" y2="226" class="wire" data-wire="+3V3"/>
+<line x1="276" y1="238" x2="276" y2="308" class="wire" data-wire="GND"/>
+<g transform="translate(276 232) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="292" y="233" font-size="14" class="ref" text-anchor="start">C101</text>
+<text x="292" y="252" font-size="14" class="value" text-anchor="start">100nF</text>
+<line x1="391" y1="156" x2="391" y2="226" class="wire" data-wire="+3V3"/>
+<line x1="391" y1="238" x2="391" y2="308" class="wire" data-wire="GND"/>
+<g transform="translate(391 232) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="407" y="233" font-size="14" class="ref" text-anchor="start">C102</text>
+<text x="407" y="252" font-size="14" class="value" text-anchor="start">100nF</text>
+<line x1="506" y1="156" x2="506" y2="226" class="wire" data-wire="+3V3"/>
+<line x1="506" y1="238" x2="506" y2="308" class="wire" data-wire="GND"/>
+<g transform="translate(506 232) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="522" y="233" font-size="14" class="ref" text-anchor="start">C103</text>
+<text x="522" y="252" font-size="14" class="value" text-anchor="start">100nF</text>
+<line x1="621" y1="156" x2="621" y2="226" class="wire" data-wire="+3V3"/>
+<line x1="621" y1="238" x2="621" y2="308" class="wire" data-wire="GND"/>
+<g transform="translate(621 232) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="637" y="233" font-size="14" class="ref" text-anchor="start">C104</text>
+<text x="637" y="252" font-size="14" class="value" text-anchor="start">100nF</text>
+<line x1="736" y1="156" x2="736" y2="226" class="wire" data-wire="+3V3"/>
+<line x1="736" y1="238" x2="736" y2="308" class="wire" data-wire="GND"/>
+<g transform="translate(736 232) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="752" y="233" font-size="14" class="ref" text-anchor="start">C105</text>
+<text x="752" y="252" font-size="14" class="value" text-anchor="start">100nF</text>
+<line x1="851" y1="156" x2="851" y2="226" class="wire" data-wire="+3V3"/>
+<line x1="851" y1="238" x2="851" y2="308" class="wire" data-wire="GND"/>
+<g transform="translate(851 232) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="867" y="233" font-size="14" class="ref" text-anchor="start">C106</text>
+<text x="867" y="252" font-size="14" class="value" text-anchor="start">100nF</text>
+<line x1="968" y1="156" x2="968" y2="226" class="wire" data-wire="+3V3"/>
+<line x1="968" y1="238" x2="968" y2="308" class="wire" data-wire="GND"/>
+<g transform="translate(968 232) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="984" y="233" font-size="14" class="ref" text-anchor="start">C107</text>
+<text x="984" y="252" font-size="14" class="value" text-anchor="start">4.7µF</text>
+<line x1="561" y1="391" x2="825" y2="391" class="wire" data-wire="VDDA"/>
+<circle cx="600" cy="391" r="4" class="junction"/>
+<text x="561" y="382" font-size="17" class="net" data-net="VDDA" data-area="01  F4 供电与去耦" tabindex="0" role="button" aria-label="网络 VDDA，01  F4 供电与去耦" text-anchor="start">VDDA</text>
+<line x1="116" y1="478" x2="825" y2="478" class="wire" data-wire="GND"/>
+<circle cx="360" cy="478" r="4" class="junction"/>
+<circle cx="600" cy="478" r="4" class="junction"/>
+<line x1="825" y1="478" x2="825" y2="488" class="wire"/>
+<line x1="812" y1="488" x2="838" y2="488" class="wire"/>
+<line x1="817" y1="494" x2="833" y2="494" class="wire"/>
+<line x1="822" y1="500" x2="828" y2="500" class="wire"/>
+<line x1="116" y1="391" x2="116" y2="428.5" class="wire" data-wire="VCAP1"/>
+<line x1="116" y1="440.5" x2="116" y2="478" class="wire" data-wire="GND"/>
+<g transform="translate(116 434.5) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="132" y="435.5" font-size="16" class="ref" text-anchor="start">C108</text>
+<text x="132" y="454.5" font-size="16" class="value" text-anchor="start">2.2µF</text>
+<text x="116" y="382" font-size="17" class="net" data-net="VCAP1" data-area="01  F4 供电与去耦" tabindex="0" role="button" aria-label="网络 VCAP1，01  F4 供电与去耦" text-anchor="middle">VCAP1</text>
+<line x1="360" y1="391" x2="360" y2="428.5" class="wire" data-wire="VCAP2"/>
+<line x1="360" y1="440.5" x2="360" y2="478" class="wire" data-wire="GND"/>
+<g transform="translate(360 434.5) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="376" y="435.5" font-size="16" class="ref" text-anchor="start">C109</text>
+<text x="376" y="454.5" font-size="16" class="value" text-anchor="start">2.2µF</text>
+<text x="360" y="382" font-size="17" class="net" data-net="VCAP2" data-area="01  F4 供电与去耦" tabindex="0" role="button" aria-label="网络 VCAP2，01  F4 供电与去耦" text-anchor="middle">VCAP2</text>
+<line x1="600" y1="391" x2="600" y2="428.5" class="wire" data-wire="VDDA"/>
+<line x1="600" y1="440.5" x2="600" y2="478" class="wire" data-wire="GND"/>
+<g transform="translate(600 434.5) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="616" y="435.5" font-size="16" class="ref" text-anchor="start">C110</text>
+<text x="616" y="454.5" font-size="16" class="value" text-anchor="start">1µF</text>
+<line x1="825" y1="391" x2="825" y2="428.5" class="wire" data-wire="VDDA"/>
+<line x1="825" y1="440.5" x2="825" y2="478" class="wire" data-wire="GND"/>
+<g transform="translate(825 434.5) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="841" y="435.5" font-size="16" class="ref" text-anchor="start">C111</text>
+<text x="841" y="454.5" font-size="16" class="value" text-anchor="start">100nF</text>
+<text x="34" y="535" font-size="17" class="muted">六个 VDD 各自就近 100nF；VCAP1、VCAP2 分开，不作外部电源。</text>
+<text x="34" y="563" font-size="17" class="muted">VBAT 接 +3V3，VREF+ 接 VDDA，VSS/VSSA 接 GND。</text>
+<g class="package-labels" id="package-C101" data-package-ref="C101" data-package-status="商品已核对"><text x="292" y="214" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-C102" data-package-ref="C102" data-package-status="商品已核对"><text x="407" y="214" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-C103" data-package-ref="C103" data-package-status="商品已核对"><text x="522" y="214" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-C104" data-package-ref="C104" data-package-status="商品已核对"><text x="637" y="214" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-C105" data-package-ref="C105" data-package-status="商品已核对"><text x="752" y="214" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-C106" data-package-ref="C106" data-package-status="商品已核对"><text x="867" y="214" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-C107" data-package-ref="C107" data-package-status="商品已核对"><text x="984" y="214" text-anchor="start" data-package-code="C19666" title="单击选中 C19666，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C19666，按 C 复制">C19666</text></g><g class="package-labels" id="package-C108" data-package-ref="C108" data-package-status="条件候选"><text x="132" y="414.5" text-anchor="start" data-package-code="C23630" title="单击选中 C23630，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C23630，按 C 复制">C23630</text></g><g class="package-labels" id="package-C109" data-package-ref="C109" data-package-status="条件候选"><text x="376" y="414.5" text-anchor="start" data-package-code="C23630" title="单击选中 C23630，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C23630，按 C 复制">C23630</text></g><g class="package-labels" id="package-C110" data-package-ref="C110" data-package-status="商品已核对"><text x="616" y="414.5" text-anchor="start" data-package-code="C15849" title="单击选中 C15849，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C15849，按 C 复制">C15849</text></g><g class="package-labels" id="package-C111" data-package-ref="C111" data-package-status="商品已核对"><text x="841" y="414.5" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g></g>
+<g id="system"><rect x="40" y="750" width="1040" height="580" rx="10" class="panel"/>
+<text x="62" y="788" font-size="27" class="heading">02  时钟 / 复位 / 启动 / SWD</text>
+<text x="62" y="819" font-size="18" class="muted">SWD 承担首次下载与断点；CAN 承担运行诊断，不增加 UART 调试口。</text>
+</g>
+<g data-wired-module="system" transform="translate(40 750)">
+<rect x="825" y="111" width="180" height="235" rx="4" class="connector"/>
+<text x="915" y="130" font-size="17" class="ref" text-anchor="middle">J101</text>
+<text x="915" y="148" font-size="14" class="muted" text-anchor="middle">SWD / VTref</text>
+<line x1="825" y1="163" x2="801" y2="163" class="wire" data-wire="+3V3"/>
+<text x="833" y="167" font-size="15" class="pin" text-anchor="start">1</text>
+<line x1="825" y1="205" x2="801" y2="205" class="wire" data-wire="SWDIO"/>
+<text x="833" y="209" font-size="15" class="pin" text-anchor="start">2</text>
+<line x1="825" y1="247" x2="801" y2="247" class="wire" data-wire="SWCLK"/>
+<text x="833" y="251" font-size="15" class="pin" text-anchor="start">3</text>
+<line x1="825" y1="289" x2="801" y2="289" class="wire" data-wire="NRST"/>
+<text x="833" y="293" font-size="15" class="pin" text-anchor="start">5</text>
+<line x1="825" y1="331" x2="801" y2="331" class="wire" data-wire="GND"/>
+<text x="833" y="335" font-size="15" class="pin" text-anchor="start">4</text>
+<line x1="117" y1="163" x2="181.5" y2="163" class="wire" data-wire="+3V3"/>
+<line x1="219.5" y1="163" x2="284" y2="163" class="wire" data-wire="VDDA"/>
+<g transform="translate(200.5 163)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="200.5" y="145" font-size="16" class="value" text-anchor="middle">R101 · 0Ω</text>
+<line x1="117" y1="163" x2="40" y2="163" class="wire" data-wire="+3V3"/>
+<text x="40" y="154" font-size="17" class="net" data-net="+3V3" data-area="02  时钟 / 复位 / 启动 / SWD" tabindex="0" role="button" aria-label="网络 +3V3，02  时钟 / 复位 / 启动 / SWD" text-anchor="start">+3V3</text>
+<line x1="284" y1="163" x2="378" y2="163" class="wire" data-wire="VDDA"/>
+<text x="378" y="154" font-size="17" class="net" data-net="VDDA" data-area="02  时钟 / 复位 / 启动 / SWD" tabindex="0" role="button" aria-label="网络 VDDA，02  时钟 / 复位 / 启动 / SWD" text-anchor="end">VDDA</text>
+<line x1="418" y1="163" x2="801" y2="163" class="wire" data-wire="+3V3"/>
+<circle cx="450" cy="163" r="4" class="junction"/>
+<circle cx="565" cy="163" r="4" class="junction"/>
+<text x="418" y="154" font-size="17" class="net" data-net="+3V3" data-area="02  时钟 / 复位 / 启动 / SWD" tabindex="0" role="button" aria-label="网络 +3V3，02  时钟 / 复位 / 启动 / SWD" text-anchor="start">+3V3</text>
+<line x1="450" y1="163" x2="450" y2="218.5" class="wire" data-wire="+3V3"/>
+<line x1="450" y1="230.5" x2="450" y2="286" class="wire" data-wire="GND"/>
+<g transform="translate(450 224.5) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="434" y="225.5" font-size="15" class="ref" text-anchor="end">C112</text>
+<text x="434" y="244.5" font-size="15" class="value" text-anchor="end">100nF</text>
+<line x1="450" y1="286" x2="450" y2="296" class="wire"/>
+<line x1="437" y1="296" x2="463" y2="296" class="wire"/>
+<line x1="442" y1="302" x2="458" y2="302" class="wire"/>
+<line x1="447" y1="308" x2="453" y2="308" class="wire"/>
+<line x1="565" y1="163" x2="565" y2="207" class="wire" data-wire="+3V3"/>
+<line x1="565" y1="245" x2="565" y2="289" class="wire" data-wire="NRST"/>
+<g transform="translate(565 226) rotate(90)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="549" y="227" font-size="15" class="ref" text-anchor="end">R102</text>
+<text x="549" y="246" font-size="15" class="value" text-anchor="end">10k</text>
+<line x1="565" y1="289" x2="801" y2="289" class="wire" data-wire="NRST"/>
+<circle cx="610" cy="289" r="4" class="junction"/>
+<circle cx="724" cy="289" r="4" class="junction"/>
+<text x="754" y="280" font-size="17" class="net" data-net="NRST" data-area="02  时钟 / 复位 / 启动 / SWD" tabindex="0" role="button" aria-label="网络 NRST，02  时钟 / 复位 / 启动 / SWD" text-anchor="end">NRST</text>
+<line x1="610" y1="289" x2="610" y2="335" class="wire" data-wire="NRST"/>
+<line x1="610" y1="347" x2="610" y2="393" class="wire" data-wire="GND"/>
+<g transform="translate(610 341) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="594" y="342" font-size="16" class="ref" text-anchor="end">C113</text>
+<text x="594" y="361" font-size="16" class="value" text-anchor="end">100nF</text>
+<line x1="610" y1="393" x2="610" y2="403" class="wire"/>
+<line x1="597" y1="403" x2="623" y2="403" class="wire"/>
+<line x1="602" y1="409" x2="618" y2="409" class="wire"/>
+<line x1="607" y1="415" x2="613" y2="415" class="wire"/>
+<circle cx="724" cy="366" r="6" class="symbol"/>
+<line x1="724" y1="360" x2="724" y2="348" class="wire" data-wire="NRST"/>
+<text x="713" y="371" font-size="16" class="ref" text-anchor="end">TP102</text>
+<line x1="724" y1="348" x2="724" y2="289" class="wire" data-wire="NRST"/>
+<line x1="801" y1="205" x2="672" y2="205" class="wire" data-wire="SWDIO"/>
+<text x="672" y="196" font-size="17" class="net" data-net="SWDIO" data-area="02  时钟 / 复位 / 启动 / SWD" tabindex="0" role="button" aria-label="网络 SWDIO，02  时钟 / 复位 / 启动 / SWD" text-anchor="start">SWDIO</text>
+<line x1="801" y1="247" x2="672" y2="247" class="wire" data-wire="SWCLK"/>
+<text x="672" y="238" font-size="17" class="net" data-net="SWCLK" data-area="02  时钟 / 复位 / 启动 / SWD" tabindex="0" role="button" aria-label="网络 SWCLK，02  时钟 / 复位 / 启动 / SWD" text-anchor="start">SWCLK</text>
+<line x1="801" y1="331" x2="779" y2="331" class="wire" data-wire="GND"/>
+<line x1="779" y1="331" x2="779" y2="361" class="wire" data-wire="GND"/>
+<line x1="779" y1="361" x2="779" y2="371" class="wire"/>
+<line x1="766" y1="371" x2="792" y2="371" class="wire"/>
+<line x1="771" y1="377" x2="787" y2="377" class="wire"/>
+<line x1="776" y1="383" x2="782" y2="383" class="wire"/>
+<line x1="172" y1="417" x2="214" y2="417" class="wire" data-wire="HSE_IN"/>
+<line x1="252" y1="417" x2="294" y2="417" class="wire" data-wire="HSE_OUT"/>
+<g transform="translate(233 417)"><path d="M -19 -13 v26 M 19 -13 v26" class="wire"/><rect x="-11" y="-14" width="22" height="28" class="symbol"/></g>
+<text x="233" y="399" font-size="16" class="value" text-anchor="middle">Y101 · 8MHz 候选</text>
+<line x1="172" y1="417" x2="45" y2="417" class="wire" data-wire="HSE_IN"/>
+<text x="45" y="408" font-size="17" class="net" data-net="HSE_IN" data-area="02  时钟 / 复位 / 启动 / SWD" tabindex="0" role="button" aria-label="网络 HSE_IN，02  时钟 / 复位 / 启动 / SWD" text-anchor="start">HSE_IN</text>
+<circle cx="120" cy="417" r="4" class="junction"/>
+<line x1="120" y1="417" x2="120" y2="462.5" class="wire" data-wire="HSE_IN"/>
+<line x1="120" y1="474.5" x2="120" y2="520" class="wire" data-wire="GND"/>
+<g transform="translate(120 468.5) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="136" y="469.5" font-size="16" class="ref" text-anchor="start">C114</text>
+<text x="136" y="488.5" font-size="16" class="value" text-anchor="start">CL待定</text>
+<line x1="120" y1="520" x2="120" y2="530" class="wire"/>
+<line x1="107" y1="530" x2="133" y2="530" class="wire"/>
+<line x1="112" y1="536" x2="128" y2="536" class="wire"/>
+<line x1="117" y1="542" x2="123" y2="542" class="wire"/>
+<line x1="294" y1="417" x2="454" y2="417" class="wire" data-wire="HSE_OUT"/>
+<text x="454" y="408" font-size="17" class="net" data-net="HSE_OUT" data-area="02  时钟 / 复位 / 启动 / SWD" tabindex="0" role="button" aria-label="网络 HSE_OUT，02  时钟 / 复位 / 启动 / SWD" text-anchor="end">HSE_OUT</text>
+<circle cx="335" cy="417" r="4" class="junction"/>
+<line x1="335" y1="417" x2="335" y2="462.5" class="wire" data-wire="HSE_OUT"/>
+<line x1="335" y1="474.5" x2="335" y2="520" class="wire" data-wire="GND"/>
+<g transform="translate(335 468.5) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="351" y="469.5" font-size="16" class="ref" text-anchor="start">C115</text>
+<text x="351" y="488.5" font-size="16" class="value" text-anchor="start">CL待定</text>
+<line x1="335" y1="520" x2="335" y2="530" class="wire"/>
+<line x1="322" y1="530" x2="348" y2="530" class="wire"/>
+<line x1="327" y1="536" x2="343" y2="536" class="wire"/>
+<line x1="332" y1="542" x2="338" y2="542" class="wire"/>
+<circle cx="515" cy="416" r="6" class="symbol"/>
+<line x1="515" y1="422" x2="515" y2="434" class="wire" data-wire="BOOT0"/>
+<text x="504" y="421" font-size="16" class="ref" text-anchor="end">TP101</text>
+<line x1="515" y1="434" x2="515" y2="451" class="wire" data-wire="BOOT0"/>
+<line x1="515" y1="451" x2="540" y2="451" class="wire" data-wire="BOOT0"/>
+<circle cx="515" cy="451" r="4" class="junction"/>
+<text x="485" y="442" font-size="17" class="net" data-net="BOOT0" data-area="02  时钟 / 复位 / 启动 / SWD" tabindex="0" role="button" aria-label="网络 BOOT0，02  时钟 / 复位 / 启动 / SWD" text-anchor="start">BOOT0</text>
+<line x1="485" y1="451" x2="515" y2="451" class="wire" data-wire="BOOT0"/>
+<line x1="540" y1="451" x2="540" y2="466.5" class="wire" data-wire="BOOT0"/>
+<line x1="540" y1="504.5" x2="540" y2="520" class="wire" data-wire="GND"/>
+<g transform="translate(540 485.5) rotate(90)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="556" y="486.5" font-size="16" class="ref" text-anchor="start">R103</text>
+<text x="556" y="505.5" font-size="16" class="value" text-anchor="start">10k</text>
+<line x1="540" y1="520" x2="540" y2="530" class="wire"/>
+<line x1="527" y1="530" x2="553" y2="530" class="wire"/>
+<line x1="532" y1="536" x2="548" y2="536" class="wire"/>
+<line x1="537" y1="542" x2="543" y2="542" class="wire"/>
+<line x1="760" y1="446" x2="760" y2="464" class="wire" data-wire="BOOT1"/>
+<line x1="760" y1="502" x2="760" y2="520" class="wire" data-wire="GND"/>
+<g transform="translate(760 483) rotate(90)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="776" y="484" font-size="16" class="ref" text-anchor="start">R104</text>
+<text x="776" y="503" font-size="16" class="value" text-anchor="start">10k</text>
+<text x="760" y="437" font-size="17" class="net" data-net="BOOT1" data-area="02  时钟 / 复位 / 启动 / SWD" tabindex="0" role="button" aria-label="网络 BOOT1，02  时钟 / 复位 / 启动 / SWD" text-anchor="middle">BOOT1</text>
+<line x1="760" y1="520" x2="760" y2="530" class="wire"/>
+<line x1="747" y1="530" x2="773" y2="530" class="wire"/>
+<line x1="752" y1="536" x2="768" y2="536" class="wire"/>
+<line x1="757" y1="542" x2="763" y2="542" class="wire"/>
+<text x="34" y="566" font-size="17" class="muted">BOOT0 测试点可临时拉高；SWD 的 +3V3 是参考电压。晶体与负载电容待核。</text>
+<g class="package-labels" id="package-R101" data-package-ref="R101" data-package-status="商品已核对"><text x="200.5" y="124" text-anchor="middle" data-package-code="C21189" title="单击选中 C21189，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C21189，按 C 复制">C21189</text></g><g class="package-labels" id="package-C112" data-package-ref="C112" data-package-status="商品已核对"><text x="434" y="205.5" text-anchor="end" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-R102" data-package-ref="R102" data-package-status="商品已核对"><text x="549" y="207" text-anchor="end" data-package-code="C25804" title="单击选中 C25804，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C25804，按 C 复制">C25804</text></g><g class="package-labels" id="package-C113" data-package-ref="C113" data-package-status="商品已核对"><text x="594" y="321" text-anchor="end" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-R103" data-package-ref="R103" data-package-status="商品已核对"><text x="556" y="465.5" text-anchor="start" data-package-code="C25804" title="单击选中 C25804，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C25804，按 C 复制">C25804</text></g><g class="package-labels" id="package-R104" data-package-ref="R104" data-package-status="商品已核对"><text x="776" y="463" text-anchor="start" data-package-code="C25804" title="单击选中 C25804，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C25804，按 C 复制">C25804</text></g><g class="package-labels" id="package-J101" data-package-ref="J101" data-package-status="待选型"><text x="915" y="105" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-Y101" data-package-ref="Y101" data-package-status="待选型"><text x="233" y="378" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-C114" data-package-ref="C114" data-package-status="待选型"><text x="136" y="448.5" text-anchor="start">待选型</text></g><g class="package-labels" id="package-C115" data-package-ref="C115" data-package-status="待选型"><text x="351" y="448.5" text-anchor="start">待选型</text></g></g>
+<g id="analog"><rect x="40" y="1350" width="1040" height="550" rx="10" class="panel"/>
+<text x="62" y="1388" font-size="27" class="heading">03  电池 ADC / GPS / 声纳业务口</text>
+<text x="62" y="1419" font-size="18" class="muted">PC0采集保护后母线的单路电压；完整分压与断电开关见电池采样区。</text>
+</g>
+<g data-wired-module="analog" transform="translate(40 1350)">
+<rect x="740" y="105" width="240" height="111" rx="4" class="port"/>
+<text x="860" y="124" font-size="17" class="ref" text-anchor="middle">P_BAT_ADC</text>
+<text x="860" y="142" font-size="14" class="muted" text-anchor="middle">电池采样跨区口</text>
+<line x1="740" y1="157" x2="716" y2="157" class="wire" data-wire="BAT_ADC"/>
+<text x="748" y="161" font-size="15" class="pin" text-anchor="start">ADC</text>
+<line x1="740" y1="201" x2="716" y2="201" class="wire" data-wire="GND"/>
+<text x="748" y="205" font-size="15" class="pin" text-anchor="start">GND</text>
+<rect x="740" y="229" width="240" height="141" rx="4" class="connector"/>
+<text x="760" y="248" font-size="17" class="ref" text-anchor="start">J301</text>
+<text x="860" y="266" font-size="14" class="muted" text-anchor="middle">GPS / 水面</text>
+<line x1="740" y1="281" x2="716" y2="281" class="wire" data-wire="GPS_TX"/>
+<text x="748" y="285" font-size="15" class="pin" text-anchor="start">1</text>
+<line x1="740" y1="318" x2="716" y2="318" class="wire" data-wire="GPS_RX"/>
+<text x="748" y="322" font-size="15" class="pin" text-anchor="start">2</text>
+<line x1="740" y1="355" x2="716" y2="355" class="wire" data-wire="GND"/>
+<text x="748" y="359" font-size="15" class="pin" text-anchor="start">3</text>
+<rect x="740" y="382" width="240" height="135" rx="4" class="connector"/>
+<text x="760" y="401" font-size="17" class="ref" text-anchor="start">J302</text>
+<text x="860" y="419" font-size="14" class="muted" text-anchor="middle">声纳候选 TTL</text>
+<line x1="740" y1="434" x2="716" y2="434" class="wire" data-wire="SONAR_TX"/>
+<text x="748" y="438" font-size="15" class="pin" text-anchor="start">1</text>
+<line x1="740" y1="468" x2="716" y2="468" class="wire" data-wire="SONAR_RX"/>
+<text x="748" y="472" font-size="15" class="pin" text-anchor="start">2</text>
+<line x1="740" y1="502" x2="716" y2="502" class="wire" data-wire="GND"/>
+<text x="748" y="506" font-size="15" class="pin" text-anchor="start">3</text>
+<line x1="716" y1="157" x2="496" y2="157" class="wire" data-wire="BAT_ADC"/>
+<text x="496" y="148" font-size="17" class="net" data-net="BAT_ADC" data-area="03  电池 ADC / GPS / 声纳业务口" tabindex="0" role="button" aria-label="网络 BAT_ADC，03  电池 ADC / GPS / 声纳业务口" text-anchor="start">BAT_ADC</text>
+<line x1="716" y1="201" x2="555" y2="201" class="wire" data-wire="GND"/>
+<line x1="555" y1="201" x2="555" y2="211" class="wire" data-wire="GND"/>
+<line x1="555" y1="211" x2="555" y2="221" class="wire"/>
+<line x1="542" y1="221" x2="568" y2="221" class="wire"/>
+<line x1="547" y1="227" x2="563" y2="227" class="wire"/>
+<line x1="552" y1="233" x2="558" y2="233" class="wire"/>
+<line x1="716" y1="281" x2="496" y2="281" class="wire" data-wire="GPS_TX"/>
+<text x="496" y="272" font-size="17" class="net" data-net="GPS_TX" data-area="03  电池 ADC / GPS / 声纳业务口" tabindex="0" role="button" aria-label="网络 GPS_TX，03  电池 ADC / GPS / 声纳业务口" text-anchor="start">GPS_TX</text>
+<line x1="716" y1="318" x2="496" y2="318" class="wire" data-wire="GPS_RX"/>
+<text x="496" y="309" font-size="17" class="net" data-net="GPS_RX" data-area="03  电池 ADC / GPS / 声纳业务口" tabindex="0" role="button" aria-label="网络 GPS_RX，03  电池 ADC / GPS / 声纳业务口" text-anchor="start">GPS_RX</text>
+<line x1="716" y1="355" x2="555" y2="355" class="wire" data-wire="GND"/>
+<line x1="555" y1="355" x2="555" y2="365" class="wire" data-wire="GND"/>
+<line x1="555" y1="365" x2="555" y2="375" class="wire"/>
+<line x1="542" y1="375" x2="568" y2="375" class="wire"/>
+<line x1="547" y1="381" x2="563" y2="381" class="wire"/>
+<line x1="552" y1="387" x2="558" y2="387" class="wire"/>
+<line x1="716" y1="434" x2="496" y2="434" class="wire" data-wire="SONAR_TX"/>
+<text x="496" y="425" font-size="17" class="net" data-net="SONAR_TX" data-area="03  电池 ADC / GPS / 声纳业务口" tabindex="0" role="button" aria-label="网络 SONAR_TX，03  电池 ADC / GPS / 声纳业务口" text-anchor="start">SONAR_TX</text>
+<line x1="716" y1="468" x2="496" y2="468" class="wire" data-wire="SONAR_RX"/>
+<text x="496" y="459" font-size="17" class="net" data-net="SONAR_RX" data-area="03  电池 ADC / GPS / 声纳业务口" tabindex="0" role="button" aria-label="网络 SONAR_RX，03  电池 ADC / GPS / 声纳业务口" text-anchor="start">SONAR_RX</text>
+<line x1="716" y1="502" x2="555" y2="502" class="wire" data-wire="GND"/>
+<line x1="555" y1="502" x2="555" y2="512" class="wire" data-wire="GND"/>
+<line x1="555" y1="512" x2="555" y2="522" class="wire"/>
+<line x1="542" y1="522" x2="568" y2="522" class="wire"/>
+<line x1="547" y1="528" x2="563" y2="528" class="wire"/>
+<line x1="552" y1="534" x2="558" y2="534" class="wire"/>
+<text x="543" y="209" font-size="16" class="net" data-net="GND" data-area="03  电池 ADC / GPS / 声纳业务口" tabindex="0" role="button" aria-label="网络 GND，03  电池 ADC / GPS / 声纳业务口" text-anchor="end">GND</text>
+<text x="35" y="164" font-size="16" class="muted">PC0 / ADC1_IN10：见电池采样区。</text>
+<text x="35" y="192" font-size="16" class="muted">串数手动配置，曲线标定前只显示电压。</text>
+<text x="35" y="413" font-size="16" class="muted">GPS / 声纳仅列 UART 逻辑信号。</text>
+<text x="35" y="441" font-size="16" class="muted">声纳若是 RS232/RS485，需另选收发器。</text>
+<g class="package-labels" id="package-J301" data-package-ref="J301" data-package-status="待选型"><text x="960" y="248" text-anchor="end">待选型</text></g><g class="package-labels" id="package-J302" data-package-ref="J302" data-package-status="待选型"><text x="960" y="401" text-anchor="end">待选型</text></g></g>
+<g id="mcu"><rect x="1100" y="160" width="1380" height="1740" rx="10" class="panel"/>
+<text x="1122" y="198" font-size="27" class="heading">04  U1 · STM32F407VET6 / LQFP100</text>
+<text x="1122" y="229" font-size="18" class="muted">100 个物理脚完整对应；GPIO/AF 来自 ST 管脚数据，连接为本项目候选。</text>
+</g>
+<rect x="1140" y="270" width="175" height="80" rx="4" class="port"/>
+<text x="1150" y="285" font-size="13" class="ref">P_AIS</text>
+<text x="1150" y="302" font-size="11" class="muted">AIS 电气层待定</text>
+<text x="1152" y="321" font-size="13" class="pin">TX</text>
+<line x1="1295" y1="317" x2="1335" y2="317" class="wire" data-wire="AIS_TX"/>
+<circle cx="1295" cy="317" r="4" class="junction"/>
+<text x="1343" y="321" font-size="14" class="net" data-net="AIS_TX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 AIS_TX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">AIS_TX</text>
+<text x="1152" y="346" font-size="13" class="pin">RX</text>
+<line x1="1295" y1="342" x2="1335" y2="342" class="wire" data-wire="AIS_RX"/>
+<circle cx="1295" cy="342" r="4" class="junction"/>
+<text x="1343" y="346" font-size="14" class="net" data-net="AIS_RX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 AIS_RX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">AIS_RX</text>
+<text x="1500" y="291" font-size="18" class="muted">AIS · UART5：PC12 / 80 TX、PD2 / 83 RX，AF8。</text>
+<text x="1500" y="319" font-size="18" class="muted">仅逻辑跨页预留；不能直连外部差分线或 RS232 电压。</text>
+<text x="1500" y="347" font-size="18" class="muted">模块型号、方向、波特率、协议、供电与物理层待确认。</text>
+<rect x="1435" y="630" width="710" height="710" class="chip"/><circle cx="1453" cy="648" r="5" fill="#1769e0"/>
+<g data-mcu-pin="1"><title>#1 PE2 → NC（未连接）</title>
+<line x1="1435" y1="730" x2="1411" y2="730" class="wire"/>
+<text x="1447" y="735" font-size="17" class="pin">PE2</text>
+<text x="1395" y="734" font-size="14" class="muted" text-anchor="middle">1</text>
+<text x="1373" y="735" font-size="15" class="nc" text-anchor="end">NC</text>
+</g>
+<g data-mcu-pin="2"><title>#2 PE3 → LED_HEARTBEAT</title>
+<line x1="1435" y1="751.25" x2="1411" y2="751.25" class="wire" data-wire="LED_HEARTBEAT"/>
+<text x="1447" y="756.25" font-size="17" class="pin">PE3</text>
+<text x="1395" y="755.25" font-size="14" class="muted" text-anchor="middle">2</text>
+<text x="1373" y="756.25" font-size="18" class="net" data-net="LED_HEARTBEAT" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 LED_HEARTBEAT，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">LED_HEARTBEAT</text>
+</g>
+<g data-mcu-pin="3"><title>#3 PE4 → LED_IMU</title>
+<line x1="1435" y1="772.5" x2="1411" y2="772.5" class="wire" data-wire="LED_IMU"/>
+<text x="1447" y="777.5" font-size="17" class="pin">PE4</text>
+<text x="1395" y="776.5" font-size="14" class="muted" text-anchor="middle">3</text>
+<text x="1373" y="777.5" font-size="18" class="net" data-net="LED_IMU" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 LED_IMU，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">LED_IMU</text>
+</g>
+<g data-mcu-pin="4"><title>#4 PE5 → PWM5</title>
+<line x1="1435" y1="793.75" x2="1411" y2="793.75" class="wire" data-wire="PWM5"/>
+<text x="1447" y="798.75" font-size="17" class="pin">PE5</text>
+<text x="1395" y="797.75" font-size="14" class="muted" text-anchor="middle">4</text>
+<text x="1373" y="798.75" font-size="18" class="net" data-net="PWM5" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 PWM5，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">PWM5</text>
+</g>
+<g data-mcu-pin="5"><title>#5 PE6 → LED_DEPTH</title>
+<line x1="1435" y1="815" x2="1411" y2="815" class="wire" data-wire="LED_DEPTH"/>
+<text x="1447" y="820" font-size="17" class="pin">PE6</text>
+<text x="1395" y="819" font-size="14" class="muted" text-anchor="middle">5</text>
+<text x="1373" y="820" font-size="18" class="net" data-net="LED_DEPTH" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 LED_DEPTH，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">LED_DEPTH</text>
+</g>
+<g data-mcu-pin="6"><title>#6 VBAT → +3V3</title>
+<line x1="1435" y1="836.25" x2="1411" y2="836.25" class="wire" data-wire="+3V3"/>
+<text x="1447" y="841.25" font-size="17" class="pin">VBAT</text>
+<text x="1395" y="840.25" font-size="14" class="muted" text-anchor="middle">6</text>
+<text x="1373" y="841.25" font-size="18" class="net" data-net="+3V3" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 +3V3，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">+3V3</text>
+</g>
+<g data-mcu-pin="7"><title>#7 PC13-ANTI_TAMP → NC（未连接）</title>
+<line x1="1435" y1="857.5" x2="1411" y2="857.5" class="wire"/>
+<text x="1447" y="862.5" font-size="17" class="pin">PC13</text>
+<text x="1395" y="861.5" font-size="14" class="muted" text-anchor="middle">7</text>
+<text x="1373" y="862.5" font-size="15" class="nc" text-anchor="end">NC</text>
+</g>
+<g data-mcu-pin="8"><title>#8 PC14-OSC32_IN → NC（未连接）</title>
+<line x1="1435" y1="878.75" x2="1411" y2="878.75" class="wire"/>
+<text x="1447" y="883.75" font-size="17" class="pin">PC14</text>
+<text x="1395" y="882.75" font-size="14" class="muted" text-anchor="middle">8</text>
+<text x="1373" y="883.75" font-size="15" class="nc" text-anchor="end">NC</text>
+</g>
+<g data-mcu-pin="9"><title>#9 PC15-OSC32_OUT → NC（未连接）</title>
+<line x1="1435" y1="900" x2="1411" y2="900" class="wire"/>
+<text x="1447" y="905" font-size="17" class="pin">PC15</text>
+<text x="1395" y="904" font-size="14" class="muted" text-anchor="middle">9</text>
+<text x="1373" y="905" font-size="15" class="nc" text-anchor="end">NC</text>
+</g>
+<g data-mcu-pin="10"><title>#10 VSS → GND</title>
+<line x1="1435" y1="921.25" x2="1411" y2="921.25" class="wire" data-wire="GND"/>
+<text x="1447" y="926.25" font-size="17" class="pin">VSS</text>
+<text x="1395" y="925.25" font-size="14" class="muted" text-anchor="middle">10</text>
+<text x="1373" y="926.25" font-size="18" class="net" data-net="GND" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 GND，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">GND</text>
+</g>
+<g data-mcu-pin="11"><title>#11 VDD → +3V3</title>
+<line x1="1435" y1="942.5" x2="1411" y2="942.5" class="wire" data-wire="+3V3"/>
+<text x="1447" y="947.5" font-size="17" class="pin">VDD</text>
+<text x="1395" y="946.5" font-size="14" class="muted" text-anchor="middle">11</text>
+<text x="1373" y="947.5" font-size="18" class="net" data-net="+3V3" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 +3V3，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">+3V3</text>
+</g>
+<g data-mcu-pin="12"><title>#12 PH0-OSC_IN → HSE_IN</title>
+<line x1="1435" y1="963.75" x2="1411" y2="963.75" class="wire" data-wire="HSE_IN"/>
+<text x="1447" y="968.75" font-size="17" class="pin">PH0</text>
+<text x="1395" y="967.75" font-size="14" class="muted" text-anchor="middle">12</text>
+<text x="1373" y="968.75" font-size="18" class="net" data-net="HSE_IN" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 HSE_IN，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">HSE_IN</text>
+</g>
+<g data-mcu-pin="13"><title>#13 PH1-OSC_OUT → HSE_OUT</title>
+<line x1="1435" y1="985" x2="1411" y2="985" class="wire" data-wire="HSE_OUT"/>
+<text x="1447" y="990" font-size="17" class="pin">PH1</text>
+<text x="1395" y="989" font-size="14" class="muted" text-anchor="middle">13</text>
+<text x="1373" y="990" font-size="18" class="net" data-net="HSE_OUT" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 HSE_OUT，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">HSE_OUT</text>
+</g>
+<g data-mcu-pin="14"><title>#14 NRST → NRST</title>
+<line x1="1435" y1="1006.25" x2="1411" y2="1006.25" class="wire" data-wire="NRST"/>
+<text x="1447" y="1011.25" font-size="17" class="pin">NRST</text>
+<text x="1395" y="1010.25" font-size="14" class="muted" text-anchor="middle">14</text>
+<text x="1373" y="1011.25" font-size="18" class="net" data-net="NRST" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 NRST，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">NRST</text>
+</g>
+<g data-mcu-pin="15"><title>#15 PC0 → BAT_ADC</title>
+<line x1="1435" y1="1027.5" x2="1411" y2="1027.5" class="wire" data-wire="BAT_ADC"/>
+<text x="1447" y="1032.5" font-size="17" class="pin">PC0</text>
+<text x="1395" y="1031.5" font-size="14" class="muted" text-anchor="middle">15</text>
+<text x="1373" y="1032.5" font-size="18" class="net" data-net="BAT_ADC" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 BAT_ADC，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">BAT_ADC</text>
+</g>
+<g data-mcu-pin="16"><title>#16 PC1 → NC（未连接）</title>
+<line x1="1435" y1="1048.75" x2="1411" y2="1048.75" class="wire"/>
+<text x="1447" y="1053.75" font-size="17" class="pin">PC1</text>
+<text x="1395" y="1052.75" font-size="14" class="muted" text-anchor="middle">16</text>
+<text x="1373" y="1053.75" font-size="15" class="nc" text-anchor="end">NC</text>
+</g>
+<g data-mcu-pin="17"><title>#17 PC2 → NC（未连接）</title>
+<line x1="1435" y1="1070" x2="1411" y2="1070" class="wire"/>
+<text x="1447" y="1075" font-size="17" class="pin">PC2</text>
+<text x="1395" y="1074" font-size="14" class="muted" text-anchor="middle">17</text>
+<text x="1373" y="1075" font-size="15" class="nc" text-anchor="end">NC</text>
+</g>
+<g data-mcu-pin="18"><title>#18 PC3 → NC（未连接）</title>
+<line x1="1435" y1="1091.25" x2="1411" y2="1091.25" class="wire"/>
+<text x="1447" y="1096.25" font-size="17" class="pin">PC3</text>
+<text x="1395" y="1095.25" font-size="14" class="muted" text-anchor="middle">18</text>
+<text x="1373" y="1096.25" font-size="15" class="nc" text-anchor="end">NC</text>
+</g>
+<g data-mcu-pin="19"><title>#19 VDD → +3V3</title>
+<line x1="1435" y1="1112.5" x2="1411" y2="1112.5" class="wire" data-wire="+3V3"/>
+<text x="1447" y="1117.5" font-size="17" class="pin">VDD</text>
+<text x="1395" y="1116.5" font-size="14" class="muted" text-anchor="middle">19</text>
+<text x="1373" y="1117.5" font-size="18" class="net" data-net="+3V3" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 +3V3，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">+3V3</text>
+</g>
+<g data-mcu-pin="20"><title>#20 VSSA → GND</title>
+<line x1="1435" y1="1133.75" x2="1411" y2="1133.75" class="wire" data-wire="GND"/>
+<text x="1447" y="1138.75" font-size="17" class="pin">VSSA</text>
+<text x="1395" y="1137.75" font-size="14" class="muted" text-anchor="middle">20</text>
+<text x="1373" y="1138.75" font-size="18" class="net" data-net="GND" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 GND，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">GND</text>
+</g>
+<g data-mcu-pin="21"><title>#21 VREF+ → VDDA</title>
+<line x1="1435" y1="1155" x2="1411" y2="1155" class="wire" data-wire="VDDA"/>
+<text x="1447" y="1160" font-size="17" class="pin">VREF+</text>
+<text x="1395" y="1159" font-size="14" class="muted" text-anchor="middle">21</text>
+<text x="1373" y="1160" font-size="18" class="net" data-net="VDDA" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 VDDA，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">VDDA</text>
+</g>
+<g data-mcu-pin="22"><title>#22 VDDA → VDDA</title>
+<line x1="1435" y1="1176.25" x2="1411" y2="1176.25" class="wire" data-wire="VDDA"/>
+<text x="1447" y="1181.25" font-size="17" class="pin">VDDA</text>
+<text x="1395" y="1180.25" font-size="14" class="muted" text-anchor="middle">22</text>
+<text x="1373" y="1181.25" font-size="18" class="net" data-net="VDDA" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 VDDA，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">VDDA</text>
+</g>
+<g data-mcu-pin="23"><title>#23 PA0-WKUP → NC（未连接）</title>
+<line x1="1435" y1="1197.5" x2="1411" y2="1197.5" class="wire"/>
+<text x="1447" y="1202.5" font-size="17" class="pin">PA0</text>
+<text x="1395" y="1201.5" font-size="14" class="muted" text-anchor="middle">23</text>
+<text x="1373" y="1202.5" font-size="15" class="nc" text-anchor="end">NC</text>
+</g>
+<g data-mcu-pin="24"><title>#24 PA1 → NC（未连接）</title>
+<line x1="1435" y1="1218.75" x2="1411" y2="1218.75" class="wire"/>
+<text x="1447" y="1223.75" font-size="17" class="pin">PA1</text>
+<text x="1395" y="1222.75" font-size="14" class="muted" text-anchor="middle">24</text>
+<text x="1373" y="1223.75" font-size="15" class="nc" text-anchor="end">NC</text>
+</g>
+<g data-mcu-pin="25"><title>#25 PA2 → BMS_TX</title>
+<line x1="1435" y1="1240" x2="1411" y2="1240" class="wire" data-wire="BMS_TX"/>
+<text x="1447" y="1245" font-size="17" class="pin">PA2</text>
+<text x="1395" y="1244" font-size="14" class="muted" text-anchor="middle">25</text>
+<text x="1373" y="1245" font-size="18" class="net" data-net="BMS_TX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 BMS_TX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="end">BMS_TX</text>
+</g>
+<g data-mcu-pin="26"><title>#26 PA3 → BMS_RX</title>
+<line x1="1508" y1="1340" x2="1508" y2="1364" class="wire" data-wire="BMS_RX"/>
+<text x="1513" y="1324" font-size="17" class="pin" transform="rotate(-90 1513 1324)">PA3</text>
+<text x="1508" y="1384" font-size="14" class="muted" text-anchor="middle">26</text>
+<text x="1513" y="1403" font-size="17" class="net" data-net="BMS_RX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 BMS_RX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 1513 1403)">BMS_RX</text>
+</g>
+<g data-mcu-pin="27"><title>#27 VSS → GND</title>
+<line x1="1531.5" y1="1340" x2="1531.5" y2="1364" class="wire" data-wire="GND"/>
+<text x="1536.5" y="1324" font-size="17" class="pin" transform="rotate(-90 1536.5 1324)">VSS</text>
+<text x="1531.5" y="1384" font-size="14" class="muted" text-anchor="middle">27</text>
+<text x="1536.5" y="1403" font-size="17" class="net" data-net="GND" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 GND，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 1536.5 1403)">GND</text>
+</g>
+<g data-mcu-pin="28"><title>#28 VDD → +3V3</title>
+<line x1="1555" y1="1340" x2="1555" y2="1364" class="wire" data-wire="+3V3"/>
+<text x="1560" y="1324" font-size="17" class="pin" transform="rotate(-90 1560 1324)">VDD</text>
+<text x="1555" y="1384" font-size="14" class="muted" text-anchor="middle">28</text>
+<text x="1560" y="1403" font-size="17" class="net" data-net="+3V3" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 +3V3，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 1560 1403)">+3V3</text>
+</g>
+<g data-mcu-pin="29"><title>#29 PA4 → NC（未连接）</title>
+<line x1="1578.5" y1="1340" x2="1578.5" y2="1364" class="wire"/>
+<text x="1583.5" y="1324" font-size="17" class="pin" transform="rotate(-90 1583.5 1324)">PA4</text>
+<text x="1578.5" y="1384" font-size="14" class="muted" text-anchor="middle">29</text>
+<text x="1583.5" y="1403" font-size="15" class="nc" transform="rotate(90 1583.5 1403)">NC</text>
+</g>
+<g data-mcu-pin="30"><title>#30 PA5 → NC（未连接）</title>
+<line x1="1602" y1="1340" x2="1602" y2="1364" class="wire"/>
+<text x="1607" y="1324" font-size="17" class="pin" transform="rotate(-90 1607 1324)">PA5</text>
+<text x="1602" y="1384" font-size="14" class="muted" text-anchor="middle">30</text>
+<text x="1607" y="1403" font-size="15" class="nc" transform="rotate(90 1607 1403)">NC</text>
+</g>
+<g data-mcu-pin="31"><title>#31 PA6 → SERVO1</title>
+<line x1="1625.5" y1="1340" x2="1625.5" y2="1364" class="wire" data-wire="SERVO1"/>
+<text x="1630.5" y="1324" font-size="17" class="pin" transform="rotate(-90 1630.5 1324)">PA6</text>
+<text x="1625.5" y="1384" font-size="14" class="muted" text-anchor="middle">31</text>
+<text x="1630.5" y="1403" font-size="17" class="net" data-net="SERVO1" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 SERVO1，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 1630.5 1403)">SERVO1</text>
+</g>
+<g data-mcu-pin="32"><title>#32 PA7 → SERVO2</title>
+<line x1="1649" y1="1340" x2="1649" y2="1364" class="wire" data-wire="SERVO2"/>
+<text x="1654" y="1324" font-size="17" class="pin" transform="rotate(-90 1654 1324)">PA7</text>
+<text x="1649" y="1384" font-size="14" class="muted" text-anchor="middle">32</text>
+<text x="1654" y="1403" font-size="17" class="net" data-net="SERVO2" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 SERVO2，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 1654 1403)">SERVO2</text>
+</g>
+<g data-mcu-pin="33"><title>#33 PC4 → NC（未连接）</title>
+<line x1="1672.5" y1="1340" x2="1672.5" y2="1364" class="wire"/>
+<text x="1677.5" y="1324" font-size="17" class="pin" transform="rotate(-90 1677.5 1324)">PC4</text>
+<text x="1672.5" y="1384" font-size="14" class="muted" text-anchor="middle">33</text>
+<text x="1677.5" y="1403" font-size="15" class="nc" transform="rotate(90 1677.5 1403)">NC</text>
+</g>
+<g data-mcu-pin="34"><title>#34 PC5 → NC（未连接）</title>
+<line x1="1696" y1="1340" x2="1696" y2="1364" class="wire"/>
+<text x="1701" y="1324" font-size="17" class="pin" transform="rotate(-90 1701 1324)">PC5</text>
+<text x="1696" y="1384" font-size="14" class="muted" text-anchor="middle">34</text>
+<text x="1701" y="1403" font-size="15" class="nc" transform="rotate(90 1701 1403)">NC</text>
+</g>
+<g data-mcu-pin="35"><title>#35 PB0 → NC（未连接）</title>
+<line x1="1719.5" y1="1340" x2="1719.5" y2="1364" class="wire"/>
+<text x="1724.5" y="1324" font-size="17" class="pin" transform="rotate(-90 1724.5 1324)">PB0</text>
+<text x="1719.5" y="1384" font-size="14" class="muted" text-anchor="middle">35</text>
+<text x="1724.5" y="1403" font-size="15" class="nc" transform="rotate(90 1724.5 1403)">NC</text>
+</g>
+<g data-mcu-pin="36"><title>#36 PB1 → NC（未连接）</title>
+<line x1="1743" y1="1340" x2="1743" y2="1364" class="wire"/>
+<text x="1748" y="1324" font-size="17" class="pin" transform="rotate(-90 1748 1324)">PB1</text>
+<text x="1743" y="1384" font-size="14" class="muted" text-anchor="middle">36</text>
+<text x="1748" y="1403" font-size="15" class="nc" transform="rotate(90 1748 1403)">NC</text>
+</g>
+<g data-mcu-pin="37"><title>#37 PB2 → BOOT1</title>
+<line x1="1766.5" y1="1340" x2="1766.5" y2="1364" class="wire" data-wire="BOOT1"/>
+<text x="1771.5" y="1324" font-size="17" class="pin" transform="rotate(-90 1771.5 1324)">PB2</text>
+<text x="1766.5" y="1384" font-size="14" class="muted" text-anchor="middle">37</text>
+<text x="1771.5" y="1403" font-size="17" class="net" data-net="BOOT1" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 BOOT1，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 1771.5 1403)">BOOT1</text>
+</g>
+<g data-mcu-pin="38"><title>#38 PE7 → NC（未连接）</title>
+<line x1="1790" y1="1340" x2="1790" y2="1364" class="wire"/>
+<text x="1795" y="1324" font-size="17" class="pin" transform="rotate(-90 1795 1324)">PE7</text>
+<text x="1790" y="1384" font-size="14" class="muted" text-anchor="middle">38</text>
+<text x="1795" y="1403" font-size="15" class="nc" transform="rotate(90 1795 1403)">NC</text>
+</g>
+<g data-mcu-pin="39"><title>#39 PE8 → NC（未连接）</title>
+<line x1="1813.5" y1="1340" x2="1813.5" y2="1364" class="wire"/>
+<text x="1818.5" y="1324" font-size="17" class="pin" transform="rotate(-90 1818.5 1324)">PE8</text>
+<text x="1813.5" y="1384" font-size="14" class="muted" text-anchor="middle">39</text>
+<text x="1818.5" y="1403" font-size="15" class="nc" transform="rotate(90 1818.5 1403)">NC</text>
+</g>
+<g data-mcu-pin="40"><title>#40 PE9 → PWM1</title>
+<line x1="1837" y1="1340" x2="1837" y2="1364" class="wire" data-wire="PWM1"/>
+<text x="1842" y="1324" font-size="17" class="pin" transform="rotate(-90 1842 1324)">PE9</text>
+<text x="1837" y="1384" font-size="14" class="muted" text-anchor="middle">40</text>
+<text x="1842" y="1403" font-size="17" class="net" data-net="PWM1" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 PWM1，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 1842 1403)">PWM1</text>
+</g>
+<g data-mcu-pin="41"><title>#41 PE10 → NC（未连接）</title>
+<line x1="1860.5" y1="1340" x2="1860.5" y2="1364" class="wire"/>
+<text x="1865.5" y="1324" font-size="17" class="pin" transform="rotate(-90 1865.5 1324)">PE10</text>
+<text x="1860.5" y="1384" font-size="14" class="muted" text-anchor="middle">41</text>
+<text x="1865.5" y="1403" font-size="15" class="nc" transform="rotate(90 1865.5 1403)">NC</text>
+</g>
+<g data-mcu-pin="42"><title>#42 PE11 → PWM2</title>
+<line x1="1884" y1="1340" x2="1884" y2="1364" class="wire" data-wire="PWM2"/>
+<text x="1889" y="1324" font-size="17" class="pin" transform="rotate(-90 1889 1324)">PE11</text>
+<text x="1884" y="1384" font-size="14" class="muted" text-anchor="middle">42</text>
+<text x="1889" y="1403" font-size="17" class="net" data-net="PWM2" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 PWM2，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 1889 1403)">PWM2</text>
+</g>
+<g data-mcu-pin="43"><title>#43 PE12 → NC（未连接）</title>
+<line x1="1907.5" y1="1340" x2="1907.5" y2="1364" class="wire"/>
+<text x="1912.5" y="1324" font-size="17" class="pin" transform="rotate(-90 1912.5 1324)">PE12</text>
+<text x="1907.5" y="1384" font-size="14" class="muted" text-anchor="middle">43</text>
+<text x="1912.5" y="1403" font-size="15" class="nc" transform="rotate(90 1912.5 1403)">NC</text>
+</g>
+<g data-mcu-pin="44"><title>#44 PE13 → PWM3</title>
+<line x1="1931" y1="1340" x2="1931" y2="1364" class="wire" data-wire="PWM3"/>
+<text x="1936" y="1324" font-size="17" class="pin" transform="rotate(-90 1936 1324)">PE13</text>
+<text x="1931" y="1384" font-size="14" class="muted" text-anchor="middle">44</text>
+<text x="1936" y="1403" font-size="17" class="net" data-net="PWM3" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 PWM3，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 1936 1403)">PWM3</text>
+</g>
+<g data-mcu-pin="45"><title>#45 PE14 → PWM4</title>
+<line x1="1954.5" y1="1340" x2="1954.5" y2="1364" class="wire" data-wire="PWM4"/>
+<text x="1959.5" y="1324" font-size="17" class="pin" transform="rotate(-90 1959.5 1324)">PE14</text>
+<text x="1954.5" y="1384" font-size="14" class="muted" text-anchor="middle">45</text>
+<text x="1959.5" y="1403" font-size="17" class="net" data-net="PWM4" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 PWM4，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 1959.5 1403)">PWM4</text>
+</g>
+<g data-mcu-pin="46"><title>#46 PE15 → NC（未连接）</title>
+<line x1="1978" y1="1340" x2="1978" y2="1364" class="wire"/>
+<text x="1983" y="1324" font-size="17" class="pin" transform="rotate(-90 1983 1324)">PE15</text>
+<text x="1978" y="1384" font-size="14" class="muted" text-anchor="middle">46</text>
+<text x="1983" y="1403" font-size="15" class="nc" transform="rotate(90 1983 1403)">NC</text>
+</g>
+<g data-mcu-pin="47"><title>#47 PB10 → DEPTH_SCL</title>
+<line x1="2001.5" y1="1340" x2="2001.5" y2="1364" class="wire" data-wire="DEPTH_SCL"/>
+<text x="2006.5" y="1324" font-size="17" class="pin" transform="rotate(-90 2006.5 1324)">PB10</text>
+<text x="2001.5" y="1384" font-size="14" class="muted" text-anchor="middle">47</text>
+<text x="2006.5" y="1403" font-size="17" class="net" data-net="DEPTH_SCL" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 DEPTH_SCL，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 2006.5 1403)">DEPTH_SCL</text>
+</g>
+<g data-mcu-pin="48"><title>#48 PB11 → DEPTH_SDA</title>
+<line x1="2025" y1="1340" x2="2025" y2="1364" class="wire" data-wire="DEPTH_SDA"/>
+<text x="2030" y="1324" font-size="17" class="pin" transform="rotate(-90 2030 1324)">PB11</text>
+<text x="2025" y="1384" font-size="14" class="muted" text-anchor="middle">48</text>
+<text x="2030" y="1403" font-size="17" class="net" data-net="DEPTH_SDA" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 DEPTH_SDA，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 2030 1403)">DEPTH_SDA</text>
+</g>
+<g data-mcu-pin="49"><title>#49 VCAP_1 → VCAP1</title>
+<line x1="2048.5" y1="1340" x2="2048.5" y2="1364" class="wire" data-wire="VCAP1"/>
+<text x="2053.5" y="1324" font-size="17" class="pin" transform="rotate(-90 2053.5 1324)">VCAP_1</text>
+<text x="2048.5" y="1384" font-size="14" class="muted" text-anchor="middle">49</text>
+<text x="2053.5" y="1403" font-size="17" class="net" data-net="VCAP1" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 VCAP1，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 2053.5 1403)">VCAP1</text>
+</g>
+<g data-mcu-pin="50"><title>#50 VDD → +3V3</title>
+<line x1="2072" y1="1340" x2="2072" y2="1364" class="wire" data-wire="+3V3"/>
+<text x="2077" y="1324" font-size="17" class="pin" transform="rotate(-90 2077 1324)">VDD</text>
+<text x="2072" y="1384" font-size="14" class="muted" text-anchor="middle">50</text>
+<text x="2077" y="1403" font-size="17" class="net" data-net="+3V3" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 +3V3，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(90 2077 1403)">+3V3</text>
+</g>
+<g data-mcu-pin="51"><title>#51 PB12 → NC（未连接）</title>
+<line x1="2145" y1="1240" x2="2169" y2="1240" class="wire"/>
+<text x="2133" y="1245" font-size="17" class="pin" text-anchor="end">PB12</text>
+<text x="2185" y="1244" font-size="14" class="muted" text-anchor="middle">51</text>
+<text x="2207" y="1245" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="52"><title>#52 PB13 → NC（未连接）</title>
+<line x1="2145" y1="1218.75" x2="2169" y2="1218.75" class="wire"/>
+<text x="2133" y="1223.75" font-size="17" class="pin" text-anchor="end">PB13</text>
+<text x="2185" y="1222.75" font-size="14" class="muted" text-anchor="middle">52</text>
+<text x="2207" y="1223.75" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="53"><title>#53 PB14 → NC（未连接）</title>
+<line x1="2145" y1="1197.5" x2="2169" y2="1197.5" class="wire"/>
+<text x="2133" y="1202.5" font-size="17" class="pin" text-anchor="end">PB14</text>
+<text x="2185" y="1201.5" font-size="14" class="muted" text-anchor="middle">53</text>
+<text x="2207" y="1202.5" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="54"><title>#54 PB15 → NC（未连接）</title>
+<line x1="2145" y1="1176.25" x2="2169" y2="1176.25" class="wire"/>
+<text x="2133" y="1181.25" font-size="17" class="pin" text-anchor="end">PB15</text>
+<text x="2185" y="1180.25" font-size="14" class="muted" text-anchor="middle">54</text>
+<text x="2207" y="1181.25" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="55"><title>#55 PD8 → USONIC_TX</title>
+<line x1="2145" y1="1155" x2="2169" y2="1155" class="wire" data-wire="USONIC_TX"/>
+<text x="2133" y="1160" font-size="17" class="pin" text-anchor="end">PD8</text>
+<text x="2185" y="1159" font-size="14" class="muted" text-anchor="middle">55</text>
+<text x="2207" y="1160" font-size="18" class="net" data-net="USONIC_TX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 USONIC_TX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">USONIC_TX</text>
+</g>
+<g data-mcu-pin="56"><title>#56 PD9 → USONIC_RX</title>
+<line x1="2145" y1="1133.75" x2="2169" y2="1133.75" class="wire" data-wire="USONIC_RX"/>
+<text x="2133" y="1138.75" font-size="17" class="pin" text-anchor="end">PD9</text>
+<text x="2185" y="1137.75" font-size="14" class="muted" text-anchor="middle">56</text>
+<text x="2207" y="1138.75" font-size="18" class="net" data-net="USONIC_RX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 USONIC_RX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">USONIC_RX</text>
+</g>
+<g data-mcu-pin="57"><title>#57 PD10 → USONIC_DE</title>
+<line x1="2145" y1="1112.5" x2="2169" y2="1112.5" class="wire" data-wire="USONIC_DE"/>
+<text x="2133" y="1117.5" font-size="17" class="pin" text-anchor="end">PD10</text>
+<text x="2185" y="1116.5" font-size="14" class="muted" text-anchor="middle">57</text>
+<text x="2207" y="1117.5" font-size="18" class="net" data-net="USONIC_DE" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 USONIC_DE，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">USONIC_DE</text>
+</g>
+<g data-mcu-pin="58"><title>#58 PD11 → NC（未连接）</title>
+<line x1="2145" y1="1091.25" x2="2169" y2="1091.25" class="wire"/>
+<text x="2133" y="1096.25" font-size="17" class="pin" text-anchor="end">PD11</text>
+<text x="2185" y="1095.25" font-size="14" class="muted" text-anchor="middle">58</text>
+<text x="2207" y="1096.25" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="59"><title>#59 PD12 → NC（未连接）</title>
+<line x1="2145" y1="1070" x2="2169" y2="1070" class="wire"/>
+<text x="2133" y="1075" font-size="17" class="pin" text-anchor="end">PD12</text>
+<text x="2185" y="1074" font-size="14" class="muted" text-anchor="middle">59</text>
+<text x="2207" y="1075" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="60"><title>#60 PD13 → NC（未连接）</title>
+<line x1="2145" y1="1048.75" x2="2169" y2="1048.75" class="wire"/>
+<text x="2133" y="1053.75" font-size="17" class="pin" text-anchor="end">PD13</text>
+<text x="2185" y="1052.75" font-size="14" class="muted" text-anchor="middle">60</text>
+<text x="2207" y="1053.75" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="61"><title>#61 PD14 → NC（未连接）</title>
+<line x1="2145" y1="1027.5" x2="2169" y2="1027.5" class="wire"/>
+<text x="2133" y="1032.5" font-size="17" class="pin" text-anchor="end">PD14</text>
+<text x="2185" y="1031.5" font-size="14" class="muted" text-anchor="middle">61</text>
+<text x="2207" y="1032.5" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="62"><title>#62 PD15 → NC（未连接）</title>
+<line x1="2145" y1="1006.25" x2="2169" y2="1006.25" class="wire"/>
+<text x="2133" y="1011.25" font-size="17" class="pin" text-anchor="end">PD15</text>
+<text x="2185" y="1010.25" font-size="14" class="muted" text-anchor="middle">62</text>
+<text x="2207" y="1011.25" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="63"><title>#63 PC6 → IMU_TX</title>
+<line x1="2145" y1="985" x2="2169" y2="985" class="wire" data-wire="IMU_TX"/>
+<text x="2133" y="990" font-size="17" class="pin" text-anchor="end">PC6</text>
+<text x="2185" y="989" font-size="14" class="muted" text-anchor="middle">63</text>
+<text x="2207" y="990" font-size="18" class="net" data-net="IMU_TX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 IMU_TX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">IMU_TX</text>
+</g>
+<g data-mcu-pin="64"><title>#64 PC7 → IMU_RX</title>
+<line x1="2145" y1="963.75" x2="2169" y2="963.75" class="wire" data-wire="IMU_RX"/>
+<text x="2133" y="968.75" font-size="17" class="pin" text-anchor="end">PC7</text>
+<text x="2185" y="967.75" font-size="14" class="muted" text-anchor="middle">64</text>
+<text x="2207" y="968.75" font-size="18" class="net" data-net="IMU_RX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 IMU_RX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">IMU_RX</text>
+</g>
+<g data-mcu-pin="65"><title>#65 PC8 → LED_USONIC</title>
+<line x1="2145" y1="942.5" x2="2169" y2="942.5" class="wire" data-wire="LED_USONIC"/>
+<text x="2133" y="947.5" font-size="17" class="pin" text-anchor="end">PC8</text>
+<text x="2185" y="946.5" font-size="14" class="muted" text-anchor="middle">65</text>
+<text x="2207" y="947.5" font-size="18" class="net" data-net="LED_USONIC" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 LED_USONIC，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">LED_USONIC</text>
+</g>
+<g data-mcu-pin="66"><title>#66 PC9 → NC（未连接）</title>
+<line x1="2145" y1="921.25" x2="2169" y2="921.25" class="wire"/>
+<text x="2133" y="926.25" font-size="17" class="pin" text-anchor="end">PC9</text>
+<text x="2185" y="925.25" font-size="14" class="muted" text-anchor="middle">66</text>
+<text x="2207" y="926.25" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="67"><title>#67 PA8 → NC（未连接）</title>
+<line x1="2145" y1="900" x2="2169" y2="900" class="wire"/>
+<text x="2133" y="905" font-size="17" class="pin" text-anchor="end">PA8</text>
+<text x="2185" y="904" font-size="14" class="muted" text-anchor="middle">67</text>
+<text x="2207" y="905" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="68"><title>#68 PA9 → GPS_TX</title>
+<line x1="2145" y1="878.75" x2="2169" y2="878.75" class="wire" data-wire="GPS_TX"/>
+<text x="2133" y="883.75" font-size="17" class="pin" text-anchor="end">PA9</text>
+<text x="2185" y="882.75" font-size="14" class="muted" text-anchor="middle">68</text>
+<text x="2207" y="883.75" font-size="18" class="net" data-net="GPS_TX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 GPS_TX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">GPS_TX</text>
+</g>
+<g data-mcu-pin="69"><title>#69 PA10 → GPS_RX</title>
+<line x1="2145" y1="857.5" x2="2169" y2="857.5" class="wire" data-wire="GPS_RX"/>
+<text x="2133" y="862.5" font-size="17" class="pin" text-anchor="end">PA10</text>
+<text x="2185" y="861.5" font-size="14" class="muted" text-anchor="middle">69</text>
+<text x="2207" y="862.5" font-size="18" class="net" data-net="GPS_RX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 GPS_RX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">GPS_RX</text>
+</g>
+<g data-mcu-pin="70"><title>#70 PA11 → NC（未连接）</title>
+<line x1="2145" y1="836.25" x2="2169" y2="836.25" class="wire"/>
+<text x="2133" y="841.25" font-size="17" class="pin" text-anchor="end">PA11</text>
+<text x="2185" y="840.25" font-size="14" class="muted" text-anchor="middle">70</text>
+<text x="2207" y="841.25" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="71"><title>#71 PA12 → NC（未连接）</title>
+<line x1="2145" y1="815" x2="2169" y2="815" class="wire"/>
+<text x="2133" y="820" font-size="17" class="pin" text-anchor="end">PA12</text>
+<text x="2185" y="819" font-size="14" class="muted" text-anchor="middle">71</text>
+<text x="2207" y="820" font-size="15" class="nc">NC</text>
+</g>
+<g data-mcu-pin="72"><title>#72 PA13 → SWDIO</title>
+<line x1="2145" y1="793.75" x2="2169" y2="793.75" class="wire" data-wire="SWDIO"/>
+<text x="2133" y="798.75" font-size="17" class="pin" text-anchor="end">PA13</text>
+<text x="2185" y="797.75" font-size="14" class="muted" text-anchor="middle">72</text>
+<text x="2207" y="798.75" font-size="18" class="net" data-net="SWDIO" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 SWDIO，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">SWDIO</text>
+</g>
+<g data-mcu-pin="73"><title>#73 VCAP_2 → VCAP2</title>
+<line x1="2145" y1="772.5" x2="2169" y2="772.5" class="wire" data-wire="VCAP2"/>
+<text x="2133" y="777.5" font-size="17" class="pin" text-anchor="end">VCAP_2</text>
+<text x="2185" y="776.5" font-size="14" class="muted" text-anchor="middle">73</text>
+<text x="2207" y="777.5" font-size="18" class="net" data-net="VCAP2" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 VCAP2，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">VCAP2</text>
+</g>
+<g data-mcu-pin="74"><title>#74 VSS → GND</title>
+<line x1="2145" y1="751.25" x2="2169" y2="751.25" class="wire" data-wire="GND"/>
+<text x="2133" y="756.25" font-size="17" class="pin" text-anchor="end">VSS</text>
+<text x="2185" y="755.25" font-size="14" class="muted" text-anchor="middle">74</text>
+<text x="2207" y="756.25" font-size="18" class="net" data-net="GND" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 GND，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">GND</text>
+</g>
+<g data-mcu-pin="75"><title>#75 VDD → +3V3</title>
+<line x1="2145" y1="730" x2="2169" y2="730" class="wire" data-wire="+3V3"/>
+<text x="2133" y="735" font-size="17" class="pin" text-anchor="end">VDD</text>
+<text x="2185" y="734" font-size="14" class="muted" text-anchor="middle">75</text>
+<text x="2207" y="735" font-size="18" class="net" data-net="+3V3" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 +3V3，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start">+3V3</text>
+</g>
+<g data-mcu-pin="76"><title>#76 PA14 → SWCLK</title>
+<line x1="2072" y1="630" x2="2072" y2="606" class="wire" data-wire="SWCLK"/>
+<text x="2068" y="646" font-size="17" class="pin" transform="rotate(90 2068 646)">PA14</text>
+<text x="2072" y="596" font-size="14" class="muted" text-anchor="middle">76</text>
+<text x="2077" y="577" font-size="17" class="net" data-net="SWCLK" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 SWCLK，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 2077 577)">SWCLK</text>
+</g>
+<g data-mcu-pin="77"><title>#77 PA15 → IMU_CS</title>
+<line x1="2048.5" y1="630" x2="2048.5" y2="606" class="wire" data-wire="IMU_CS"/>
+<text x="2044.5" y="646" font-size="17" class="pin" transform="rotate(90 2044.5 646)">PA15</text>
+<text x="2048.5" y="596" font-size="14" class="muted" text-anchor="middle">77</text>
+<text x="2053.5" y="577" font-size="17" class="net" data-net="IMU_CS" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 IMU_CS，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 2053.5 577)">IMU_CS</text>
+</g>
+<g data-mcu-pin="78"><title>#78 PC10 → SONAR_TX</title>
+<line x1="2025" y1="630" x2="2025" y2="606" class="wire" data-wire="SONAR_TX"/>
+<text x="2021" y="646" font-size="17" class="pin" transform="rotate(90 2021 646)">PC10</text>
+<text x="2025" y="596" font-size="14" class="muted" text-anchor="middle">78</text>
+<text x="2030" y="577" font-size="17" class="net" data-net="SONAR_TX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 SONAR_TX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 2030 577)">SONAR_TX</text>
+</g>
+<g data-mcu-pin="79"><title>#79 PC11 → SONAR_RX</title>
+<line x1="2001.5" y1="630" x2="2001.5" y2="606" class="wire" data-wire="SONAR_RX"/>
+<text x="1997.5" y="646" font-size="17" class="pin" transform="rotate(90 1997.5 646)">PC11</text>
+<text x="2001.5" y="596" font-size="14" class="muted" text-anchor="middle">79</text>
+<text x="2006.5" y="577" font-size="17" class="net" data-net="SONAR_RX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 SONAR_RX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 2006.5 577)">SONAR_RX</text>
+</g>
+<g data-mcu-pin="80"><title>#80 PC12 → AIS_TX</title>
+<line x1="1978" y1="630" x2="1978" y2="606" class="wire" data-wire="AIS_TX"/>
+<text x="1974" y="646" font-size="17" class="pin" transform="rotate(90 1974 646)">PC12</text>
+<text x="1978" y="596" font-size="14" class="muted" text-anchor="middle">80</text>
+<text x="1983" y="577" font-size="17" class="net" data-net="AIS_TX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 AIS_TX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1983 577)">AIS_TX</text>
+</g>
+<g data-mcu-pin="81"><title>#81 PD0 → CAN_RX</title>
+<line x1="1954.5" y1="630" x2="1954.5" y2="606" class="wire" data-wire="CAN_RX"/>
+<text x="1950.5" y="646" font-size="17" class="pin" transform="rotate(90 1950.5 646)">PD0</text>
+<text x="1954.5" y="596" font-size="14" class="muted" text-anchor="middle">81</text>
+<text x="1959.5" y="577" font-size="17" class="net" data-net="CAN_RX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 CAN_RX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1959.5 577)">CAN_RX</text>
+</g>
+<g data-mcu-pin="82"><title>#82 PD1 → CAN_TX</title>
+<line x1="1931" y1="630" x2="1931" y2="606" class="wire" data-wire="CAN_TX"/>
+<text x="1927" y="646" font-size="17" class="pin" transform="rotate(90 1927 646)">PD1</text>
+<text x="1931" y="596" font-size="14" class="muted" text-anchor="middle">82</text>
+<text x="1936" y="577" font-size="17" class="net" data-net="CAN_TX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 CAN_TX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1936 577)">CAN_TX</text>
+</g>
+<g data-mcu-pin="83"><title>#83 PD2 → AIS_RX</title>
+<line x1="1907.5" y1="630" x2="1907.5" y2="606" class="wire" data-wire="AIS_RX"/>
+<text x="1903.5" y="646" font-size="17" class="pin" transform="rotate(90 1903.5 646)">PD2</text>
+<text x="1907.5" y="596" font-size="14" class="muted" text-anchor="middle">83</text>
+<text x="1912.5" y="577" font-size="17" class="net" data-net="AIS_RX" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 AIS_RX，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1912.5 577)">AIS_RX</text>
+</g>
+<g data-mcu-pin="84"><title>#84 PD3 → NC（未连接）</title>
+<line x1="1884" y1="630" x2="1884" y2="606" class="wire"/>
+<text x="1880" y="646" font-size="17" class="pin" transform="rotate(90 1880 646)">PD3</text>
+<text x="1884" y="596" font-size="14" class="muted" text-anchor="middle">84</text>
+<text x="1889" y="577" font-size="15" class="nc" transform="rotate(-90 1889 577)">NC</text>
+</g>
+<g data-mcu-pin="85"><title>#85 PD4 → RS485_DE</title>
+<line x1="1860.5" y1="630" x2="1860.5" y2="606" class="wire" data-wire="RS485_DE"/>
+<text x="1856.5" y="646" font-size="17" class="pin" transform="rotate(90 1856.5 646)">PD4</text>
+<text x="1860.5" y="596" font-size="14" class="muted" text-anchor="middle">85</text>
+<text x="1865.5" y="577" font-size="17" class="net" data-net="RS485_DE" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 RS485_DE，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1865.5 577)">RS485_DE</text>
+</g>
+<g data-mcu-pin="86"><title>#86 PD5 → NC（未连接）</title>
+<line x1="1837" y1="630" x2="1837" y2="606" class="wire"/>
+<text x="1833" y="646" font-size="17" class="pin" transform="rotate(90 1833 646)">PD5</text>
+<text x="1837" y="596" font-size="14" class="muted" text-anchor="middle">86</text>
+<text x="1842" y="577" font-size="15" class="nc" transform="rotate(-90 1842 577)">NC</text>
+</g>
+<g data-mcu-pin="87"><title>#87 PD6 → NC（未连接）</title>
+<line x1="1813.5" y1="630" x2="1813.5" y2="606" class="wire"/>
+<text x="1809.5" y="646" font-size="17" class="pin" transform="rotate(90 1809.5 646)">PD6</text>
+<text x="1813.5" y="596" font-size="14" class="muted" text-anchor="middle">87</text>
+<text x="1818.5" y="577" font-size="15" class="nc" transform="rotate(-90 1818.5 577)">NC</text>
+</g>
+<g data-mcu-pin="88"><title>#88 PD7 → LED_COMMS</title>
+<line x1="1790" y1="630" x2="1790" y2="606" class="wire" data-wire="LED_COMMS"/>
+<text x="1786" y="646" font-size="17" class="pin" transform="rotate(90 1786 646)">PD7</text>
+<text x="1790" y="596" font-size="14" class="muted" text-anchor="middle">88</text>
+<text x="1795" y="577" font-size="17" class="net" data-net="LED_COMMS" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 LED_COMMS，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1795 577)">LED_COMMS</text>
+</g>
+<g data-mcu-pin="89"><title>#89 PB3 → IMU_SCK</title>
+<line x1="1766.5" y1="630" x2="1766.5" y2="606" class="wire" data-wire="IMU_SCK"/>
+<text x="1762.5" y="646" font-size="17" class="pin" transform="rotate(90 1762.5 646)">PB3</text>
+<text x="1766.5" y="596" font-size="14" class="muted" text-anchor="middle">89</text>
+<text x="1771.5" y="577" font-size="17" class="net" data-net="IMU_SCK" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 IMU_SCK，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1771.5 577)">IMU_SCK</text>
+</g>
+<g data-mcu-pin="90"><title>#90 PB4 → IMU_MISO</title>
+<line x1="1743" y1="630" x2="1743" y2="606" class="wire" data-wire="IMU_MISO"/>
+<text x="1739" y="646" font-size="17" class="pin" transform="rotate(90 1739 646)">PB4</text>
+<text x="1743" y="596" font-size="14" class="muted" text-anchor="middle">90</text>
+<text x="1748" y="577" font-size="17" class="net" data-net="IMU_MISO" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 IMU_MISO，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1748 577)">IMU_MISO</text>
+</g>
+<g data-mcu-pin="91"><title>#91 PB5 → IMU_MOSI</title>
+<line x1="1719.5" y1="630" x2="1719.5" y2="606" class="wire" data-wire="IMU_MOSI"/>
+<text x="1715.5" y="646" font-size="17" class="pin" transform="rotate(90 1715.5 646)">PB5</text>
+<text x="1719.5" y="596" font-size="14" class="muted" text-anchor="middle">91</text>
+<text x="1724.5" y="577" font-size="17" class="net" data-net="IMU_MOSI" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 IMU_MOSI，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1724.5 577)">IMU_MOSI</text>
+</g>
+<g data-mcu-pin="92"><title>#92 PB6 → IMU_SCL</title>
+<line x1="1696" y1="630" x2="1696" y2="606" class="wire" data-wire="IMU_SCL"/>
+<text x="1692" y="646" font-size="17" class="pin" transform="rotate(90 1692 646)">PB6</text>
+<text x="1696" y="596" font-size="14" class="muted" text-anchor="middle">92</text>
+<text x="1701" y="577" font-size="17" class="net" data-net="IMU_SCL" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 IMU_SCL，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1701 577)">IMU_SCL</text>
+</g>
+<g data-mcu-pin="93"><title>#93 PB7 → IMU_SDA</title>
+<line x1="1672.5" y1="630" x2="1672.5" y2="606" class="wire" data-wire="IMU_SDA"/>
+<text x="1668.5" y="646" font-size="17" class="pin" transform="rotate(90 1668.5 646)">PB7</text>
+<text x="1672.5" y="596" font-size="14" class="muted" text-anchor="middle">93</text>
+<text x="1677.5" y="577" font-size="17" class="net" data-net="IMU_SDA" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 IMU_SDA，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1677.5 577)">IMU_SDA</text>
+</g>
+<g data-mcu-pin="94"><title>#94 BOOT0 → BOOT0</title>
+<line x1="1649" y1="630" x2="1649" y2="606" class="wire" data-wire="BOOT0"/>
+<text x="1645" y="646" font-size="17" class="pin" transform="rotate(90 1645 646)">BOOT0</text>
+<text x="1649" y="596" font-size="14" class="muted" text-anchor="middle">94</text>
+<text x="1654" y="577" font-size="17" class="net" data-net="BOOT0" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 BOOT0，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1654 577)">BOOT0</text>
+</g>
+<g data-mcu-pin="95"><title>#95 PB8 → LED_PWM</title>
+<line x1="1625.5" y1="630" x2="1625.5" y2="606" class="wire" data-wire="LED_PWM"/>
+<text x="1621.5" y="646" font-size="17" class="pin" transform="rotate(90 1621.5 646)">PB8</text>
+<text x="1625.5" y="596" font-size="14" class="muted" text-anchor="middle">95</text>
+<text x="1630.5" y="577" font-size="17" class="net" data-net="LED_PWM" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 LED_PWM，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1630.5 577)">LED_PWM</text>
+</g>
+<g data-mcu-pin="96"><title>#96 PB9 → NC（未连接）</title>
+<line x1="1602" y1="630" x2="1602" y2="606" class="wire"/>
+<text x="1598" y="646" font-size="17" class="pin" transform="rotate(90 1598 646)">PB9</text>
+<text x="1602" y="596" font-size="14" class="muted" text-anchor="middle">96</text>
+<text x="1607" y="577" font-size="15" class="nc" transform="rotate(-90 1607 577)">NC</text>
+</g>
+<g data-mcu-pin="97"><title>#97 PE0 → NC（未连接）</title>
+<line x1="1578.5" y1="630" x2="1578.5" y2="606" class="wire"/>
+<text x="1574.5" y="646" font-size="17" class="pin" transform="rotate(90 1574.5 646)">PE0</text>
+<text x="1578.5" y="596" font-size="14" class="muted" text-anchor="middle">97</text>
+<text x="1583.5" y="577" font-size="15" class="nc" transform="rotate(-90 1583.5 577)">NC</text>
+</g>
+<g data-mcu-pin="98"><title>#98 PE1 → NC（未连接）</title>
+<line x1="1555" y1="630" x2="1555" y2="606" class="wire"/>
+<text x="1551" y="646" font-size="17" class="pin" transform="rotate(90 1551 646)">PE1</text>
+<text x="1555" y="596" font-size="14" class="muted" text-anchor="middle">98</text>
+<text x="1560" y="577" font-size="15" class="nc" transform="rotate(-90 1560 577)">NC</text>
+</g>
+<g data-mcu-pin="99"><title>#99 VSS → GND</title>
+<line x1="1531.5" y1="630" x2="1531.5" y2="606" class="wire" data-wire="GND"/>
+<text x="1527.5" y="646" font-size="17" class="pin" transform="rotate(90 1527.5 646)">VSS</text>
+<text x="1531.5" y="596" font-size="14" class="muted" text-anchor="middle">99</text>
+<text x="1536.5" y="577" font-size="17" class="net" data-net="GND" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 GND，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1536.5 577)">GND</text>
+</g>
+<g data-mcu-pin="100"><title>#100 VDD → +3V3</title>
+<line x1="1508" y1="630" x2="1508" y2="606" class="wire" data-wire="+3V3"/>
+<text x="1504" y="646" font-size="17" class="pin" transform="rotate(90 1504 646)">VDD</text>
+<text x="1508" y="596" font-size="14" class="muted" text-anchor="middle">100</text>
+<text x="1513" y="577" font-size="17" class="net" data-net="+3V3" data-area="04  U1 · STM32F407VET6 / LQFP100" tabindex="0" role="button" aria-label="网络 +3V3，04  U1 · STM32F407VET6 / LQFP100" text-anchor="start" transform="rotate(-90 1513 577)">+3V3</text>
+</g>
+<text x="1790" y="910" font-size="40" class="ref" text-anchor="middle">U1</text>
+<text x="1790" y="960" font-size="34" class="heading" text-anchor="middle">STM32F407VET6</text>
+<text x="1790" y="1005" font-size="26" class="muted" text-anchor="middle">LQFP100 · 100 脚</text>
+<text x="1790" y="1060" font-size="22" class="muted" text-anchor="middle">左 1→25  /  右 75→51</text>
+<text x="1790" y="1099" font-size="22" class="muted" text-anchor="middle">顶 100→76  /  底 26→50</text>
+<text x="1140" y="1640" font-size="21" class="muted">40 GPIO 已连接 + PD6 预留 = 41 GPIO 预算；PD6 本版 NC。</text>
+<text x="1140" y="1668" font-size="21" class="muted">PC14/PC15 未接 LSE；PB2 固定 BOOT1 下拉，不计自由扩展。</text>
+<text x="1140" y="1696" font-size="21" class="muted">PB3/PB4/PA15 供 IMU SPI3/软件片选，须 SWD-only 调试，不接 JTAG。</text>
+<text x="1140" y="1724" font-size="21" class="muted">PWM1–4：TIM1 共周期；PWM5：TIM9；舵机：TIM3；LED：TIM10。</text>
+<text x="1140" y="1752" font-size="21" class="muted">PE3/PE4/PE6/PC8/PD7 为六路测试 LED 中的五路状态灯。</text>
+<text x="1140" y="1780" font-size="21" class="muted">UART 5/6；AIS 用 UART5；IMU 用 USART6；TX/RX 均以 STM32 方向命名。</text>
+<g id="can"><rect x="2500" y="160" width="1060" height="410" rx="10" class="panel"/>
+<text x="2522" y="198" font-size="27" class="heading">05  STM32 CAN1 · 双 MCU + USB-CAN</text>
+<text x="2522" y="229" font-size="18" class="muted">PD1 / 82 TX · PD0 / 81 RX · AF9；ESP32-P4模块 经另一收发器接入。</text>
+</g>
+<g data-wired-module="can" transform="translate(2500 160)">
+<rect x="250" y="86" width="255" height="223" rx="4" class="chip"/>
+<text x="377.5" y="130" font-size="18" class="ref" text-anchor="middle">U2</text>
+<text x="377.5" y="155" font-size="18" class="heading" text-anchor="middle">SN65HVD230D</text>
+<line x1="224" y1="176" x2="250" y2="176" class="wire" data-wire="CAN_TX"/>
+<text x="260" y="181" font-size="17" class="pin">1 D</text>
+<line x1="224" y1="217" x2="250" y2="217" class="wire" data-wire="GND"/>
+<text x="260" y="222" font-size="17" class="pin">2 GND</text>
+<line x1="224" y1="258" x2="250" y2="258" class="wire" data-wire="+3V3"/>
+<text x="260" y="263" font-size="17" class="pin">3 VCC</text>
+<line x1="224" y1="299" x2="250" y2="299" class="wire" data-wire="CAN_RX"/>
+<text x="260" y="304" font-size="17" class="pin">4 R</text>
+<line x1="505" y1="176" x2="531" y2="176" class="wire" data-wire="CAN_RS"/>
+<text x="495" y="181" font-size="17" class="pin" text-anchor="end">Rs 8</text>
+<line x1="505" y1="217" x2="531" y2="217" class="wire" data-wire="CAN_H"/>
+<text x="495" y="222" font-size="17" class="pin" text-anchor="end">H 7</text>
+<line x1="505" y1="258" x2="531" y2="258" class="wire" data-wire="CAN_L"/>
+<text x="495" y="263" font-size="17" class="pin" text-anchor="end">L 6</text>
+<line x1="505" y1="299" x2="531" y2="299" class="wire"/>
+<text x="495" y="304" font-size="17" class="pin" text-anchor="end">Vref 5</text>
+<text x="540" y="304" font-size="16" class="muted">NC</text>
+<line x1="525" y1="293" x2="537" y2="305" class="wire"/>
+<line x1="525" y1="305" x2="537" y2="293" class="wire"/>
+<line x1="531" y1="217" x2="888" y2="217" class="wire" data-wire="CAN_H"/>
+<text x="760" y="208" font-size="17" class="net" data-net="CAN_H" data-area="05  STM32 CAN1 · 双 MCU + USB-CAN" tabindex="0" role="button" aria-label="网络 CAN_H，05  STM32 CAN1 · 双 MCU + USB-CAN" text-anchor="end">CAN_H</text>
+<circle cx="778" cy="217" r="4" class="junction"/>
+<line x1="531" y1="258" x2="888" y2="258" class="wire" data-wire="CAN_L"/>
+<text x="760" y="249" font-size="17" class="net" data-net="CAN_L" data-area="05  STM32 CAN1 · 双 MCU + USB-CAN" tabindex="0" role="button" aria-label="网络 CAN_L，05  STM32 CAN1 · 双 MCU + USB-CAN" text-anchor="end">CAN_L</text>
+<circle cx="778" cy="258" r="4" class="junction"/>
+<line x1="778" y1="217" x2="778" y2="225.5" class="wire" data-wire="CAN_H"/>
+<line x1="778" y1="249.5" x2="778" y2="258" class="wire" data-wire="CAN_L"/>
+<g transform="translate(778 237.5) rotate(90)"><rect x="-12" y="-7" width="24" height="14" class="symbol" stroke-dasharray="5 3"/></g>
+<text x="778" y="335" font-size="15" class="value" text-anchor="middle">R202 · 120Ω / DNP</text>
+<rect x="912" y="165" width="120" height="149" rx="4" class="connector"/>
+<text x="972" y="184" font-size="17" class="ref" text-anchor="middle">J201</text>
+<text x="972" y="202" font-size="14" class="muted" text-anchor="middle">CAN总线</text>
+<line x1="912" y1="217" x2="888" y2="217" class="wire" data-wire="CAN_H"/>
+<text x="920" y="221" font-size="15" class="pin" text-anchor="start">1</text>
+<line x1="912" y1="258" x2="888" y2="258" class="wire" data-wire="CAN_L"/>
+<text x="920" y="262" font-size="15" class="pin" text-anchor="start">2</text>
+<line x1="912" y1="299" x2="888" y2="299" class="wire" data-wire="GND"/>
+<text x="920" y="303" font-size="15" class="pin" text-anchor="start">3</text>
+<line x1="888" y1="299" x2="868" y2="299" class="wire" data-wire="GND"/>
+<line x1="868" y1="299" x2="868" y2="323" class="wire" data-wire="GND"/>
+<line x1="868" y1="323" x2="868" y2="333" class="wire"/>
+<line x1="855" y1="333" x2="881" y2="333" class="wire"/>
+<line x1="860" y1="339" x2="876" y2="339" class="wire"/>
+<line x1="865" y1="345" x2="871" y2="345" class="wire"/>
+<text x="856" y="323" font-size="14" class="net" data-net="GND" data-area="05  STM32 CAN1 · 双 MCU + USB-CAN" tabindex="0" role="button" aria-label="网络 GND，05  STM32 CAN1 · 双 MCU + USB-CAN" text-anchor="end">GND</text>
+<line x1="224" y1="176" x2="119" y2="176" class="wire" data-wire="CAN_TX"/>
+<text x="119" y="167" font-size="17" class="net" data-net="CAN_TX" data-area="05  STM32 CAN1 · 双 MCU + USB-CAN" tabindex="0" role="button" aria-label="网络 CAN_TX，05  STM32 CAN1 · 双 MCU + USB-CAN" text-anchor="start">CAN_TX</text>
+<line x1="224" y1="299" x2="161" y2="299" class="wire" data-wire="CAN_RX"/>
+<text x="161" y="290" font-size="17" class="net" data-net="CAN_RX" data-area="05  STM32 CAN1 · 双 MCU + USB-CAN" tabindex="0" role="button" aria-label="网络 CAN_RX，05  STM32 CAN1 · 双 MCU + USB-CAN" text-anchor="start">CAN_RX</text>
+<line x1="224" y1="258" x2="42" y2="258" class="wire" data-wire="+3V3"/>
+<text x="42" y="249" font-size="17" class="net" data-net="+3V3" data-area="05  STM32 CAN1 · 双 MCU + USB-CAN" tabindex="0" role="button" aria-label="网络 +3V3，05  STM32 CAN1 · 双 MCU + USB-CAN" text-anchor="start">+3V3</text>
+<circle cx="66" cy="258" r="4" class="junction"/>
+<line x1="66" y1="258" x2="66" y2="294" class="wire" data-wire="+3V3"/>
+<line x1="66" y1="306" x2="66" y2="342" class="wire" data-wire="GND"/>
+<g transform="translate(66 300) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="82" y="301" font-size="16" class="ref" text-anchor="start">C201</text>
+<text x="82" y="320" font-size="16" class="value" text-anchor="start">100nF</text>
+<line x1="66" y1="342" x2="66" y2="352" class="wire"/>
+<line x1="53" y1="352" x2="79" y2="352" class="wire"/>
+<line x1="58" y1="358" x2="74" y2="358" class="wire"/>
+<line x1="63" y1="364" x2="69" y2="364" class="wire"/>
+<line x1="224" y1="217" x2="171" y2="217" class="wire" data-wire="GND"/>
+<line x1="171" y1="217" x2="171" y2="224" class="wire" data-wire="GND"/>
+<line x1="171" y1="224" x2="171" y2="234" class="wire"/>
+<line x1="158" y1="234" x2="184" y2="234" class="wire"/>
+<line x1="163" y1="240" x2="179" y2="240" class="wire"/>
+<line x1="168" y1="246" x2="174" y2="246" class="wire"/>
+<line x1="531" y1="176" x2="582" y2="176" class="wire" data-wire="CAN_RS"/>
+<line x1="620" y1="176" x2="671" y2="176" class="wire" data-wire="GND"/>
+<g transform="translate(601 176)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="601" y="158" font-size="16" class="value" text-anchor="middle">R201 · 0Ω</text>
+<text x="539" y="197" font-size="15" class="net" data-net="CAN_RS" data-area="05  STM32 CAN1 · 双 MCU + USB-CAN" tabindex="0" role="button" aria-label="网络 CAN_RS，05  STM32 CAN1 · 双 MCU + USB-CAN" text-anchor="start">CAN_RS</text>
+<line x1="671" y1="176" x2="671" y2="186" class="wire"/>
+<line x1="658" y1="186" x2="684" y2="186" class="wire"/>
+<line x1="663" y1="192" x2="679" y2="192" class="wire"/>
+<line x1="668" y1="198" x2="674" y2="198" class="wire"/>
+<text x="34" y="396" font-size="17" class="muted">共用 CAN H/L；J201 电缆拓扑待核。120Ω 默认DNP，只按物理端点选装。</text>
+<g class="package-labels" id="package-U2" data-package-ref="U2" data-package-status="商品已核对"><text x="377.5" y="106" text-anchor="middle" data-package-code="C12084" title="单击选中 C12084，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C12084，按 C 复制">C12084</text></g><g class="package-labels" id="package-C201" data-package-ref="C201" data-package-status="商品已核对"><text x="82" y="280" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-R201" data-package-ref="R201" data-package-status="商品已核对"><text x="601" y="137" text-anchor="middle" data-package-code="C21189" title="单击选中 C21189，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C21189，按 C 复制">C21189</text></g><g class="package-labels" id="package-J201" data-package-ref="J201" data-package-status="待选型"><text x="972" y="159" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-R202" data-package-ref="R202" data-package-status="商品已核对" data-package-dnp="true"><text x="778" y="286" text-anchor="middle" data-package-code="C22787" title="单击选中 C22787，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22787，按 C 复制">C22787</text></g></g>
+<g id="bms"><rect x="2500" y="590" width="1060" height="430" rx="10" class="panel"/>
+<text x="2522" y="628" font-size="27" class="heading">06  电池 BMS · USART2 / RS485</text>
+<text x="2522" y="659" font-size="18" class="muted">U3 为 ADI MAX3485ESA+ 候选；不能当作已核验的 UMW 替代料。</text>
+</g>
+<g data-wired-module="bms" transform="translate(2500 590)">
+<rect x="250" y="86" width="255" height="223" rx="4" class="chip"/>
+<text x="377.5" y="130" font-size="18" class="ref" text-anchor="middle">U3</text>
+<text x="377.5" y="155" font-size="18" class="heading" text-anchor="middle">MAX3485ESA+</text>
+<line x1="224" y1="176" x2="250" y2="176" class="wire" data-wire="BMS_RX"/>
+<text x="260" y="181" font-size="17" class="pin">1 RO</text>
+<line x1="224" y1="217" x2="250" y2="217" class="wire" data-wire="RS485_DE"/>
+<text x="260" y="222" font-size="17" class="pin">2 /RE</text>
+<line x1="224" y1="258" x2="250" y2="258" class="wire" data-wire="RS485_DE"/>
+<text x="260" y="263" font-size="17" class="pin">3 DE</text>
+<line x1="224" y1="299" x2="250" y2="299" class="wire" data-wire="BMS_TX"/>
+<text x="260" y="304" font-size="17" class="pin">4 DI</text>
+<line x1="505" y1="176" x2="531" y2="176" class="wire" data-wire="+3V3"/>
+<text x="495" y="181" font-size="17" class="pin" text-anchor="end">VCC 8</text>
+<line x1="505" y1="217" x2="531" y2="217" class="wire" data-wire="BMS_B"/>
+<text x="495" y="222" font-size="17" class="pin" text-anchor="end">B 7</text>
+<line x1="505" y1="258" x2="531" y2="258" class="wire" data-wire="BMS_A"/>
+<text x="495" y="263" font-size="17" class="pin" text-anchor="end">A 6</text>
+<line x1="505" y1="299" x2="531" y2="299" class="wire" data-wire="GND"/>
+<text x="495" y="304" font-size="17" class="pin" text-anchor="end">GND 5</text>
+<line x1="531" y1="217" x2="888" y2="217" class="wire" data-wire="BMS_B"/>
+<text x="722" y="208" font-size="17" class="net" data-net="BMS_B" data-area="06  电池 BMS · USART2 / RS485" tabindex="0" role="button" aria-label="网络 BMS_B，06  电池 BMS · USART2 / RS485" text-anchor="end">BMS_B</text>
+<circle cx="778" cy="217" r="4" class="junction"/>
+<line x1="531" y1="258" x2="888" y2="258" class="wire" data-wire="BMS_A"/>
+<text x="722" y="249" font-size="17" class="net" data-net="BMS_A" data-area="06  电池 BMS · USART2 / RS485" tabindex="0" role="button" aria-label="网络 BMS_A，06  电池 BMS · USART2 / RS485" text-anchor="end">BMS_A</text>
+<circle cx="778" cy="258" r="4" class="junction"/>
+<line x1="778" y1="217" x2="778" y2="225.5" class="wire" data-wire="BMS_B"/>
+<line x1="778" y1="249.5" x2="778" y2="258" class="wire" data-wire="BMS_A"/>
+<g transform="translate(778 237.5) rotate(90)"><rect x="-12" y="-7" width="24" height="14" class="symbol" stroke-dasharray="5 3"/></g>
+<text x="778" y="335" font-size="15" class="value" text-anchor="middle">R212 · 120Ω / DNP</text>
+<rect x="912" y="165" width="120" height="149" rx="4" class="connector"/>
+<text x="972" y="184" font-size="17" class="ref" text-anchor="middle">J211</text>
+<text x="972" y="202" font-size="14" class="muted" text-anchor="middle">BMS485</text>
+<line x1="912" y1="217" x2="888" y2="217" class="wire" data-wire="BMS_B"/>
+<text x="920" y="221" font-size="15" class="pin" text-anchor="start">2</text>
+<line x1="912" y1="258" x2="888" y2="258" class="wire" data-wire="BMS_A"/>
+<text x="920" y="262" font-size="15" class="pin" text-anchor="start">1</text>
+<line x1="912" y1="299" x2="888" y2="299" class="wire" data-wire="GND"/>
+<text x="920" y="303" font-size="15" class="pin" text-anchor="start">3</text>
+<line x1="888" y1="299" x2="868" y2="299" class="wire" data-wire="GND"/>
+<line x1="868" y1="299" x2="868" y2="323" class="wire" data-wire="GND"/>
+<line x1="868" y1="323" x2="868" y2="333" class="wire"/>
+<line x1="855" y1="333" x2="881" y2="333" class="wire"/>
+<line x1="860" y1="339" x2="876" y2="339" class="wire"/>
+<line x1="865" y1="345" x2="871" y2="345" class="wire"/>
+<text x="856" y="323" font-size="14" class="net" data-net="GND" data-area="06  电池 BMS · USART2 / RS485" tabindex="0" role="button" aria-label="网络 GND，06  电池 BMS · USART2 / RS485" text-anchor="end">GND</text>
+<line x1="224" y1="176" x2="119" y2="176" class="wire" data-wire="BMS_RX"/>
+<text x="119" y="167" font-size="17" class="net" data-net="BMS_RX" data-area="06  电池 BMS · USART2 / RS485" tabindex="0" role="button" aria-label="网络 BMS_RX，06  电池 BMS · USART2 / RS485" text-anchor="start">BMS_RX</text>
+<line x1="224" y1="299" x2="161" y2="299" class="wire" data-wire="BMS_TX"/>
+<text x="161" y="290" font-size="17" class="net" data-net="BMS_TX" data-area="06  电池 BMS · USART2 / RS485" tabindex="0" role="button" aria-label="网络 BMS_TX，06  电池 BMS · USART2 / RS485" text-anchor="start">BMS_TX</text>
+<line x1="148" y1="217" x2="148" y2="258" class="wire" data-wire="RS485_DE"/>
+<line x1="148" y1="217" x2="224" y2="217" class="wire" data-wire="RS485_DE"/>
+<line x1="148" y1="258" x2="224" y2="258" class="wire" data-wire="RS485_DE"/>
+<circle cx="148" cy="258" r="4" class="junction"/>
+<text x="141" y="210" font-size="16" class="net" data-net="RS485_DE" data-area="06  电池 BMS · USART2 / RS485" tabindex="0" role="button" aria-label="网络 RS485_DE，06  电池 BMS · USART2 / RS485" text-anchor="end">RS485_DE</text>
+<line x1="66" y1="258" x2="66" y2="281" class="wire" data-wire="RS485_DE"/>
+<line x1="66" y1="319" x2="66" y2="342" class="wire" data-wire="GND"/>
+<g transform="translate(66 300) rotate(90)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="82" y="301" font-size="16" class="ref" text-anchor="start">R211</text>
+<text x="82" y="320" font-size="16" class="value" text-anchor="start">10k</text>
+<line x1="148" y1="258" x2="66" y2="258" class="wire" data-wire="RS485_DE"/>
+<line x1="66" y1="342" x2="66" y2="352" class="wire"/>
+<line x1="53" y1="352" x2="79" y2="352" class="wire"/>
+<line x1="58" y1="358" x2="74" y2="358" class="wire"/>
+<line x1="63" y1="364" x2="69" y2="364" class="wire"/>
+<line x1="636" y1="176" x2="682" y2="176" class="wire" data-wire="+3V3"/>
+<line x1="694" y1="176" x2="740" y2="176" class="wire" data-wire="GND"/>
+<g transform="translate(688 176)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="688" y="158" font-size="16" class="value" text-anchor="middle">C211 · 100nF</text>
+<line x1="531" y1="176" x2="636" y2="176" class="wire" data-wire="+3V3"/>
+<text x="540" y="197" font-size="17" class="net" data-net="+3V3" data-area="06  电池 BMS · USART2 / RS485" tabindex="0" role="button" aria-label="网络 +3V3，06  电池 BMS · USART2 / RS485" text-anchor="start">+3V3</text>
+<line x1="740" y1="176" x2="740" y2="186" class="wire"/>
+<line x1="727" y1="186" x2="753" y2="186" class="wire"/>
+<line x1="732" y1="192" x2="748" y2="192" class="wire"/>
+<line x1="737" y1="198" x2="743" y2="198" class="wire"/>
+<line x1="531" y1="299" x2="555" y2="299" class="wire" data-wire="GND"/>
+<line x1="555" y1="299" x2="555" y2="322" class="wire" data-wire="GND"/>
+<line x1="555" y1="322" x2="555" y2="332" class="wire"/>
+<line x1="542" y1="332" x2="568" y2="332" class="wire"/>
+<line x1="547" y1="338" x2="563" y2="338" class="wire"/>
+<line x1="552" y1="344" x2="558" y2="344" class="wire"/>
+<text x="34" y="416" font-size="17" class="muted">J211 为 A/B/参考地；无已装A/B偏置，终端DNP；按设备和线缆配置。</text>
+<g class="package-labels" id="package-U3" data-package-ref="U3" data-package-status="商品已核对"><text x="377.5" y="106" text-anchor="middle" data-package-code="C18148" title="单击选中 C18148，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C18148，按 C 复制">C18148</text></g><g class="package-labels" id="package-R211" data-package-ref="R211" data-package-status="商品已核对"><text x="82" y="280" text-anchor="start" data-package-code="C25804" title="单击选中 C25804，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C25804，按 C 复制">C25804</text></g><g class="package-labels" id="package-C211" data-package-ref="C211" data-package-status="商品已核对"><text x="656" y="137" text-anchor="end" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-J211" data-package-ref="J211" data-package-status="待选型"><text x="972" y="159" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-R212" data-package-ref="R212" data-package-status="商品已核对" data-package-dnp="true"><text x="778" y="286" text-anchor="middle" data-package-code="C22787" title="单击选中 C22787，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22787，按 C 复制">C22787</text></g></g>
+<g id="pwm"><rect x="2500" y="1040" width="1060" height="380" rx="10" class="panel"/>
+<text x="2522" y="1078" font-size="27" class="heading">07  五路 PWM 七针口 + LED</text>
+<text x="2522" y="1109" font-size="18" class="muted">J401：1=5V、2=GND、3～7=PWM1～5；信号3.3V，5V禁止反灌。</text>
+</g>
+<g data-wired-module="pwm" transform="translate(2500 1040)">
+<rect x="525" y="82" width="146" height="247" rx="4" class="connector"/>
+<text x="598" y="101" font-size="17" class="ref" text-anchor="middle">J401</text>
+<text x="598" y="119" font-size="14" class="muted" text-anchor="middle">五路驱动 · 1×7</text>
+<line x1="525" y1="134" x2="501" y2="134" class="wire" data-wire="+5V"/>
+<text x="533" y="138" font-size="15" class="pin" text-anchor="start">1 VCC</text>
+<line x1="525" y1="164" x2="501" y2="164" class="wire" data-wire="GND"/>
+<text x="533" y="168" font-size="15" class="pin" text-anchor="start">2 GND</text>
+<line x1="525" y1="194" x2="501" y2="194" class="wire" data-wire="PWM1_OUT"/>
+<text x="533" y="198" font-size="15" class="pin" text-anchor="start">3 PWM1</text>
+<line x1="525" y1="224" x2="501" y2="224" class="wire" data-wire="PWM2_OUT"/>
+<text x="533" y="228" font-size="15" class="pin" text-anchor="start">4 PWM2</text>
+<line x1="525" y1="254" x2="501" y2="254" class="wire" data-wire="PWM3_OUT"/>
+<text x="533" y="258" font-size="15" class="pin" text-anchor="start">5 PWM3</text>
+<line x1="525" y1="284" x2="501" y2="284" class="wire" data-wire="PWM4_OUT"/>
+<text x="533" y="288" font-size="15" class="pin" text-anchor="start">6 PWM4</text>
+<line x1="525" y1="314" x2="501" y2="314" class="wire" data-wire="PWM5_OUT"/>
+<text x="533" y="318" font-size="15" class="pin" text-anchor="start">7 PWM5</text>
+<line x1="501" y1="134" x2="361" y2="134" class="wire" data-wire="+5V"/>
+<text x="361" y="125" font-size="17" class="net" data-net="+5V" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 +5V，07  五路 PWM 七针口 + LED" text-anchor="start">+5V</text>
+<line x1="501" y1="164" x2="361" y2="164" class="wire" data-wire="GND"/>
+<text x="361" y="155" font-size="17" class="net" data-net="GND" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 GND，07  五路 PWM 七针口 + LED" text-anchor="start">GND</text>
+<line x1="186" y1="194" x2="324.5" y2="194" class="wire" data-wire="PWM1"/>
+<line x1="362.5" y1="194" x2="501" y2="194" class="wire" data-wire="PWM1_OUT"/>
+<g transform="translate(343.5 194)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="303.5" y="182" font-size="15" class="value" text-anchor="end">R401 · 100Ω</text>
+<line x1="186" y1="194" x2="43" y2="194" class="wire" data-wire="PWM1"/>
+<text x="43" y="185" font-size="17" class="net" data-net="PWM1" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 PWM1，07  五路 PWM 七针口 + LED" text-anchor="start">PWM1</text>
+<text x="495" y="186" font-size="14" class="net" data-net="PWM1_OUT" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 PWM1_OUT，07  五路 PWM 七针口 + LED" text-anchor="end">PWM1_OUT</text>
+<line x1="186" y1="224" x2="324.5" y2="224" class="wire" data-wire="PWM2"/>
+<line x1="362.5" y1="224" x2="501" y2="224" class="wire" data-wire="PWM2_OUT"/>
+<g transform="translate(343.5 224)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="303.5" y="212" font-size="15" class="value" text-anchor="end">R402 · 100Ω</text>
+<line x1="186" y1="224" x2="43" y2="224" class="wire" data-wire="PWM2"/>
+<text x="43" y="215" font-size="17" class="net" data-net="PWM2" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 PWM2，07  五路 PWM 七针口 + LED" text-anchor="start">PWM2</text>
+<text x="495" y="216" font-size="14" class="net" data-net="PWM2_OUT" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 PWM2_OUT，07  五路 PWM 七针口 + LED" text-anchor="end">PWM2_OUT</text>
+<line x1="186" y1="254" x2="324.5" y2="254" class="wire" data-wire="PWM3"/>
+<line x1="362.5" y1="254" x2="501" y2="254" class="wire" data-wire="PWM3_OUT"/>
+<g transform="translate(343.5 254)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="303.5" y="242" font-size="15" class="value" text-anchor="end">R403 · 100Ω</text>
+<line x1="186" y1="254" x2="43" y2="254" class="wire" data-wire="PWM3"/>
+<text x="43" y="245" font-size="17" class="net" data-net="PWM3" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 PWM3，07  五路 PWM 七针口 + LED" text-anchor="start">PWM3</text>
+<text x="495" y="246" font-size="14" class="net" data-net="PWM3_OUT" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 PWM3_OUT，07  五路 PWM 七针口 + LED" text-anchor="end">PWM3_OUT</text>
+<line x1="186" y1="284" x2="324.5" y2="284" class="wire" data-wire="PWM4"/>
+<line x1="362.5" y1="284" x2="501" y2="284" class="wire" data-wire="PWM4_OUT"/>
+<g transform="translate(343.5 284)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="303.5" y="272" font-size="15" class="value" text-anchor="end">R404 · 100Ω</text>
+<line x1="186" y1="284" x2="43" y2="284" class="wire" data-wire="PWM4"/>
+<text x="43" y="275" font-size="17" class="net" data-net="PWM4" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 PWM4，07  五路 PWM 七针口 + LED" text-anchor="start">PWM4</text>
+<text x="495" y="276" font-size="14" class="net" data-net="PWM4_OUT" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 PWM4_OUT，07  五路 PWM 七针口 + LED" text-anchor="end">PWM4_OUT</text>
+<line x1="186" y1="314" x2="324.5" y2="314" class="wire" data-wire="PWM5"/>
+<line x1="362.5" y1="314" x2="501" y2="314" class="wire" data-wire="PWM5_OUT"/>
+<g transform="translate(343.5 314)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="303.5" y="302" font-size="15" class="value" text-anchor="end">R405 · 100Ω</text>
+<line x1="186" y1="314" x2="43" y2="314" class="wire" data-wire="PWM5"/>
+<text x="43" y="305" font-size="17" class="net" data-net="PWM5" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 PWM5，07  五路 PWM 七针口 + LED" text-anchor="start">PWM5</text>
+<text x="495" y="306" font-size="14" class="net" data-net="PWM5_OUT" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 PWM5_OUT，07  五路 PWM 七针口 + LED" text-anchor="end">PWM5_OUT</text>
+<rect x="920" y="79" width="110" height="104" rx="4" class="connector"/>
+<text x="975" y="98" font-size="17" class="ref" text-anchor="middle">J406</text>
+<text x="975" y="116" font-size="14" class="muted" text-anchor="middle">LED调光</text>
+<line x1="920" y1="131" x2="896" y2="131" class="wire" data-wire="LED_PWM_OUT"/>
+<text x="928" y="135" font-size="15" class="pin" text-anchor="start">1 SIG</text>
+<line x1="920" y1="168" x2="896" y2="168" class="wire" data-wire="GND"/>
+<text x="928" y="172" font-size="15" class="pin" text-anchor="start">2</text>
+<line x1="781" y1="131" x2="819.5" y2="131" class="wire" data-wire="LED_PWM"/>
+<line x1="857.5" y1="131" x2="896" y2="131" class="wire" data-wire="LED_PWM_OUT"/>
+<g transform="translate(838.5 131)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="838.5" y="113" font-size="16" class="value" text-anchor="middle">R406</text>
+<line x1="781" y1="131" x2="682" y2="131" class="wire" data-wire="LED_PWM"/>
+<text x="682" y="122" font-size="17" class="net" data-net="LED_PWM" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 LED_PWM，07  五路 PWM 七针口 + LED" text-anchor="start">LED_PWM</text>
+<text x="890" y="145" font-size="14" class="net" data-net="LED_PWM_OUT" data-area="07  五路 PWM 七针口 + LED" tabindex="0" role="button" aria-label="网络 LED_PWM_OUT，07  五路 PWM 七针口 + LED" text-anchor="end">LED_PWM_OUT</text>
+<line x1="896" y1="168" x2="851" y2="168" class="wire" data-wire="GND"/>
+<line x1="851" y1="168" x2="851" y2="188" class="wire" data-wire="GND"/>
+<line x1="851" y1="188" x2="851" y2="198" class="wire"/>
+<line x1="838" y1="198" x2="864" y2="198" class="wire"/>
+<line x1="843" y1="204" x2="859" y2="204" class="wire"/>
+<line x1="848" y1="210" x2="854" y2="210" class="wire"/>
+<text x="751" y="234" font-size="15" class="value">R406：100Ω</text>
+<text x="34" y="363" font-size="17" class="muted">J401 的五路 PWM 及 J406 的 LED PWM 均为逻辑控制；禁止 5 V 反灌。</text>
+<g class="package-labels" id="package-R401" data-package-ref="R401" data-package-status="商品已核对"><text x="393.5" y="181" text-anchor="middle" data-package-code="C22775" title="单击选中 C22775，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22775，按 C 复制">C22775</text></g><g class="package-labels" id="package-R402" data-package-ref="R402" data-package-status="商品已核对"><text x="393.5" y="211" text-anchor="middle" data-package-code="C22775" title="单击选中 C22775，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22775，按 C 复制">C22775</text></g><g class="package-labels" id="package-R403" data-package-ref="R403" data-package-status="商品已核对"><text x="393.5" y="241" text-anchor="middle" data-package-code="C22775" title="单击选中 C22775，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22775，按 C 复制">C22775</text></g><g class="package-labels" id="package-R404" data-package-ref="R404" data-package-status="商品已核对"><text x="393.5" y="271" text-anchor="middle" data-package-code="C22775" title="单击选中 C22775，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22775，按 C 复制">C22775</text></g><g class="package-labels" id="package-R405" data-package-ref="R405" data-package-status="商品已核对"><text x="393.5" y="301" text-anchor="middle" data-package-code="C22775" title="单击选中 C22775，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22775，按 C 复制">C22775</text></g><g class="package-labels" id="package-J401" data-package-ref="J401" data-package-status="待选型"><text x="663" y="76" text-anchor="end">待选型</text></g><g class="package-labels" id="package-R406" data-package-ref="R406" data-package-status="商品已核对"><text x="838.5" y="92" text-anchor="middle" data-package-code="C22775" title="单击选中 C22775，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22775，按 C 复制">C22775</text></g><g class="package-labels" id="package-J406" data-package-ref="J406" data-package-status="待选型"><text x="975" y="73" text-anchor="middle">待选型</text></g></g>
+<g id="sensors"><rect x="2500" y="1440" width="1060" height="980" rx="10" class="panel"/>
+<text x="2522" y="1478" font-size="27" class="heading">08  传感器端口 / 五个 RS485 超声波</text>
+<text x="2522" y="1509" font-size="18" class="muted">IMU 为 SPI3 / USART6 / I²C1 三选一（0Ω 装配）；深度用 I²C2；超声波共一条独立 A/B 总线。</text>
+</g>
+<g data-wired-module="sensors" transform="translate(2500 1440)">
+<rect x="825" y="98" width="200" height="196" rx="4" class="connector"/>
+<text x="925" y="117" font-size="17" class="ref" text-anchor="middle">J501</text>
+<text x="925" y="135" font-size="14" class="muted" text-anchor="middle">深度 I²C</text>
+<line x1="825" y1="150" x2="801" y2="150" class="wire" data-wire="+3V3"/>
+<text x="833" y="154" font-size="15" class="pin" text-anchor="start">1</text>
+<line x1="825" y1="193" x2="801" y2="193" class="wire" data-wire="DEPTH_SCL"/>
+<text x="833" y="197" font-size="15" class="pin" text-anchor="start">3</text>
+<line x1="825" y1="236" x2="801" y2="236" class="wire" data-wire="DEPTH_SDA"/>
+<text x="833" y="240" font-size="15" class="pin" text-anchor="start">4</text>
+<line x1="825" y1="279" x2="801" y2="279" class="wire" data-wire="GND"/>
+<text x="833" y="283" font-size="15" class="pin" text-anchor="start">2</text>
+<line x1="515" y1="150" x2="801" y2="150" class="wire" data-wire="+3V3"/>
+<text x="515" y="141" font-size="17" class="net" data-net="+3V3" data-area="08  传感器端口 / 五个 RS485 超声波" tabindex="0" role="button" aria-label="网络 +3V3，08  传感器端口 / 五个 RS485 超声波" text-anchor="start">+3V3</text>
+<line x1="580" y1="193" x2="671.5" y2="193" class="wire" data-wire="+3V3"/>
+<line x1="709.5" y1="193" x2="801" y2="193" class="wire" data-wire="DEPTH_SCL"/>
+<g transform="translate(690.5 193)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="660.5" y="175" font-size="16" class="value" text-anchor="end">R501 · 4.7k*</text>
+<line x1="580" y1="193" x2="515" y2="193" class="wire" data-wire="+3V3"/>
+<line x1="515" y1="193" x2="515" y2="150" class="wire" data-wire="+3V3"/>
+<text x="797" y="214" font-size="15" class="net" data-net="DEPTH_SCL" data-area="08  传感器端口 / 五个 RS485 超声波" tabindex="0" role="button" aria-label="网络 DEPTH_SCL，08  传感器端口 / 五个 RS485 超声波" text-anchor="end">DEPTH_SCL</text>
+<line x1="580" y1="236" x2="671.5" y2="236" class="wire" data-wire="+3V3"/>
+<line x1="709.5" y1="236" x2="801" y2="236" class="wire" data-wire="DEPTH_SDA"/>
+<g transform="translate(690.5 236)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="660.5" y="218" font-size="16" class="value" text-anchor="end">R502 · 4.7k*</text>
+<line x1="580" y1="236" x2="515" y2="236" class="wire" data-wire="+3V3"/>
+<line x1="515" y1="236" x2="515" y2="150" class="wire" data-wire="+3V3"/>
+<text x="797" y="257" font-size="15" class="net" data-net="DEPTH_SDA" data-area="08  传感器端口 / 五个 RS485 超声波" tabindex="0" role="button" aria-label="网络 DEPTH_SDA，08  传感器端口 / 五个 RS485 超声波" text-anchor="end">DEPTH_SDA</text>
+<circle cx="515" cy="193" r="4" class="junction"/>
+<line x1="801" y1="279" x2="748" y2="279" class="wire" data-wire="GND"/>
+<line x1="748" y1="279" x2="748" y2="305" class="wire" data-wire="GND"/>
+<line x1="748" y1="305" x2="748" y2="315" class="wire"/>
+<line x1="735" y1="315" x2="761" y2="315" class="wire"/>
+<line x1="740" y1="321" x2="756" y2="321" class="wire"/>
+<line x1="745" y1="327" x2="751" y2="327" class="wire"/>
+<text x="34" y="235" font-size="16" class="muted">J601 实际 2×4 接口与六路测试 LED 已在接口页绘制；此页不再放 IMU/状态灯虚拟端口。</text>
+<text x="34" y="263" font-size="16" class="muted">深度：3.3 V 候选；4.7k 上拉按模块实际并联值核定。</text>
+<line x1="62" y1="386" x2="954" y2="386" class="wire" data-wire="USONIC_A"/>
+<circle cx="194" cy="386" r="4" class="junction"/>
+<circle cx="384" cy="386" r="4" class="junction"/>
+<circle cx="574" cy="386" r="4" class="junction"/>
+<circle cx="764" cy="386" r="4" class="junction"/>
+<line x1="62" y1="426" x2="964" y2="426" class="wire" data-wire="USONIC_B"/>
+<circle cx="204" cy="426" r="4" class="junction"/>
+<circle cx="394" cy="426" r="4" class="junction"/>
+<circle cx="584" cy="426" r="4" class="junction"/>
+<circle cx="774" cy="426" r="4" class="junction"/>
+<line x1="62" y1="466" x2="974" y2="466" class="wire" data-wire="GND"/>
+<circle cx="214" cy="466" r="4" class="junction"/>
+<circle cx="404" cy="466" r="4" class="junction"/>
+<circle cx="594" cy="466" r="4" class="junction"/>
+<circle cx="784" cy="466" r="4" class="junction"/>
+<text x="62" y="376" font-size="16" class="net" data-net="USONIC_A" data-area="08  传感器端口 / 五个 RS485 超声波" tabindex="0" role="button" aria-label="网络 USONIC_A，08  传感器端口 / 五个 RS485 超声波" text-anchor="start">USONIC_A</text>
+<text x="62" y="416" font-size="16" class="net" data-net="USONIC_B" data-area="08  传感器端口 / 五个 RS485 超声波" tabindex="0" role="button" aria-label="网络 USONIC_B，08  传感器端口 / 五个 RS485 超声波" text-anchor="start">USONIC_B</text>
+<text x="62" y="456" font-size="16" class="net" data-net="GND" data-area="08  传感器端口 / 五个 RS485 超声波" tabindex="0" role="button" aria-label="网络 GND，08  传感器端口 / 五个 RS485 超声波" text-anchor="start">GND</text>
+<rect x="65" y="494" width="95" height="125" rx="4" class="connector"/>
+<text x="112.5" y="513" font-size="17" class="ref" text-anchor="middle">J510</text>
+<text x="112.5" y="531" font-size="14" class="muted" text-anchor="middle">超声波1</text>
+<line x1="160" y1="546" x2="184" y2="546" class="wire" data-wire="USONIC_A"/>
+<text x="152" y="550" font-size="15" class="pin" text-anchor="end">1</text>
+<line x1="160" y1="575" x2="184" y2="575" class="wire" data-wire="USONIC_B"/>
+<text x="152" y="579" font-size="15" class="pin" text-anchor="end">2</text>
+<line x1="160" y1="604" x2="184" y2="604" class="wire" data-wire="GND"/>
+<text x="152" y="608" font-size="15" class="pin" text-anchor="end">3</text>
+<line x1="184" y1="546" x2="194" y2="546" class="wire" data-wire="USONIC_A"/>
+<line x1="194" y1="546" x2="194" y2="386" class="wire" data-wire="USONIC_A"/>
+<line x1="184" y1="575" x2="204" y2="575" class="wire" data-wire="USONIC_B"/>
+<line x1="204" y1="575" x2="204" y2="426" class="wire" data-wire="USONIC_B"/>
+<line x1="184" y1="604" x2="214" y2="604" class="wire" data-wire="GND"/>
+<line x1="214" y1="604" x2="214" y2="466" class="wire" data-wire="GND"/>
+<rect x="255" y="494" width="95" height="125" rx="4" class="connector"/>
+<text x="302.5" y="513" font-size="17" class="ref" text-anchor="middle">J511</text>
+<text x="302.5" y="531" font-size="14" class="muted" text-anchor="middle">超声波2</text>
+<line x1="350" y1="546" x2="374" y2="546" class="wire" data-wire="USONIC_A"/>
+<text x="342" y="550" font-size="15" class="pin" text-anchor="end">1</text>
+<line x1="350" y1="575" x2="374" y2="575" class="wire" data-wire="USONIC_B"/>
+<text x="342" y="579" font-size="15" class="pin" text-anchor="end">2</text>
+<line x1="350" y1="604" x2="374" y2="604" class="wire" data-wire="GND"/>
+<text x="342" y="608" font-size="15" class="pin" text-anchor="end">3</text>
+<line x1="374" y1="546" x2="384" y2="546" class="wire" data-wire="USONIC_A"/>
+<line x1="384" y1="546" x2="384" y2="386" class="wire" data-wire="USONIC_A"/>
+<line x1="374" y1="575" x2="394" y2="575" class="wire" data-wire="USONIC_B"/>
+<line x1="394" y1="575" x2="394" y2="426" class="wire" data-wire="USONIC_B"/>
+<line x1="374" y1="604" x2="404" y2="604" class="wire" data-wire="GND"/>
+<line x1="404" y1="604" x2="404" y2="466" class="wire" data-wire="GND"/>
+<rect x="445" y="494" width="95" height="125" rx="4" class="connector"/>
+<text x="492.5" y="513" font-size="17" class="ref" text-anchor="middle">J512</text>
+<text x="492.5" y="531" font-size="14" class="muted" text-anchor="middle">超声波3</text>
+<line x1="540" y1="546" x2="564" y2="546" class="wire" data-wire="USONIC_A"/>
+<text x="532" y="550" font-size="15" class="pin" text-anchor="end">1</text>
+<line x1="540" y1="575" x2="564" y2="575" class="wire" data-wire="USONIC_B"/>
+<text x="532" y="579" font-size="15" class="pin" text-anchor="end">2</text>
+<line x1="540" y1="604" x2="564" y2="604" class="wire" data-wire="GND"/>
+<text x="532" y="608" font-size="15" class="pin" text-anchor="end">3</text>
+<line x1="564" y1="546" x2="574" y2="546" class="wire" data-wire="USONIC_A"/>
+<line x1="574" y1="546" x2="574" y2="386" class="wire" data-wire="USONIC_A"/>
+<line x1="564" y1="575" x2="584" y2="575" class="wire" data-wire="USONIC_B"/>
+<line x1="584" y1="575" x2="584" y2="426" class="wire" data-wire="USONIC_B"/>
+<line x1="564" y1="604" x2="594" y2="604" class="wire" data-wire="GND"/>
+<line x1="594" y1="604" x2="594" y2="466" class="wire" data-wire="GND"/>
+<rect x="635" y="494" width="95" height="125" rx="4" class="connector"/>
+<text x="682.5" y="513" font-size="17" class="ref" text-anchor="middle">J513</text>
+<text x="682.5" y="531" font-size="14" class="muted" text-anchor="middle">超声波4</text>
+<line x1="730" y1="546" x2="754" y2="546" class="wire" data-wire="USONIC_A"/>
+<text x="722" y="550" font-size="15" class="pin" text-anchor="end">1</text>
+<line x1="730" y1="575" x2="754" y2="575" class="wire" data-wire="USONIC_B"/>
+<text x="722" y="579" font-size="15" class="pin" text-anchor="end">2</text>
+<line x1="730" y1="604" x2="754" y2="604" class="wire" data-wire="GND"/>
+<text x="722" y="608" font-size="15" class="pin" text-anchor="end">3</text>
+<line x1="754" y1="546" x2="764" y2="546" class="wire" data-wire="USONIC_A"/>
+<line x1="764" y1="546" x2="764" y2="386" class="wire" data-wire="USONIC_A"/>
+<line x1="754" y1="575" x2="774" y2="575" class="wire" data-wire="USONIC_B"/>
+<line x1="774" y1="575" x2="774" y2="426" class="wire" data-wire="USONIC_B"/>
+<line x1="754" y1="604" x2="784" y2="604" class="wire" data-wire="GND"/>
+<line x1="784" y1="604" x2="784" y2="466" class="wire" data-wire="GND"/>
+<rect x="825" y="494" width="95" height="125" rx="4" class="connector"/>
+<text x="872.5" y="513" font-size="17" class="ref" text-anchor="middle">J514</text>
+<text x="872.5" y="531" font-size="14" class="muted" text-anchor="middle">超声波5</text>
+<line x1="920" y1="546" x2="944" y2="546" class="wire" data-wire="USONIC_A"/>
+<text x="912" y="550" font-size="15" class="pin" text-anchor="end">1</text>
+<line x1="920" y1="575" x2="944" y2="575" class="wire" data-wire="USONIC_B"/>
+<text x="912" y="579" font-size="15" class="pin" text-anchor="end">2</text>
+<line x1="920" y1="604" x2="944" y2="604" class="wire" data-wire="GND"/>
+<text x="912" y="608" font-size="15" class="pin" text-anchor="end">3</text>
+<line x1="944" y1="546" x2="954" y2="546" class="wire" data-wire="USONIC_A"/>
+<line x1="954" y1="546" x2="954" y2="386" class="wire" data-wire="USONIC_A"/>
+<line x1="944" y1="575" x2="964" y2="575" class="wire" data-wire="USONIC_B"/>
+<line x1="964" y1="575" x2="964" y2="426" class="wire" data-wire="USONIC_B"/>
+<line x1="944" y1="604" x2="974" y2="604" class="wire" data-wire="GND"/>
+<line x1="974" y1="604" x2="974" y2="466" class="wire" data-wire="GND"/>
+<text x="34" y="642" font-size="16" class="muted">J510–J514 并接一条 A/B 总线及参考地；外设供电、地址和协议按实物确认。</text>
+<text x="34" y="670" font-size="16" class="muted">主干加短支线，避免长星形线；一次测距一路，按手册等待以避免声学串扰。</text>
+<g class="package-labels" id="package-J501" data-package-ref="J501" data-package-status="待选型"><text x="925" y="92" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-R501" data-package-ref="R501" data-package-status="商品已核对"><text x="700.5" y="175" text-anchor="middle" data-package-code="C23162" title="单击选中 C23162，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C23162，按 C 复制">C23162</text></g><g class="package-labels" id="package-R502" data-package-ref="R502" data-package-status="商品已核对"><text x="700.5" y="218" text-anchor="middle" data-package-code="C23162" title="单击选中 C23162，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C23162，按 C 复制">C23162</text></g><g class="package-labels" id="package-J510" data-package-ref="J510" data-package-status="待选型"><text x="112.5" y="488" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-J511" data-package-ref="J511" data-package-status="待选型"><text x="302.5" y="488" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-J512" data-package-ref="J512" data-package-status="待选型"><text x="492.5" y="488" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-J513" data-package-ref="J513" data-package-status="待选型"><text x="682.5" y="488" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-J514" data-package-ref="J514" data-package-status="待选型"><text x="872.5" y="488" text-anchor="middle">待选型</text></g></g>
+<g id="ultrasonic"><rect x="40" y="1920" width="1040" height="500" rx="10" class="panel"/>
+<text x="62" y="1958" font-size="27" class="heading">09  超声波 · USART3 / 独立 RS485</text>
+<text x="62" y="1989" font-size="18" class="muted">PD8 TX / PD9 RX（AF7）；PD10 为方向 GPIO；与 BMS A/B 分开。</text>
+</g>
+<g data-wired-module="ultrasonic" transform="translate(40 1920)">
+<rect x="250" y="86" width="255" height="223" rx="4" class="chip"/>
+<text x="377.5" y="130" font-size="18" class="ref" text-anchor="middle">U4</text>
+<text x="377.5" y="155" font-size="18" class="heading" text-anchor="middle">MAX3485ESA+</text>
+<line x1="224" y1="176" x2="250" y2="176" class="wire" data-wire="USONIC_RX"/>
+<text x="260" y="181" font-size="17" class="pin">1 RO</text>
+<line x1="224" y1="217" x2="250" y2="217" class="wire" data-wire="USONIC_DE"/>
+<text x="260" y="222" font-size="17" class="pin">2 /RE</text>
+<line x1="224" y1="258" x2="250" y2="258" class="wire" data-wire="USONIC_DE"/>
+<text x="260" y="263" font-size="17" class="pin">3 DE</text>
+<line x1="224" y1="299" x2="250" y2="299" class="wire" data-wire="USONIC_TX"/>
+<text x="260" y="304" font-size="17" class="pin">4 DI</text>
+<line x1="505" y1="176" x2="531" y2="176" class="wire" data-wire="+3V3"/>
+<text x="495" y="181" font-size="17" class="pin" text-anchor="end">VCC 8</text>
+<line x1="505" y1="217" x2="531" y2="217" class="wire" data-wire="USONIC_B"/>
+<text x="495" y="222" font-size="17" class="pin" text-anchor="end">B 7</text>
+<line x1="505" y1="258" x2="531" y2="258" class="wire" data-wire="USONIC_A"/>
+<text x="495" y="263" font-size="17" class="pin" text-anchor="end">A 6</text>
+<line x1="505" y1="299" x2="531" y2="299" class="wire" data-wire="GND"/>
+<text x="495" y="304" font-size="17" class="pin" text-anchor="end">GND 5</text>
+<line x1="531" y1="217" x2="870" y2="217" class="wire" data-wire="USONIC_B"/>
+<text x="702" y="208" font-size="17" class="net" data-net="USONIC_B" data-area="09  超声波 · USART3 / 独立 RS485" tabindex="0" role="button" aria-label="网络 USONIC_B，09  超声波 · USART3 / 独立 RS485" text-anchor="end">USONIC_B</text>
+<circle cx="758" cy="217" r="4" class="junction"/>
+<line x1="531" y1="258" x2="870" y2="258" class="wire" data-wire="USONIC_A"/>
+<text x="702" y="249" font-size="17" class="net" data-net="USONIC_A" data-area="09  超声波 · USART3 / 独立 RS485" tabindex="0" role="button" aria-label="网络 USONIC_A，09  超声波 · USART3 / 独立 RS485" text-anchor="end">USONIC_A</text>
+<circle cx="758" cy="258" r="4" class="junction"/>
+<line x1="758" y1="217" x2="758" y2="225.5" class="wire" data-wire="USONIC_B"/>
+<line x1="758" y1="249.5" x2="758" y2="258" class="wire" data-wire="USONIC_A"/>
+<g transform="translate(758 237.5) rotate(90)"><rect x="-12" y="-7" width="24" height="14" class="symbol" stroke-dasharray="5 3"/></g>
+<text x="758" y="335" font-size="15" class="value" text-anchor="middle">R514 · 120Ω / DNP</text>
+<line x1="224" y1="176" x2="119" y2="176" class="wire" data-wire="USONIC_RX"/>
+<text x="119" y="167" font-size="17" class="net" data-net="USONIC_RX" data-area="09  超声波 · USART3 / 独立 RS485" tabindex="0" role="button" aria-label="网络 USONIC_RX，09  超声波 · USART3 / 独立 RS485" text-anchor="start">USONIC_RX</text>
+<line x1="224" y1="299" x2="161" y2="299" class="wire" data-wire="USONIC_TX"/>
+<text x="161" y="290" font-size="17" class="net" data-net="USONIC_TX" data-area="09  超声波 · USART3 / 独立 RS485" tabindex="0" role="button" aria-label="网络 USONIC_TX，09  超声波 · USART3 / 独立 RS485" text-anchor="start">USONIC_TX</text>
+<line x1="148" y1="217" x2="148" y2="258" class="wire" data-wire="USONIC_DE"/>
+<line x1="148" y1="217" x2="224" y2="217" class="wire" data-wire="USONIC_DE"/>
+<line x1="148" y1="258" x2="224" y2="258" class="wire" data-wire="USONIC_DE"/>
+<circle cx="148" cy="258" r="4" class="junction"/>
+<text x="141" y="210" font-size="16" class="net" data-net="USONIC_DE" data-area="09  超声波 · USART3 / 独立 RS485" tabindex="0" role="button" aria-label="网络 USONIC_DE，09  超声波 · USART3 / 独立 RS485" text-anchor="end">USONIC_DE</text>
+<line x1="66" y1="258" x2="66" y2="281" class="wire" data-wire="USONIC_DE"/>
+<line x1="66" y1="319" x2="66" y2="342" class="wire" data-wire="GND"/>
+<g transform="translate(66 300) rotate(90)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="82" y="301" font-size="16" class="ref" text-anchor="start">R513</text>
+<text x="82" y="320" font-size="16" class="value" text-anchor="start">10k</text>
+<line x1="148" y1="258" x2="66" y2="258" class="wire" data-wire="USONIC_DE"/>
+<line x1="66" y1="342" x2="66" y2="352" class="wire"/>
+<line x1="53" y1="352" x2="79" y2="352" class="wire"/>
+<line x1="58" y1="358" x2="74" y2="358" class="wire"/>
+<line x1="63" y1="364" x2="69" y2="364" class="wire"/>
+<line x1="636" y1="176" x2="682" y2="176" class="wire" data-wire="+3V3"/>
+<line x1="694" y1="176" x2="740" y2="176" class="wire" data-wire="GND"/>
+<g transform="translate(688 176)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="688" y="158" font-size="16" class="value" text-anchor="middle">C501 · 100nF</text>
+<line x1="531" y1="176" x2="636" y2="176" class="wire" data-wire="+3V3"/>
+<text x="540" y="197" font-size="17" class="net" data-net="+3V3" data-area="09  超声波 · USART3 / 独立 RS485" tabindex="0" role="button" aria-label="网络 +3V3，09  超声波 · USART3 / 独立 RS485" text-anchor="start">+3V3</text>
+<line x1="740" y1="176" x2="740" y2="186" class="wire"/>
+<line x1="727" y1="186" x2="753" y2="186" class="wire"/>
+<line x1="732" y1="192" x2="748" y2="192" class="wire"/>
+<line x1="737" y1="198" x2="743" y2="198" class="wire"/>
+<line x1="531" y1="299" x2="555" y2="299" class="wire" data-wire="GND"/>
+<line x1="555" y1="299" x2="555" y2="322" class="wire" data-wire="GND"/>
+<line x1="555" y1="322" x2="555" y2="332" class="wire"/>
+<line x1="542" y1="332" x2="568" y2="332" class="wire"/>
+<line x1="547" y1="338" x2="563" y2="338" class="wire"/>
+<line x1="552" y1="344" x2="558" y2="344" class="wire"/>
+<text x="34" y="438" font-size="17" class="muted">J510–J514 共用一条总线，需唯一地址和轮询。</text>
+<text x="34" y="466" font-size="17" class="muted">无已装A/B偏置；终端DNP，按远端与主干核定。</text>
+<g class="package-labels" id="package-U4" data-package-ref="U4" data-package-status="商品已核对"><text x="377.5" y="106" text-anchor="middle" data-package-code="C18148" title="单击选中 C18148，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C18148，按 C 复制">C18148</text></g><g class="package-labels" id="package-R513" data-package-ref="R513" data-package-status="商品已核对"><text x="82" y="280" text-anchor="start" data-package-code="C25804" title="单击选中 C25804，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C25804，按 C 复制">C25804</text></g><g class="package-labels" id="package-C501" data-package-ref="C501" data-package-status="商品已核对"><text x="688" y="137" text-anchor="middle" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-R514" data-package-ref="R514" data-package-status="商品已核对" data-package-dnp="true"><text x="758" y="286" text-anchor="middle" data-package-code="C22787" title="单击选中 C22787，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22787，按 C 复制">C22787</text></g></g>
+<g id="servo"><rect x="1100" y="1920" width="1380" height="500" rx="10" class="panel"/>
+<text x="1122" y="1958" font-size="27" class="heading">10  两路舵机 · TIM3 CH1 / CH2</text>
+<text x="1122" y="1989" font-size="18" class="muted">PA6 / 31、PA7 / 32 · AF2；VCC、GND、PWM 三针，舵机专用 5V。</text>
+</g>
+<g data-wired-module="servo" transform="translate(1100 1920)">
+<rect x="530" y="108" width="130" height="177" rx="4" class="connector"/>
+<text x="595" y="127" font-size="17" class="ref" text-anchor="middle">J407</text>
+<text x="595" y="145" font-size="14" class="muted" text-anchor="middle">舵机 1</text>
+<line x1="530" y1="160" x2="506" y2="160" class="wire" data-wire="+5V_SERVO"/>
+<text x="538" y="164" font-size="15" class="pin" text-anchor="start">1 VCC</text>
+<line x1="530" y1="215" x2="506" y2="215" class="wire" data-wire="GND"/>
+<text x="538" y="219" font-size="15" class="pin" text-anchor="start">2 GND</text>
+<line x1="530" y1="270" x2="506" y2="270" class="wire" data-wire="SERVO1_OUT"/>
+<text x="538" y="274" font-size="15" class="pin" text-anchor="start">3 PWM</text>
+<line x1="146" y1="270" x2="227" y2="270" class="wire" data-wire="SERVO1"/>
+<line x1="265" y1="270" x2="346" y2="270" class="wire" data-wire="SERVO1_OUT"/>
+<g transform="translate(246 270)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="246" y="252" font-size="16" class="value" text-anchor="middle">R407 · 100Ω</text>
+<line x1="146" y1="270" x2="47" y2="270" class="wire" data-wire="SERVO1"/>
+<text x="47" y="261" font-size="17" class="net" data-net="SERVO1" data-area="10  两路舵机 · TIM3 CH1 / CH2" tabindex="0" role="button" aria-label="网络 SERVO1，10  两路舵机 · TIM3 CH1 / CH2" text-anchor="start">SERVO1</text>
+<line x1="346" y1="270" x2="506" y2="270" class="wire" data-wire="SERVO1_OUT"/>
+<text x="497" y="262" font-size="15" class="net" data-net="SERVO1_OUT" data-area="10  两路舵机 · TIM3 CH1 / CH2" tabindex="0" role="button" aria-label="网络 SERVO1_OUT，10  两路舵机 · TIM3 CH1 / CH2" text-anchor="end">SERVO1_OUT</text>
+<circle cx="390" cy="270" r="4" class="junction"/>
+<line x1="390" y1="270" x2="390" y2="305" class="wire" data-wire="SERVO1_OUT"/>
+<line x1="390" y1="343" x2="390" y2="378" class="wire" data-wire="GND"/>
+<g transform="translate(390 324) rotate(90)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="374" y="325" font-size="16" class="ref" text-anchor="end">R409</text>
+<text x="374" y="344" font-size="16" class="value" text-anchor="end">100k</text>
+<line x1="114" y1="160" x2="114" y2="191.5" class="wire" data-wire="+5V_SERVO"/>
+<line x1="114" y1="203.5" x2="114" y2="235" class="wire" data-wire="GND"/>
+<g transform="translate(114 197.5) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="130" y="198.5" font-size="15" class="ref" text-anchor="start">C407</text>
+<text x="130" y="217.5" font-size="15" class="value" text-anchor="start">100nF / 10V</text>
+<line x1="114" y1="235" x2="114" y2="245" class="wire"/>
+<line x1="101" y1="245" x2="127" y2="245" class="wire"/>
+<line x1="106" y1="251" x2="122" y2="251" class="wire"/>
+<line x1="111" y1="257" x2="117" y2="257" class="wire"/>
+<line x1="49" y1="160" x2="506" y2="160" class="wire" data-wire="+5V_SERVO"/>
+<circle cx="114" cy="160" r="4" class="junction"/>
+<text x="49" y="151" font-size="17" class="net" data-net="+5V_SERVO" data-area="10  两路舵机 · TIM3 CH1 / CH2" tabindex="0" role="button" aria-label="网络 +5V_SERVO，10  两路舵机 · TIM3 CH1 / CH2" text-anchor="start">+5V_SERVO</text>
+<line x1="390" y1="378" x2="461" y2="378" class="wire" data-wire="GND"/>
+<line x1="506" y1="215" x2="461" y2="215" class="wire" data-wire="GND"/>
+<line x1="461" y1="215" x2="461" y2="378" class="wire" data-wire="GND"/>
+<line x1="390" y1="378" x2="390" y2="388" class="wire"/>
+<line x1="377" y1="388" x2="403" y2="388" class="wire"/>
+<line x1="382" y1="394" x2="398" y2="394" class="wire"/>
+<line x1="387" y1="400" x2="393" y2="400" class="wire"/>
+<text x="461" y="400" font-size="15" class="net" data-net="GND" data-area="10  两路舵机 · TIM3 CH1 / CH2" tabindex="0" role="button" aria-label="网络 GND，10  两路舵机 · TIM3 CH1 / CH2" text-anchor="end">GND</text>
+<rect x="1200" y="108" width="130" height="177" rx="4" class="connector"/>
+<text x="1265" y="127" font-size="17" class="ref" text-anchor="middle">J408</text>
+<text x="1265" y="145" font-size="14" class="muted" text-anchor="middle">舵机 2</text>
+<line x1="1200" y1="160" x2="1176" y2="160" class="wire" data-wire="+5V_SERVO"/>
+<text x="1208" y="164" font-size="15" class="pin" text-anchor="start">1 VCC</text>
+<line x1="1200" y1="215" x2="1176" y2="215" class="wire" data-wire="GND"/>
+<text x="1208" y="219" font-size="15" class="pin" text-anchor="start">2 GND</text>
+<line x1="1200" y1="270" x2="1176" y2="270" class="wire" data-wire="SERVO2_OUT"/>
+<text x="1208" y="274" font-size="15" class="pin" text-anchor="start">3 PWM</text>
+<line x1="816" y1="270" x2="897" y2="270" class="wire" data-wire="SERVO2"/>
+<line x1="935" y1="270" x2="1016" y2="270" class="wire" data-wire="SERVO2_OUT"/>
+<g transform="translate(916 270)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="916" y="252" font-size="16" class="value" text-anchor="middle">R408 · 100Ω</text>
+<line x1="816" y1="270" x2="717" y2="270" class="wire" data-wire="SERVO2"/>
+<text x="717" y="261" font-size="17" class="net" data-net="SERVO2" data-area="10  两路舵机 · TIM3 CH1 / CH2" tabindex="0" role="button" aria-label="网络 SERVO2，10  两路舵机 · TIM3 CH1 / CH2" text-anchor="start">SERVO2</text>
+<line x1="1016" y1="270" x2="1176" y2="270" class="wire" data-wire="SERVO2_OUT"/>
+<text x="1167" y="262" font-size="15" class="net" data-net="SERVO2_OUT" data-area="10  两路舵机 · TIM3 CH1 / CH2" tabindex="0" role="button" aria-label="网络 SERVO2_OUT，10  两路舵机 · TIM3 CH1 / CH2" text-anchor="end">SERVO2_OUT</text>
+<circle cx="1060" cy="270" r="4" class="junction"/>
+<line x1="1060" y1="270" x2="1060" y2="305" class="wire" data-wire="SERVO2_OUT"/>
+<line x1="1060" y1="343" x2="1060" y2="378" class="wire" data-wire="GND"/>
+<g transform="translate(1060 324) rotate(90)"><rect x="-19" y="-7" width="38" height="14" class="symbol"/></g>
+<text x="1044" y="325" font-size="16" class="ref" text-anchor="end">R410</text>
+<text x="1044" y="344" font-size="16" class="value" text-anchor="end">100k</text>
+<line x1="784" y1="160" x2="784" y2="191.5" class="wire" data-wire="+5V_SERVO"/>
+<line x1="784" y1="203.5" x2="784" y2="235" class="wire" data-wire="GND"/>
+<g transform="translate(784 197.5) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"/><line x1="6" y1="-13" x2="6" y2="13" class="wire"/></g>
+<text x="800" y="198.5" font-size="15" class="ref" text-anchor="start">C408</text>
+<text x="800" y="217.5" font-size="15" class="value" text-anchor="start">100nF / 10V</text>
+<line x1="784" y1="235" x2="784" y2="245" class="wire"/>
+<line x1="771" y1="245" x2="797" y2="245" class="wire"/>
+<line x1="776" y1="251" x2="792" y2="251" class="wire"/>
+<line x1="781" y1="257" x2="787" y2="257" class="wire"/>
+<line x1="719" y1="160" x2="1176" y2="160" class="wire" data-wire="+5V_SERVO"/>
+<circle cx="784" cy="160" r="4" class="junction"/>
+<text x="719" y="151" font-size="17" class="net" data-net="+5V_SERVO" data-area="10  两路舵机 · TIM3 CH1 / CH2" tabindex="0" role="button" aria-label="网络 +5V_SERVO，10  两路舵机 · TIM3 CH1 / CH2" text-anchor="start">+5V_SERVO</text>
+<line x1="1060" y1="378" x2="1131" y2="378" class="wire" data-wire="GND"/>
+<line x1="1176" y1="215" x2="1131" y2="215" class="wire" data-wire="GND"/>
+<line x1="1131" y1="215" x2="1131" y2="378" class="wire" data-wire="GND"/>
+<line x1="1060" y1="378" x2="1060" y2="388" class="wire"/>
+<line x1="1047" y1="388" x2="1073" y2="388" class="wire"/>
+<line x1="1052" y1="394" x2="1068" y2="394" class="wire"/>
+<line x1="1057" y1="400" x2="1063" y2="400" class="wire"/>
+<text x="1131" y="400" font-size="15" class="net" data-net="GND" data-area="10  两路舵机 · TIM3 CH1 / CH2" tabindex="0" role="button" aria-label="网络 GND，10  两路舵机 · TIM3 CH1 / CH2" text-anchor="end">GND</text>
+<text x="34" y="467" font-size="17" class="muted">两路共用 TIM3 周期；3.3 V 信号电平、堵转峰值和舵机电源回流待验证。</text>
+<g class="package-labels" id="package-R407" data-package-ref="R407" data-package-status="商品已核对"><text x="258" y="231" text-anchor="middle" data-package-code="C22775" title="单击选中 C22775，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22775，按 C 复制">C22775</text></g><g class="package-labels" id="package-J407" data-package-ref="J407" data-package-status="待选型"><text x="595" y="102" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-R409" data-package-ref="R409" data-package-status="商品已核对"><text x="374" y="304" text-anchor="end" data-package-code="C25803" title="单击选中 C25803，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C25803，按 C 复制">C25803</text></g><g class="package-labels" id="package-C407" data-package-ref="C407" data-package-status="商品已核对"><text x="130" y="178.5" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-R408" data-package-ref="R408" data-package-status="商品已核对"><text x="928" y="231" text-anchor="middle" data-package-code="C22775" title="单击选中 C22775，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C22775，按 C 复制">C22775</text></g><g class="package-labels" id="package-J408" data-package-ref="J408" data-package-status="待选型"><text x="1265" y="102" text-anchor="middle">待选型</text></g><g class="package-labels" id="package-R410" data-package-ref="R410" data-package-status="商品已核对"><text x="1044" y="304" text-anchor="end" data-package-code="C25803" title="单击选中 C25803，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C25803，按 C 复制">C25803</text></g><g class="package-labels" id="package-C408" data-package-ref="C408" data-package-status="商品已核对"><text x="800" y="178.5" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g></g>
+<text x="48" y="2475" font-size="21" class="heading">UNIFIED BOAT CONTROL  /  主控与接口  /  所有网络均可点击高亮，双击查看连接位置</text>
+<text x="3550" y="2475" font-size="20" class="muted" text-anchor="end">A0 横向 · 3600 × 2546 · 02 / 05</text>
+<style data-package-style="inline">.package-labels text{fill:#b51f2d;font-family:"Microsoft YaHei","Segoe UI",sans-serif;font-size:14px;font-weight:600;pointer-events:none}.package-labels text[data-package-code]{pointer-events:auto;cursor:pointer;user-select:none}.package-labels text[data-package-code]:focus{outline:none;paint-order:stroke;stroke:#ffd775;stroke-width:5;stroke-linejoin:round}</style><g class="package-labels" id="package-U1" data-package-ref="U1" data-package-status="商品已核对"><text x="1790" y="862" text-anchor="middle" data-package-code="C28730" title="单击选中 C28730，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C28730，按 C 复制">C28730</text></g></svg>

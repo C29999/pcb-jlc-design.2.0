@@ -1,0 +1,34 @@
+{
+  "code": "C720477",
+  "mpn": "TS-1088-AR02016",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "XUNPU"
+  },
+  "properties": {
+    "Package": "SMD,4x3mm",
+    "with Bracket": "Without Bracket",
+    "Length": "3.9mm",
+    "Height": "2mm",
+    "Operating Force": "1.6N",
+    "Voltage Rating": "12V",
+    "Switching Life": "100,000 cycles",
+    "Width": "3mm",
+    "Operating Temperature": "-30℃~+80℃",
+    "Termination Style": "SMD(SMT) Tab",
+    "Actuator Style": "Round Button",
+    "With Lamp": "-",
+    "Mounting Type": "Surface Mount,Vertical",
+    "Circuit": "SPST",
+    "Actuator/Cap Color": "Black",
+    "IP Rating": "-",
+    "Contact Current": "50mA"
+  },
+  "description": "Tactile Switch SPST 160gf 2mm SMD (SMT) Tab 4mm x 3mm Surface Mount",
+  "url": "https://www.lcsc.com/product-detail/C720477.html",
+  "parsedAt": "2026-11-20T03:48:36.356231+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C720477.html",
+  "archiveSha256": "4ec33b62f703f28a77ffa3e8de12e8ee619d0f579c10c101ba287bf0794a88c9",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

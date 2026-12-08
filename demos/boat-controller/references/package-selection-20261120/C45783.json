@@ -1,0 +1,22 @@
+{
+  "code": "C45783",
+  "mpn": "CL21A226MAQNNNE",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "Samsung Electro-Mechanics"
+  },
+  "properties": {
+    "Package": "0805",
+    "Capacitance": "22uF",
+    "Temperature Coefficient": "X5R",
+    "Tolerance": "±20%",
+    "Voltage Rating": "25V"
+  },
+  "description": "22uF ±20% 25V Ceramic Capacitor X5R 0805",
+  "url": "https://www.lcsc.com/product-detail/C45783.html",
+  "parsedAt": "2026-11-20T03:37:56.474042+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C45783.html",
+  "archiveSha256": "a504afca60e88270b8f1e097f53e34513ce1b54bf7a1b827d2b11e73096eb92d",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

@@ -1,0 +1,131 @@
+{
+  "scope": "Omitted original reference PDFs; hashes identify the historical sources, not current public availability. Acquire the exact revision from its author/vendor before redesign.",
+  "sources": [
+    {
+      "id": "source-b29809327a28",
+      "original_reference": "references/ESP32-P4-Camera规格书.pdf",
+      "sha256": "94d15610a5ea25964bb7934f0597ef33d6423d795e724d6de0681370375fd464",
+      "redistributed": false
+    },
+    {
+      "id": "source-c343c81ddee5",
+      "original_reference": "references/IMU模块原理图.pdf",
+      "sha256": "81b54ccc658075dfa8bb1a7d5c910f90fb7df268d037ff4902d9f652b681bf8b",
+      "redistributed": false
+    },
+    {
+      "id": "source-9017711ceb9d",
+      "original_reference": "references/P4-module开发板使用指南.pdf",
+      "sha256": "08a197c7407d0daadda80e8ec9dd62db19aa8deaf867eddf9253238fd8f317de",
+      "redistributed": false
+    },
+    {
+      "id": "source-2f8d6627896a",
+      "original_reference": "references/P4-module开发板原理图V1.4.pdf",
+      "sha256": "76df6c9871a3bbdcaaf29346901ecb92b9d5f216dd8242046f56508fc7f1ddc1",
+      "redistributed": false
+    },
+    {
+      "id": "source-ba73b5dc4abc",
+      "original_reference": "references/P4C5开发板使用指南20260910.pdf",
+      "sha256": "f5c351b32d1e1c1683617b339a8305b444cb40ce2d5f21f34b106440843b3ca8",
+      "redistributed": false
+    },
+    {
+      "id": "source-cab2700f3bf6",
+      "original_reference": "references/P4C5核心板说明书.pdf",
+      "sha256": "c6eda10fd4d93d331601796464f82e203096dd75a5611e904340c7c51614ce05",
+      "redistributed": false
+    },
+    {
+      "id": "source-67e1140daa14",
+      "original_reference": "references/P4核心板说明书.pdf",
+      "sha256": "a0e9458f62229059f4b743ea2178f036073a1f4ea582be69e07b3577cc04c133",
+      "redistributed": false
+    },
+    {
+      "id": "source-5cfeb8daf5e6",
+      "original_reference": "references/SC2336_OV2710转接板V1.1.pdf",
+      "sha256": "afee3862184db078bb6bceef72e7e6ddbb4a3ee1a3ac0e5fb0e2eb916299be20",
+      "redistributed": false
+    },
+    {
+      "id": "source-22c7f2757f53",
+      "original_reference": "references/carrier-v1.5.pdf",
+      "sha256": "20301e30dd51b38abef6d35b2a35c288f94c62f785254e1a14f79cd1e2c84663",
+      "redistributed": false
+    },
+    {
+      "id": "source-288a8f948c9e",
+      "original_reference": "references/communications-20261119/esp32-c5_datasheet_en.pdf",
+      "sha256": "e3cb7ad57b6fdf165ded30bdb75b4972c92fbe0a9159666eb553999032f1dc22",
+      "redistributed": false
+    },
+    {
+      "id": "source-02389aad1cbb",
+      "original_reference": "references/communications-20261119/esp32-p4_datasheet_en.pdf",
+      "sha256": "fb4f3e91cc2ac519ec08cdec3dac9cb62b546cf5402ead1c5b83595a21bb6bc6",
+      "redistributed": false
+    },
+    {
+      "id": "source-8202aad57657",
+      "original_reference": "references/package-selection-20261120/C124379.pdf",
+      "sha256": "53219f777f842b9c4552c9b0cebe7a9b0d3cd4359781e84dc912006c6c6606af",
+      "redistributed": false
+    },
+    {
+      "id": "source-ea59693138f2",
+      "original_reference": "references/package-selection-20261120/C720477.pdf",
+      "sha256": "368d4cc2c26b08cb63e1b67193f671d0860b6d3fb2e6b9f2696ffade401afc30",
+      "redistributed": false
+    },
+    {
+      "id": "source-56e39762fea8",
+      "original_reference": "references/package-selection-20261123/SOD323.pdf",
+      "sha256": "40af15e4e467bfc8022cc30ba8988a8211e22e468c7b37a683f259474e36639a",
+      "redistributed": false
+    },
+    {
+      "id": "source-1f552622b76e",
+      "original_reference": "references/sct2650.pdf",
+      "sha256": "761cdb3499bd419212b3a743d09c2cd99898c5a5be2acc683517b7d8f0d0ae54",
+      "redistributed": false
+    },
+    {
+      "id": "source-34c00e5134f6",
+      "original_reference": "references/stm32f407vg.pdf",
+      "sha256": "1f41b4fa49a9960215ebb76cd0a75f20241db82eed60d308345a80463caeed22",
+      "redistributed": false
+    },
+    {
+      "id": "source-dfb1160737fc",
+      "original_reference": "references/tca9534.pdf",
+      "sha256": "5e1ab781d3051f1af52a9c321f62b09d28b447448d56b962b35f9c8261994c04",
+      "redistributed": false
+    },
+    {
+      "id": "source-a6b70fe144f5",
+      "original_reference": "references/tca9543a.pdf",
+      "sha256": "c66dedfe410a69c394926cb0b25c5e5349b46345e6ec4f21d71c6558beda44ae",
+      "redistributed": false
+    },
+    {
+      "id": "source-83a551c1010d",
+      "original_reference": "references/tlv803e.pdf",
+      "sha256": "63952e401ebc990645372b4c55ca3a5235da84aa004d68fd91d1d9c42bf96a18",
+      "redistributed": false
+    },
+    {
+      "id": "source-0510ddf26354",
+      "original_reference": "references/tmux1511.pdf",
+      "sha256": "04291b41a68347fedbbb0776aa44f500eaca65f2ca3af0e022ee60d41c7b1e9f",
+      "redistributed": false
+    },
+    {
+      "id": "source-fc704b8c5586",
+      "original_reference": "references/tps2051c.pdf",
+      "sha256": "d8f4ee1ec0718b7fbfac402174bc1c3f4d5ce1623f57d208f4703df9a66760e5",
+      "redistributed": false
+    }
+  ]
+}

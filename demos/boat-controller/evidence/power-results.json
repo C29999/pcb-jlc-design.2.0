@@ -1,0 +1,471 @@
+{
+  "time_asia_shanghai": "2026-12-04T11:06:05.042109+08:00",
+  "source_tel": "design/无人船_整板_RevF.tel",
+  "tel_sha256": "7cd3e85a20fd73fb7400c064f0db72b8ba1c6a90042c3ec239cb1760b25d6f0b",
+  "project_tel_matches": true,
+  "executable": "ngspice_con.exe",
+  "executable_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+  "model_type": "Recovered behavioral/averaged decks; NOT whole-board or silicon validation",
+  "netlist": {
+    "components": 236,
+    "nets": 197,
+    "endpoints": 736,
+    "dnp": 26,
+    "duplicate_pins": 0,
+    "undefined_refs": 0
+  },
+  "validated_model_passives": {
+    "R301": {
+      "value": "68.1k / 0.1%",
+      "pin1": "BAT_SENSE_PROTECTED",
+      "pin2": "BAT_DIV_HI"
+    },
+    "R307": {
+      "value": "68.1k / 0.1%",
+      "pin1": "BAT_DIV_HI",
+      "pin2": "BAT_DIV"
+    },
+    "R302": {
+      "value": "10k / 0.1%",
+      "pin1": "BAT_DIV",
+      "pin2": "GND"
+    },
+    "C301": {
+      "value": "100nF / 16V",
+      "pin1": "BAT_DIV",
+      "pin2": "GND"
+    },
+    "R303": {
+      "value": "1k / 0.1%",
+      "pin1": "BAT_SW",
+      "pin2": "BAT_ADC_LINK"
+    },
+    "R304": {
+      "value": "0Ω",
+      "pin1": "BAT_ADC_LINK",
+      "pin2": "BAT_ADC"
+    },
+    "R305": {
+      "value": "100k / 0.1%",
+      "pin1": "BAT_ADC",
+      "pin2": "GND"
+    },
+    "R306": {
+      "value": "100k",
+      "pin1": "BAT_SENSE_EN",
+      "pin2": "GND"
+    },
+    "R102": {
+      "value": "10k",
+      "pin1": "+3V3",
+      "pin2": "NRST"
+    },
+    "C113": {
+      "value": "100nF",
+      "pin1": "NRST",
+      "pin2": "GND"
+    },
+    "R701": {
+      "value": "10k",
+      "pin1": "+3V3",
+      "pin2": "P4_EN"
+    },
+    "C705": {
+      "value": "1µF*",
+      "pin1": "P4_EN",
+      "pin2": "GND"
+    },
+    "C912": {
+      "value": "3.3nF / 25V",
+      "pin1": "BUCK33_SS",
+      "pin2": "GND"
+    },
+    "C911": {
+      "value": "22µF / 6.3V",
+      "pin1": "+3V3",
+      "pin2": "GND"
+    },
+    "L902": {
+      "value": "2.2µH",
+      "pin1": "BUCK33_SW",
+      "pin2": "+3V3"
+    },
+    "R907": {
+      "value": "100k / 1%",
+      "pin1": "+3V3",
+      "pin2": "PGOOD_3V3"
+    },
+    "C901": {
+      "value": "47µF / 63V 候选",
+      "pin1": "BAT_SENSE_PROTECTED",
+      "pin2": "GND"
+    },
+    "C902": {
+      "value": "10µF / 63V",
+      "pin1": "BAT_SENSE_PROTECTED",
+      "pin2": "GND"
+    },
+    "C903": {
+      "value": "100nF / 63V",
+      "pin1": "BAT_SENSE_PROTECTED",
+      "pin2": "GND"
+    },
+    "C921": {
+      "value": "10µF / 63V",
+      "pin1": "BAT_SENSE_PROTECTED",
+      "pin2": "GND"
+    },
+    "C922": {
+      "value": "100nF / 63V",
+      "pin1": "BAT_SENSE_PROTECTED",
+      "pin2": "GND"
+    },
+    "C909": {
+      "value": "10µF / 25V",
+      "pin1": "+5V",
+      "pin2": "GND"
+    },
+    "C910": {
+      "value": "100nF / 25V",
+      "pin1": "+5V",
+      "pin2": "GND"
+    },
+    "C811": {
+      "value": "1µF*",
+      "pin1": "+5V",
+      "pin2": "GND"
+    },
+    "C407": {
+      "value": "100nF / 10V",
+      "pin1": "+5V_SERVO",
+      "pin2": "GND"
+    },
+    "C408": {
+      "value": "100nF / 10V",
+      "pin1": "+5V_SERVO",
+      "pin2": "GND"
+    },
+    "L901": {
+      "value": "7.8µH",
+      "pin1": "BUCK5_SW",
+      "pin2": "+5V"
+    },
+    "R905": {
+      "value": "53.6k / 1%",
+      "pin1": "+5V",
+      "pin2": "BUCK5_FB"
+    },
+    "R906": {
+      "value": "10.2k / 1%",
+      "pin1": "BUCK5_FB",
+      "pin2": "GND"
+    },
+    "R904": {
+      "value": "33.2k",
+      "pin1": "BUCK5_COMP",
+      "pin2": "BUCK5_COMP_RC"
+    },
+    "C907": {
+      "value": "3.3nF",
+      "pin1": "BUCK5_COMP_RC",
+      "pin2": "GND"
+    },
+    "C905": {
+      "value": "47µF / 10V",
+      "pin1": "+5V",
+      "pin2": "GND"
+    },
+    "C906": {
+      "value": "47µF / 10V",
+      "pin1": "+5V",
+      "pin2": "GND"
+    },
+    "C913": {
+      "value": "47µF / 10V",
+      "pin1": "+5V",
+      "pin2": "GND"
+    },
+    "C914": {
+      "value": "47µF / 10V",
+      "pin1": "+5V",
+      "pin2": "GND"
+    },
+    "L903": {
+      "value": "7.8µH",
+      "pin1": "SERVO5_SW",
+      "pin2": "+5V_SERVO"
+    },
+    "R922": {
+      "value": "53.6k / 1%",
+      "pin1": "+5V_SERVO",
+      "pin2": "SERVO5_FB"
+    },
+    "R923": {
+      "value": "10.2k / 1%",
+      "pin1": "SERVO5_FB",
+      "pin2": "GND"
+    },
+    "R924": {
+      "value": "33.2k",
+      "pin1": "SERVO5_COMP",
+      "pin2": "SERVO5_COMP_RC"
+    },
+    "C928": {
+      "value": "3.3nF",
+      "pin1": "SERVO5_COMP_RC",
+      "pin2": "GND"
+    },
+    "C924": {
+      "value": "47µF / 10V",
+      "pin1": "+5V_SERVO",
+      "pin2": "GND"
+    },
+    "C925": {
+      "value": "47µF / 10V",
+      "pin1": "+5V_SERVO",
+      "pin2": "GND"
+    },
+    "C926": {
+      "value": "47µF / 10V",
+      "pin1": "+5V_SERVO",
+      "pin2": "GND"
+    },
+    "C927": {
+      "value": "47µF / 10V",
+      "pin1": "+5V_SERVO",
+      "pin2": "GND"
+    }
+  },
+  "runs": {
+    "baseline/sct2650-dual-average": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.433,
+      "deck_sha256": "f11802859c35ddd582cccde1e6ae4c570e20f8fe854bc2c08d88d0d2299f0324",
+      "measurements": {
+        "vin_24": 23.712,
+        "v5_at_5ms": 5.00643,
+        "v5_normal": 5.00688,
+        "servo_normal": 5.00688,
+        "servo_step_min": 4.93072,
+        "servo_step_avg": 5.007,
+        "servo_recover_max": 5.08322
+      },
+      "errors": [],
+      "log": "sct2650-dual-average.log",
+      "waveform": "sct2650-dual-average.dat"
+    },
+    "baseline/u902-reset-behavior": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.114,
+      "deck_sha256": "3f4b2381ffc1ca83c56217a6b332fe428e8777b951bdf4bc9f50fc73f4040c03",
+      "measurements": {
+        "v33_at_8ms": 3.297,
+        "v33_reach_3v": 0.00414816,
+        "pg_rise": 0.00421636,
+        "nrst_reach_70pct": 0.00457362,
+        "p4_en_reach_75pct": 0.0173732
+      },
+      "errors": [],
+      "log": "u902-reset-behavior.log",
+      "waveform": "u902-reset-behavior.dat"
+    },
+    "baseline/adc-startup": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.555,
+      "deck_sha256": "58d4ccfd60945147c2e058f84f02ef950b2cd8dee26010048aadce3f4a32008d",
+      "measurements": {
+        "rail_ready": 0.00589848,
+        "enable_rise": 0.20586,
+        "adc_24": 1.98544,
+        "adc_36": 2.97816,
+        "adc_42": 3.47451,
+        "div_off_42": 3.82514
+      },
+      "errors": [],
+      "log": "adc-startup.log",
+      "waveform": "adc-startup.dat"
+    },
+    "updated/sct2650-dual-average": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.392,
+      "deck_sha256": "f11802859c35ddd582cccde1e6ae4c570e20f8fe854bc2c08d88d0d2299f0324",
+      "measurements": {
+        "vin_24": 23.712,
+        "v5_at_5ms": 5.00643,
+        "v5_normal": 5.00688,
+        "servo_normal": 5.00688,
+        "servo_step_min": 4.93072,
+        "servo_step_avg": 5.007,
+        "servo_recover_max": 5.08322
+      },
+      "errors": [],
+      "log": "sct2650-dual-average.log",
+      "waveform": "sct2650-dual-average.dat"
+    },
+    "updated/u902-reset-behavior": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.101,
+      "deck_sha256": "3f4b2381ffc1ca83c56217a6b332fe428e8777b951bdf4bc9f50fc73f4040c03",
+      "measurements": {
+        "v33_at_8ms": 3.297,
+        "v33_reach_3v": 0.00414816,
+        "pg_rise": 0.00421636,
+        "nrst_reach_70pct": 0.00457362,
+        "p4_en_reach_75pct": 0.0173732
+      },
+      "errors": [],
+      "log": "u902-reset-behavior.log",
+      "waveform": "u902-reset-behavior.dat"
+    },
+    "updated/adc-startup": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.438,
+      "deck_sha256": "d40f4729d860b78389df123b057ac897f2d2f8c3e52e6a0ed4582fd7f2b87892",
+      "measurements": {
+        "rail_ready": 0.00589848,
+        "enable_rise": 0.20586,
+        "adc_24": 1.48805,
+        "adc_36": 2.23207,
+        "adc_42": 2.60409,
+        "div_off_42": 2.87278
+      },
+      "errors": [],
+      "log": "adc-startup.log",
+      "waveform": "adc-startup.dat"
+    },
+    "updated/adc-dc-sweep": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.054,
+      "deck_sha256": "20845f18745472175d987de927f7cc92c34cc4c5ea4823ec8ad165fdfd37bcd0",
+      "measurements": {},
+      "errors": [],
+      "log": "adc-dc-sweep.log",
+      "waveform": "adc-dc-sweep.dat"
+    },
+    "updated/adc-dc-corners": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.119,
+      "deck_sha256": "c4e7f10f2e58e4275607345e034c0d5719af186e08e9e80288c8a37a623de583",
+      "measurements": {},
+      "errors": [],
+      "log": "adc-dc-corners.log",
+      "waveform": "adc-dc-corners.dat"
+    },
+    "updated/sct2650-input-12p6": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.411,
+      "deck_sha256": "f9cb8349983a2bf4a2122246f25701636200f38bb4aeaafd3a356551519208f1",
+      "measurements": {
+        "vin_24": 12.278,
+        "v5_at_5ms": 5.00638,
+        "v5_normal": 5.00687,
+        "servo_normal": 5.00687,
+        "servo_step_min": 4.93071,
+        "servo_step_avg": 5.00699,
+        "servo_recover_max": 5.08322
+      },
+      "errors": [],
+      "log": "sct2650-input-12p6.log",
+      "waveform": "sct2650-input-12p6.dat"
+    },
+    "updated/sct2650-input-16p8": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.391,
+      "deck_sha256": "ff3ede34cd6709b4883155b02dca3d06aa1bb8f35206d815363ced96fb6dc207",
+      "measurements": {
+        "vin_24": 16.4942,
+        "v5_at_5ms": 5.0064,
+        "v5_normal": 5.00687,
+        "servo_normal": 5.00687,
+        "servo_step_min": 4.93071,
+        "servo_step_avg": 5.00699,
+        "servo_recover_max": 5.08322
+      },
+      "errors": [],
+      "log": "sct2650-input-16p8.log",
+      "waveform": "sct2650-input-16p8.dat"
+    },
+    "updated/sct2650-input-25p2": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.41,
+      "deck_sha256": "bf64160b6df8e0a40cd165a12601733964436dfd39f33e74d80be7bb7208d612",
+      "measurements": {
+        "vin_24": 24.9143,
+        "v5_at_5ms": 5.00643,
+        "v5_normal": 5.00688,
+        "servo_normal": 5.00688,
+        "servo_step_min": 4.93072,
+        "servo_step_avg": 5.007,
+        "servo_recover_max": 5.08322
+      },
+      "errors": [],
+      "log": "sct2650-input-25p2.log",
+      "waveform": "sct2650-input-25p2.dat"
+    }
+  },
+  "baseline_comparison": {
+    "sct2650-dual-average": {
+      "matches": true,
+      "differences": {
+        "vin_24": 0.0,
+        "v5_at_5ms": 0.0,
+        "v5_normal": 0.0,
+        "servo_normal": 0.0,
+        "servo_step_min": 0.0,
+        "servo_step_avg": 0.0,
+        "servo_recover_max": 0.0
+      }
+    },
+    "u902-reset-behavior": {
+      "matches": true,
+      "differences": {
+        "v33_at_8ms": 0.0,
+        "v33_reach_3v": 0.0,
+        "pg_rise": 0.0,
+        "nrst_reach_70pct": 0.0,
+        "p4_en_reach_75pct": 0.0
+      }
+    },
+    "adc-startup": {
+      "matches": true,
+      "differences": {
+        "rail_ready": 0.0,
+        "enable_rise": 0.0,
+        "adc_24": 0.0,
+        "adc_36": 0.0,
+        "adc_42": 0.0,
+        "div_off_42": 0.0
+      }
+    }
+  },
+  "original_deck_hashes": {
+    "adc-startup.cir": "f167866796f821010a83af7c1b402cf80dfeed0edd9251ba0f65fc5aa151c4a4",
+    "sct2650-dual-average.cir": "8fb6daecf66b505e743c5ca7417c1b8933c82168e4961eb98e0c5950ef52f3d9",
+    "u902-reset-behavior.cir": "b834cf31c848ffad7897884edd3c14fddce2c4061abaac1d124dc400f64cfea4"
+  },
+  "corners": {
+    "count": 128,
+    "adc_min_v": 2.599103235163,
+    "adc_max_v": 2.609068012849,
+    "off_min_v": 2.848813149826,
+    "off_max_v": 2.896782292759,
+    "spice_vs_analytic_max_error_v": 4.973799150320701e-13
+  },
+  "vendor_attempt": {
+    "status": "not_included",
+    "reason": "Original TI model not redistributed. Historical vendor run timed out; these behavioral runs do not validate it."
+  },
+  "all_required_runs_passed": true,
+  "design_tel_unchanged": true
+}

@@ -1,0 +1,53 @@
+{
+  "archive": "native/boat-controller-20261204.epro",
+  "sha256": "bc227f00ed5dac62489e5a65920ce91ffd5f512e731ad97c03eed98f49b32f53",
+  "archive_entries": 208,
+  "u902": "TPS563201DDCR",
+  "object_counts": {
+    "PCB": {
+      "DOCTYPE": 1,
+      "HEAD": 1,
+      "CANVAS": 1,
+      "LAYER": 93,
+      "ACTIVE_LAYER": 1,
+      "LAYER_PHYS": 11,
+      "PREFERENCE": 1,
+      "NET": 185,
+      "RULE": 21,
+      "RULE_SELECTOR": 12,
+      "PRIMITIVE": 45,
+      "SILK_OPTS": 2,
+      "PANELIZE": 1,
+      "PANELIZE_STAMP": 2,
+      "PANELIZE_SIDE": 2,
+      "PROP": 80,
+      "COMPONENT": 232,
+      "ATTR": 711,
+      "PAD_NET": 906,
+      "POLY": 32,
+      "FONT": 67,
+      "STRING": 72,
+      "PAD": 4,
+      "REGION": 7,
+      "IMAGE": 2,
+      "LINE": 2492,
+      "VIA": 356,
+      "POUR": 7,
+      "POURED": 50
+    },
+    "SHEET": {
+      "DOCTYPE": 1,
+      "HEAD": 1,
+      "COMPONENT": 236,
+      "FONTSTYLE": 28,
+      "ATTR": 6534,
+      "LINESTYLE": 3,
+      "RECT": 29,
+      "TEXT": 856,
+      "POLY": 163,
+      "WIRE": 358
+    }
+  },
+  "status": "passed",
+  "scope": "ZIP, JSON lines, document/library references and U902 identity only; not EDA import, ERC, DRC, 3D availability or manufacturing acceptance"
+}

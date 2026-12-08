@@ -1,0 +1,25 @@
+{
+  "code": "C95204",
+  "mpn": "RT0603BRD0710KL",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "YAGEO"
+  },
+  "properties": {
+    "Package": "0603",
+    "Power(Watts)": "100mW",
+    "Resistance": "10kΩ",
+    "Voltage Rating": "75V",
+    "Type": "Thin Film Resistor",
+    "Temperature Coefficient": "±25ppm/℃",
+    "Tolerance": "±0.1%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "description": "100mW 10kΩ 75V Thin Film Resistor ±25ppm/℃ ±0.1% 0603 Chip Resistor - Surface Mount RoHS",
+  "url": "https://www.lcsc.com/product-detail/C95204.html",
+  "parsedAt": "2026-11-20T03:40:44.701052+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C95204.html",
+  "archiveSha256": "a6f87cb3ee8c859935d9b9d9d8409ae991f6a494221347042627d960bae07996",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

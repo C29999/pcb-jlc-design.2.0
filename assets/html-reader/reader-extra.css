@@ -1,0 +1,14 @@
+.doc-nav .stage-pending{display:block;padding:7px 10px;color:#8998aa;font-weight:600}
+.sidebar{background:#fff}.reader-side-head strong{overflow-wrap:anywhere}.reader-side-head span{flex-shrink:0;white-space:nowrap}.nav-search{padding-top:8px}
+#net-search{width:210px;flex-shrink:0;border:1px solid #d5dfe9;padding:5px 8px;border-radius:5px}
+.circuit text{font-family:'Microsoft YaHei','Segoe UI',sans-serif}.circuit [data-panel]>rect.module-frame{fill:none;stroke:#182b40;stroke-width:2}
+.circuit [data-net],.circuit [data-wire],.circuit [data-ref]{cursor:pointer}
+.circuit [data-wire].selected{stroke:#f07810!important;stroke-width:4!important;filter:drop-shadow(0 0 2px #f9b44b)}
+.circuit text[data-net].selected{fill:#b24a00!important;font-weight:bold;paint-order:stroke;stroke:#fff0c4;stroke-width:4px}
+.circuit circle[data-net].selected{stroke:#e96b05!important;fill:#ffe5a1!important;stroke-width:3}
+.circuit g.component.selected>.symbol,.circuit g.component.selected>.chip{stroke:#e96b05!important;fill:#fff5d9!important}
+.circuit text[data-package-code]{fill:#b51f2d!important;cursor:pointer}.circuit text[data-package-code]:focus{outline:2px solid #b51f2d;outline-offset:4px}
+#copy-feedback{position:fixed;z-index:1001;right:16px;bottom:38px;max-width:calc(100vw - 32px);background:white;border:2px solid #2672d9;border-radius:8px;padding:12px;color:#23364b;box-shadow:0 4px 20px #23364b33}
+#copy-manual{display:block;min-width:240px;max-width:80vw;min-height:80px;margin-top:8px;user-select:text}
+.locations button small{display:block;color:#718094}.comparison button{padding:2px 7px}.reader-identity h1{overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+@media print{#copy-feedback{display:none!important}.circuit [data-wire].selected{stroke:#286756!important;stroke-width:2!important}.circuit [data-net].selected{filter:none!important}}

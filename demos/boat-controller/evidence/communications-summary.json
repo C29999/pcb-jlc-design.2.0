@@ -1,0 +1,601 @@
+{
+  "time_asia_shanghai": "2026-12-04T11:06:08.832605+08:00",
+  "source_tel": "design/无人船_整板_RevF.tel",
+  "tel_sha256": "7cd3e85a20fd73fb7400c064f0db72b8ba1c6a90042c3ec239cb1760b25d6f0b",
+  "board_sha256": "0bead19b15b5bf12e242d20be5b51e138c8dccad2481a4bb8b2ff6cabd28214a",
+  "script_sha256": "ebbfc8d114a69a7d8091a3414fa3dcaa973dc328112c905e07297a9335d77ad6",
+  "connectivity_assertions": {
+    "passed": 141,
+    "failed": 0
+  },
+  "simulation_execution": "passed",
+  "analytical_crosschecks": "passed",
+  "electrical_readiness": "UNDETERMINED: real module internals, supply and switch behavior not verified",
+  "reset_condition_summary": {
+    "dc_low_condition_passed": 12,
+    "dc_low_condition_failed": 11,
+    "transient_en_cycle_passed": 2,
+    "transient_en_cycle_failed": 1
+  },
+  "model_scope": "Passive-network electrical sensitivity only; no MCU/ROM/packet/firmware execution",
+  "assumptions": [
+    "C5 P4 GPIO54 is high impedance during stable SERVICE; not verified on hardware",
+    "Additional module pullups none/4.7k/2.2k and 1uF capacitor are scenarios, not measured BOM",
+    "Resistor +/-5% corners are stress assumptions, not component tolerance specifications",
+    "Ideal 3.3V rail, idealized button, no bounce or switch transition model",
+    "RS485 terminations/bias are scenarios; receiver loading, cable, noise and leakage omitted"
+  ],
+  "runs": {
+    "c5-reset-dc": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.072,
+      "deck_sha256": "0ad1f5ac338339feb623cc1321fc74e1d3517983311d26dee91ece8e3b806838",
+      "measurements": {},
+      "errors": [],
+      "log": "c5-reset-dc.log",
+      "waveform": "c5-reset-dc.dat"
+    },
+    "c5-reset-transient": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.098,
+      "deck_sha256": "e7c85342b83a759ae7cbbff6c75928499e92ada4d40e5a0468c130b13ac6c304",
+      "measurements": {
+        "low0": 0.300059,
+        "low1": 0.786235,
+        "low2": 1.1772
+      },
+      "errors": [],
+      "log": "c5-reset-transient.log",
+      "waveform": "c5-reset-transient.dat"
+    },
+    "rs485-idle": {
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_s": 0.057,
+      "deck_sha256": "ef6be7f90509e9cb93a7a1d7dc7e14fce8237a8dc31a4794e6edf71ea37732c8",
+      "measurements": {},
+      "errors": [],
+      "log": "rs485-idle.log",
+      "waveform": "rs485-idle.dat"
+    }
+  },
+  "reset_dc_cases": [
+    {
+      "index": 0,
+      "assumed_extra_pullup_nominal_ohm": null,
+      "assumed_tolerance_signs": [
+        0,
+        0,
+        0
+      ],
+      "external_pullup_ohm": 10000.0,
+      "reset_series_ohm": 1000.0,
+      "assumed_extra_pullup_ohm": null,
+      "analytic_v": 0.3,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.5249999999999999,
+      "ngspice_v": 0.3,
+      "error_v": 0.0
+    },
+    {
+      "index": 1,
+      "assumed_extra_pullup_nominal_ohm": null,
+      "assumed_tolerance_signs": [
+        -1,
+        -1,
+        0
+      ],
+      "external_pullup_ohm": 9500.0,
+      "reset_series_ohm": 950.0,
+      "assumed_extra_pullup_ohm": null,
+      "analytic_v": 0.3,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.5249999999999999,
+      "ngspice_v": 0.3,
+      "error_v": 0.0
+    },
+    {
+      "index": 2,
+      "assumed_extra_pullup_nominal_ohm": null,
+      "assumed_tolerance_signs": [
+        -1,
+        1,
+        0
+      ],
+      "external_pullup_ohm": 9500.0,
+      "reset_series_ohm": 1050.0,
+      "assumed_extra_pullup_ohm": null,
+      "analytic_v": 0.328436018957346,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.496563981042654,
+      "ngspice_v": 0.3284360189573,
+      "error_v": 4.596323321948148e-14
+    },
+    {
+      "index": 3,
+      "assumed_extra_pullup_nominal_ohm": null,
+      "assumed_tolerance_signs": [
+        1,
+        -1,
+        0
+      ],
+      "external_pullup_ohm": 10500.0,
+      "reset_series_ohm": 950.0,
+      "assumed_extra_pullup_ohm": null,
+      "analytic_v": 0.27379912663755457,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.5512008733624454,
+      "ngspice_v": 0.2737991266376,
+      "error_v": 4.54081217071689e-14
+    },
+    {
+      "index": 4,
+      "assumed_extra_pullup_nominal_ohm": null,
+      "assumed_tolerance_signs": [
+        1,
+        1,
+        0
+      ],
+      "external_pullup_ohm": 10500.0,
+      "reset_series_ohm": 1050.0,
+      "assumed_extra_pullup_ohm": null,
+      "analytic_v": 0.3,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.5249999999999999,
+      "ngspice_v": 0.3,
+      "error_v": 0.0
+    },
+    {
+      "index": 5,
+      "assumed_extra_pullup_nominal_ohm": 4700,
+      "assumed_tolerance_signs": [
+        0,
+        0,
+        0
+      ],
+      "external_pullup_ohm": 10000.0,
+      "reset_series_ohm": 1000.0,
+      "assumed_extra_pullup_ohm": 4700.0,
+      "analytic_v": 0.7862236628849271,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.03877633711507289,
+      "ngspice_v": 0.7862236628849,
+      "error_v": 2.708944180085382e-14
+    },
+    {
+      "index": 6,
+      "assumed_extra_pullup_nominal_ohm": 4700,
+      "assumed_tolerance_signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "external_pullup_ohm": 9500.0,
+      "reset_series_ohm": 950.0,
+      "assumed_extra_pullup_ohm": 4465.0,
+      "analytic_v": 0.7862236628849272,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.03877633711507278,
+      "ngspice_v": 0.7862236628849,
+      "error_v": 2.7200464103316335e-14
+    },
+    {
+      "index": 7,
+      "assumed_extra_pullup_nominal_ohm": 4700,
+      "assumed_tolerance_signs": [
+        -1,
+        -1,
+        1
+      ],
+      "external_pullup_ohm": 9500.0,
+      "reset_series_ohm": 950.0,
+      "assumed_extra_pullup_ohm": 4935.0,
+      "analytic_v": 0.7468135141490945,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.07818648585090548,
+      "ngspice_v": 0.7468135141491,
+      "error_v": 5.551115123125783e-15
+    },
+    {
+      "index": 8,
+      "assumed_extra_pullup_nominal_ohm": 4700,
+      "assumed_tolerance_signs": [
+        -1,
+        1,
+        -1
+      ],
+      "external_pullup_ohm": 9500.0,
+      "reset_series_ohm": 1050.0,
+      "assumed_extra_pullup_ohm": 4465.0,
+      "analytic_v": 0.8477240575850878,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": false,
+      "margin_v": -0.022724057585087887,
+      "ngspice_v": 0.8477240575851,
+      "error_v": 1.2212453270876722e-14
+    },
+    {
+      "index": 9,
+      "assumed_extra_pullup_nominal_ohm": 4700,
+      "assumed_tolerance_signs": [
+        -1,
+        1,
+        1
+      ],
+      "external_pullup_ohm": 9500.0,
+      "reset_series_ohm": 1050.0,
+      "assumed_extra_pullup_ohm": 4935.0,
+      "analytic_v": 0.8062198527545061,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.018780147245493817,
+      "ngspice_v": 0.8062198527545,
+      "error_v": 6.106226635438361e-15
+    },
+    {
+      "index": 10,
+      "assumed_extra_pullup_nominal_ohm": 4700,
+      "assumed_tolerance_signs": [
+        1,
+        -1,
+        -1
+      ],
+      "external_pullup_ohm": 10500.0,
+      "reset_series_ohm": 950.0,
+      "assumed_extra_pullup_ohm": 4465.0,
+      "analytic_v": 0.7678535333903443,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.05714646660965561,
+      "ngspice_v": 0.7678535333903,
+      "error_v": 4.4297898682543746e-14
+    },
+    {
+      "index": 11,
+      "assumed_extra_pullup_nominal_ohm": 4700,
+      "assumed_tolerance_signs": [
+        1,
+        -1,
+        1
+      ],
+      "external_pullup_ohm": 10500.0,
+      "reset_series_ohm": 950.0,
+      "assumed_extra_pullup_ohm": 4935.0,
+      "analytic_v": 0.727860696517413,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.09713930348258693,
+      "ngspice_v": 0.7278606965174,
+      "error_v": 1.2989609388114332e-14
+    },
+    {
+      "index": 12,
+      "assumed_extra_pullup_nominal_ohm": 4700,
+      "assumed_tolerance_signs": [
+        1,
+        1,
+        -1
+      ],
+      "external_pullup_ohm": 10500.0,
+      "reset_series_ohm": 1050.0,
+      "assumed_extra_pullup_ohm": 4465.0,
+      "analytic_v": 0.8283905057451982,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": false,
+      "margin_v": -0.00339050574519828,
+      "ngspice_v": 0.8283905057452,
+      "error_v": 1.7763568394002505e-15
+    },
+    {
+      "index": 13,
+      "assumed_extra_pullup_nominal_ohm": 4700,
+      "assumed_tolerance_signs": [
+        1,
+        1,
+        1
+      ],
+      "external_pullup_ohm": 10500.0,
+      "reset_series_ohm": 1050.0,
+      "assumed_extra_pullup_ohm": 4935.0,
+      "analytic_v": 0.7862236628849271,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": true,
+      "margin_v": 0.03877633711507289,
+      "ngspice_v": 0.7862236628849,
+      "error_v": 2.708944180085382e-14
+    },
+    {
+      "index": 14,
+      "assumed_extra_pullup_nominal_ohm": 2200,
+      "assumed_tolerance_signs": [
+        0,
+        0,
+        0
+      ],
+      "external_pullup_ohm": 10000.0,
+      "reset_series_ohm": 1000.0,
+      "assumed_extra_pullup_ohm": 2200.0,
+      "analytic_v": 1.1771929824561405,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": false,
+      "margin_v": -0.3521929824561405,
+      "ngspice_v": 1.177192982456,
+      "error_v": 1.4055423491754482e-13
+    },
+    {
+      "index": 15,
+      "assumed_extra_pullup_nominal_ohm": 2200,
+      "assumed_tolerance_signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "external_pullup_ohm": 9500.0,
+      "reset_series_ohm": 950.0,
+      "assumed_extra_pullup_ohm": 2090.0,
+      "analytic_v": 1.1771929824561405,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": false,
+      "margin_v": -0.3521929824561405,
+      "ngspice_v": 1.177192982456,
+      "error_v": 1.4055423491754482e-13
+    },
+    {
+      "index": 16,
+      "assumed_extra_pullup_nominal_ohm": 2200,
+      "assumed_tolerance_signs": [
+        -1,
+        -1,
+        1
+      ],
+      "external_pullup_ohm": 9500.0,
+      "reset_series_ohm": 950.0,
+      "assumed_extra_pullup_ohm": 2310.0,
+      "analytic_v": 1.1163849899742193,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": false,
+      "margin_v": -0.29138498997421935,
+      "ngspice_v": 1.116384989974,
+      "error_v": 2.1938006966593093e-13
+    },
+    {
+      "index": 17,
+      "assumed_extra_pullup_nominal_ohm": 2200,
+      "assumed_tolerance_signs": [
+        -1,
+        1,
+        -1
+      ],
+      "external_pullup_ohm": 9500.0,
+      "reset_series_ohm": 1050.0,
+      "assumed_extra_pullup_ohm": 2090.0,
+      "analytic_v": 1.254019578760012,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": false,
+      "margin_v": -0.42901957876001195,
+      "ngspice_v": 1.25401957876,
+      "error_v": 1.199040866595169e-14
+    },
+    {
+      "index": 18,
+      "assumed_extra_pullup_nominal_ohm": 2200,
+      "assumed_tolerance_signs": [
+        -1,
+        1,
+        1
+      ],
+      "external_pullup_ohm": 9500.0,
+      "reset_series_ohm": 1050.0,
+      "assumed_extra_pullup_ohm": 2310.0,
+      "analytic_v": 1.191470498318557,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": false,
+      "margin_v": -0.36647049831855694,
+      "ngspice_v": 1.191470498319,
+      "error_v": 4.432010314303625e-13
+    },
+    {
+      "index": 19,
+      "assumed_extra_pullup_nominal_ohm": 2200,
+      "assumed_tolerance_signs": [
+        1,
+        -1,
+        -1
+      ],
+      "external_pullup_ohm": 10500.0,
+      "reset_series_ohm": 950.0,
+      "assumed_extra_pullup_ohm": 2090.0,
+      "analytic_v": 1.164107593163351,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": false,
+      "margin_v": -0.33910759316335115,
+      "ngspice_v": 1.164107593163,
+      "error_v": 3.510525203864745e-13
+    },
+    {
+      "index": 20,
+      "assumed_extra_pullup_nominal_ohm": 2200,
+      "assumed_tolerance_signs": [
+        1,
+        -1,
+        1
+      ],
+      "external_pullup_ohm": 10500.0,
+      "reset_series_ohm": 950.0,
+      "assumed_extra_pullup_ohm": 2310.0,
+      "analytic_v": 1.1025367541078122,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": false,
+      "margin_v": -0.2775367541078122,
+      "ngspice_v": 1.102536754108,
+      "error_v": 1.8784973576657649e-13
+    },
+    {
+      "index": 21,
+      "assumed_extra_pullup_nominal_ohm": 2200,
+      "assumed_tolerance_signs": [
+        1,
+        1,
+        -1
+      ],
+      "external_pullup_ohm": 10500.0,
+      "reset_series_ohm": 1050.0,
+      "assumed_extra_pullup_ohm": 2090.0,
+      "analytic_v": 1.2405792773962379,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": false,
+      "margin_v": -0.4155792773962379,
+      "ngspice_v": 1.240579277396,
+      "error_v": 2.3780977187470853e-13
+    },
+    {
+      "index": 22,
+      "assumed_extra_pullup_nominal_ohm": 2200,
+      "assumed_tolerance_signs": [
+        1,
+        1,
+        1
+      ],
+      "external_pullup_ohm": 10500.0,
+      "reset_series_ohm": 1050.0,
+      "assumed_extra_pullup_ohm": 2310.0,
+      "analytic_v": 1.1771929824561405,
+      "reset_low_max_v": 0.825,
+      "reset_low_condition": false,
+      "margin_v": -0.3521929824561405,
+      "ngspice_v": 1.177192982456,
+      "error_v": 1.4055423491754482e-13
+    }
+  ],
+  "reset_transient_cases": [
+    {
+      "assumed_extra_pullup_ohm": null,
+      "assumed_capacitance_f": 1e-06,
+      "button_on_s": 0.01,
+      "button_off_s": 0.02,
+      "low_threshold_crossing_s": 0.011584533965771084,
+      "high_threshold_crossing_s": 0.03290966651224559,
+      "valid_low_end_s": 0.021923545269122775,
+      "continuous_valid_low_s": 0.010339011303351691,
+      "required_valid_low_s": 5e-05,
+      "reset_cycle_valid_in_model": true,
+      "reset_cycle_scope": "EN passive voltage/duration only; no straps, GPIO54 driver, switch bounce or ROM",
+      "delay_to_low_s": 0.0015845339657710837,
+      "delay_to_high_s": 0.01290966651224559,
+      "analytic_delay_to_low_s": 0.0015845358508928629,
+      "analytic_delay_to_high_s": 0.012909665687145402,
+      "low_before_release_v": 0.300059
+    },
+    {
+      "assumed_extra_pullup_ohm": 4700,
+      "assumed_capacitance_f": 1e-06,
+      "button_on_s": 0.01,
+      "button_off_s": 0.02,
+      "low_threshold_crossing_s": 0.013177924392352661,
+      "high_threshold_crossing_s": 0.023562261200934256,
+      "valid_low_end_s": 0.020049692249874594,
+      "continuous_valid_low_s": 0.006871767857521933,
+      "required_valid_low_s": 5e-05,
+      "reset_cycle_valid_in_model": true,
+      "reset_cycle_scope": "EN passive voltage/duration only; no straps, GPIO54 driver, switch bounce or ROM",
+      "delay_to_low_s": 0.003177924392352661,
+      "delay_to_high_s": 0.003562261200934256,
+      "analytic_delay_to_low_s": 0.003177958006881064,
+      "analytic_delay_to_high_s": 0.0035622600006857915,
+      "low_before_release_v": 0.786235
+    },
+    {
+      "assumed_extra_pullup_ohm": 2200,
+      "assumed_capacitance_f": 1e-06,
+      "button_on_s": 0.01,
+      "button_off_s": 0.02,
+      "low_threshold_crossing_s": null,
+      "high_threshold_crossing_s": 0.021704295947617143,
+      "valid_low_end_s": null,
+      "continuous_valid_low_s": 0.0,
+      "required_valid_low_s": 5e-05,
+      "reset_cycle_valid_in_model": false,
+      "reset_cycle_scope": "EN passive voltage/duration only; no straps, GPIO54 driver, switch bounce or ROM",
+      "delay_to_low_s": null,
+      "delay_to_high_s": 0.0017042959476171425,
+      "analytic_delay_to_low_s": null,
+      "analytic_delay_to_high_s": 0.001704292079406078,
+      "low_before_release_v": 1.1772
+    }
+  ],
+  "rs485_idle_cases": [
+    {
+      "index": 0,
+      "assumed_total_termination_ohm": 120,
+      "assumed_bias_each_ohm": null,
+      "analytic_differential_v": 0,
+      "notes": "Bias resistors are hypothetical, not fitted; 1G common-mode anchors only prevent floating nodes",
+      "ngspice_differential_v": 0.0,
+      "above_200mv": false,
+      "error_v": 0.0
+    },
+    {
+      "index": 1,
+      "assumed_total_termination_ohm": 120,
+      "assumed_bias_each_ohm": 10000,
+      "analytic_differential_v": 0.019681908548707754,
+      "notes": "Bias resistors are hypothetical, not fitted; 1G common-mode anchors only prevent floating nodes",
+      "ngspice_differential_v": 0.019681907373999996,
+      "above_200mv": false,
+      "error_v": 1.1747077581503174e-09
+    },
+    {
+      "index": 2,
+      "assumed_total_termination_ohm": 120,
+      "assumed_bias_each_ohm": 680,
+      "analytic_differential_v": 0.26756756756756755,
+      "notes": "Bias resistors are hypothetical, not fitted; 1G common-mode anchors only prevent floating nodes",
+      "ngspice_differential_v": 0.267567552816,
+      "above_200mv": true,
+      "error_v": 1.4751567578574765e-08
+    },
+    {
+      "index": 3,
+      "assumed_total_termination_ohm": 60,
+      "assumed_bias_each_ohm": null,
+      "analytic_differential_v": 0,
+      "notes": "Bias resistors are hypothetical, not fitted; 1G common-mode anchors only prevent floating nodes",
+      "ngspice_differential_v": 0.0,
+      "above_200mv": false,
+      "error_v": 0.0
+    },
+    {
+      "index": 4,
+      "assumed_total_termination_ohm": 60,
+      "assumed_bias_each_ohm": 10000,
+      "analytic_differential_v": 0.009870388833499501,
+      "notes": "Bias resistors are hypothetical, not fitted; 1G common-mode anchors only prevent floating nodes",
+      "ngspice_differential_v": 0.009870388538000041,
+      "above_200mv": false,
+      "error_v": 2.9549945997076055e-10
+    },
+    {
+      "index": 5,
+      "assumed_total_termination_ohm": 60,
+      "assumed_bias_each_ohm": 680,
+      "analytic_differential_v": 0.13943661971830987,
+      "notes": "Bias resistors are hypothetical, not fitted; 1G common-mode anchors only prevent floating nodes",
+      "ngspice_differential_v": 0.13943661571200017,
+      "above_200mv": false,
+      "error_v": 4.006309700654853e-09
+    }
+  ],
+  "hardware_rom_sync": "NOT_TESTED",
+  "hardware_flash_write_verify": "NOT_TESTED",
+  "hardware_packet_communication": "NOT_TESTED"
+}

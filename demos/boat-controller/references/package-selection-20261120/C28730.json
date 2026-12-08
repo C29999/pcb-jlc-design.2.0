@@ -1,0 +1,30 @@
+{
+  "code": "C28730",
+  "mpn": "STM32F407VET6",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "ST"
+  },
+  "properties": {
+    "Package": "LQFP-100(14x14)",
+    "DAC (Bit)": "12bit",
+    "ADC (Bit)": "12bit",
+    "Number of I/O": "82",
+    "Operating Temperature": "-40℃~+85℃",
+    "Voltage - Supply": "1.8V~3.6V",
+    "Program Memory Type": "FLASH",
+    "EEPROM": "-",
+    "Program Storage Size": "512KB",
+    "CPU Core": "ARM Cortex-M4",
+    "Core Size": "32 Bit",
+    "CPU Maximum Speed": "168MHz",
+    "Oscillator Type": "Built-in"
+  },
+  "description": "ARM Cortex-M4 32 Bit 168MHz LQFP-100(14x14) Microcontrollers RoHS",
+  "url": "https://www.lcsc.com/product-detail/C28730.html",
+  "parsedAt": "2026-11-20T03:37:32.789018+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C28730.html",
+  "archiveSha256": "cd76ffef25ed01121f9d36f2178368d7cec6a13f4a3fbe81316eddad216b74cc",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

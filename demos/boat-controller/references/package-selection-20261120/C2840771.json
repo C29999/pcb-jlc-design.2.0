@@ -1,0 +1,30 @@
+{
+  "code": "C2840771",
+  "mpn": "SCT2650STER",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "SCT"
+  },
+  "properties": {
+    "Package": "ESOP-8",
+    "Operating Temperature": "-40℃~+150℃",
+    "Frequency - Switching": "100kHz~1.2MHz",
+    "Function": "Step-down type",
+    "Number of Outputs": "1",
+    "Features": "Cycle-by-cycle current limiting;Frequency synchronization;Light load efficient mode;External compensation;Overcurrent Protection",
+    "Topology": "Buck",
+    "Output Type": "Adjustable",
+    "Operating Voltage": "4.5V~60V",
+    "Switch tube (built-in/external)": "Built-in",
+    "Output Voltage": "800mV~57V",
+    "Output Current": "5A",
+    "Quiescent Current": "175uA"
+  },
+  "description": "100kHz~1.2MHz Step-down type Adjustable 800mV~57V 5A ESOP-8 Voltage Regulators - DC DC Switching Regulators RoHS",
+  "url": "https://www.lcsc.com/product-detail/C2840771.html",
+  "parsedAt": "2026-11-20T03:37:38.651034+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C2840771.html",
+  "archiveSha256": "5e8b5e024f89b36bf519c74c1f0b50c81a459cd8fd1193308ed6d23ff0bcab82",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

@@ -1,0 +1,193 @@
+{
+  "method": "Delivered inline SVG/data consistency, conservative navigation bounds and jsdom interactions; browser text/geometry QA reported separately; no EDA footprint binding or electrical validation",
+  "physicalRefs": 236,
+  "inlineLabels": 224,
+  "pendingLabels": 41,
+  "excludedTestPads": 12,
+  "withLcscCode": 183,
+  "uniqueLcscCodes": 40,
+  "passed": 45,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Clipboard source: C copies the registry code when visible text or attributes change later",
+      "passed": true
+    },
+    {
+      "name": "Clipboard source: missing API falls back to the pure value and returns focus",
+      "passed": true
+    },
+    {
+      "name": "Clipboard source: rejected API falls back to the pure value and returns focus",
+      "passed": true
+    },
+    {
+      "name": "Clipboard source: throwing API falls back to the pure value and returns focus",
+      "passed": true
+    },
+    {
+      "name": "Clipboard source: legacy false exposes the exact value for manual copying",
+      "passed": true
+    },
+    {
+      "name": "Clipboard source: legacy throw exposes the exact value for manual copying",
+      "passed": true
+    },
+    {
+      "name": "Clipboard source: forged, absent, invalid and pending codes never copy",
+      "passed": true
+    },
+    {
+      "name": "Clipboard source: only unmodified non-repeating C on the focused label copies",
+      "passed": true
+    },
+    {
+      "name": "Clipboard source: supplier selection avoids starting drawing gestures and network clicks still bubble",
+      "passed": true
+    },
+    {
+      "name": "Clipboard source: stale modern rejection cannot overwrite the newer copy through fallback",
+      "passed": true
+    },
+    {
+      "name": "RevF expected selection and assembly coverage",
+      "passed": true
+    },
+    {
+      "name": "无人船_整板 single supplier code on every purchased part; excludes test pads and virtual ports",
+      "passed": true
+    },
+    {
+      "name": "无人船_整板 red inline labels remain part of exportable drawing",
+      "passed": true
+    },
+    {
+      "name": "无人船_整板 inline navigation bounds remain inside component panels without label overlap",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4 single supplier code on every purchased part; excludes test pads and virtual ports",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4 red inline labels remain part of exportable drawing",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4 inline navigation bounds remain inside component panels without label overlap",
+      "passed": true
+    },
+    {
+      "name": "F4 standalone and full annotations carry identical selection data",
+      "passed": true
+    },
+    {
+      "name": "DCDC电源原理图.html focused views keep codes within corresponding circuit SVGs",
+      "passed": true
+    },
+    {
+      "name": "DCDC电源原理图.html delivers canonical copy data and shared helper inside its body",
+      "passed": true
+    },
+    {
+      "name": "DCDC电源原理图.html every focused circuit supports selecting and copying its registry code with C",
+      "passed": true
+    },
+    {
+      "name": "DCDC电源原理图.html every focused circuit supports selecting and copying its pure network name with C",
+      "passed": true
+    },
+    {
+      "name": "电池电压采样原理图.html focused views keep codes within corresponding circuit SVGs",
+      "passed": true
+    },
+    {
+      "name": "电池电压采样原理图.html delivers canonical copy data and shared helper inside its body",
+      "passed": true
+    },
+    {
+      "name": "电池电压采样原理图.html every focused circuit supports selecting and copying its registry code with C",
+      "passed": true
+    },
+    {
+      "name": "电池电压采样原理图.html every focused circuit supports selecting and copying its pure network name with C",
+      "passed": true
+    },
+    {
+      "name": "原理图设计.html all purchased parts locate their inline code at readable 75%",
+      "passed": true
+    },
+    {
+      "name": "原理图设计.html current module button locates its component code",
+      "passed": true
+    },
+    {
+      "name": "原理图设计.html mouse selection focuses the supplier code without copying or panning",
+      "passed": true
+    },
+    {
+      "name": "原理图设计.html C copies the canonical supplier value",
+      "passed": true
+    },
+    {
+      "name": "原理图设计.html navigation preserves delivered SVG and source pin data",
+      "passed": true
+    },
+    {
+      "name": "原理图设计.html left-click selects and highlights without copying the network",
+      "passed": true
+    },
+    {
+      "name": "原理图设计.html C copies the pure network name",
+      "passed": true
+    },
+    {
+      "name": "原理图设计.html double-click retains endpoint tracing without copying",
+      "passed": true
+    },
+    {
+      "name": "原理图设计.html BOM download keeps Unicode BOM and real CRLF",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4_原理图.html provides a complete module sidebar and a link to the whole board",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4_原理图.html all purchased parts locate their inline code at readable 75%",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4_原理图.html current module button locates its component code",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4_原理图.html mouse selection focuses the supplier code without copying or panning",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4_原理图.html C copies the canonical supplier value",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4_原理图.html navigation preserves delivered SVG and source pin data",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4_原理图.html left-click selects and highlights without copying the network",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4_原理图.html C copies the pure network name",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4_原理图.html double-click retains endpoint tracing without copying",
+      "passed": true
+    },
+    {
+      "name": "无人船_STM32F4_原理图.html BOM download keeps Unicode BOM and real CRLF",
+      "passed": true
+    }
+  ]
+}

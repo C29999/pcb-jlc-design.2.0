@@ -1,0 +1,31 @@
+{
+  "code": "C46640955",
+  "mpn": "SMD0603-010-15",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "R+O"
+  },
+  "properties": {
+    "Package": "0603",
+    "Operating Temperature": "-",
+    "Voltage - Max": "15V",
+    "Hold Current": "100mA",
+    "Current - Max": "40A",
+    "Power Dissipation": "500mW",
+    "Trip Current": "300mA",
+    "Pitch": "-",
+    "Height": "-",
+    "Length": "1.6mm",
+    "Width": "0.8mm",
+    "Resistance @ 25℃": "900mΩ",
+    "Time to Trip(Max)": "600ms",
+    "Resistance - Post Trip (R1) (Max)": "8Ω"
+  },
+  "description": "Polymeric PTC Resettable Fuse 15V 100mA Surface Mount 0603",
+  "url": "https://www.lcsc.com/product-detail/C46640955.html",
+  "parsedAt": "2026-11-23T07:00:53.879018+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261123/C46640955.html",
+  "archiveSha256": "ab37e7115592216f2c85b03f8ecf38cfff551499046468fc9285f5927132ec2c",
+  "publicDemoScope": "Historical identity/parameter record only; original snapshot not redistributed or reverified."
+}

@@ -1,0 +1,22 @@
+{
+  "code": "C1653",
+  "mpn": "CL10C220JB8NNNC",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "Samsung Electro-Mechanics"
+  },
+  "properties": {
+    "Package": "0603",
+    "Capacitance": "22pF",
+    "Temperature Coefficient": "C0G",
+    "Tolerance": "±5%",
+    "Voltage Rating": "50V"
+  },
+  "description": "22pF ±5% 50V Ceramic Capacitor C0G 0603",
+  "url": "https://www.lcsc.com/product-detail/C1653.html",
+  "parsedAt": "2026-11-20T03:48:38.522250+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C1653.html",
+  "archiveSha256": "3d9d30712ddcabf62868d7835303082d06f49b0f9e686842c566a5b2a04ff88d",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

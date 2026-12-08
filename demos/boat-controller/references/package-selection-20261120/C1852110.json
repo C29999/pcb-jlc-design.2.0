@@ -1,0 +1,28 @@
+{
+  "code": "C1852110",
+  "mpn": "TLV809EA29DBZR",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "TI"
+  },
+  "properties": {
+    "Package": "SOT-23-3",
+    "Reset Timeout": "130ms",
+    "output type": "Push-pull",
+    "Operating Temperature": "-40℃~+125℃",
+    "Function": "Manual reset input",
+    "Reset Active Level": "Active Low",
+    "standby current": "250nA",
+    "Voltage - Supply": "1.7V~6V",
+    "ChipType": "Simple Reset/Power-On Reset",
+    "Threshold Voltage": "2.93V",
+    "Number of Voltages Monitored": "1"
+  },
+  "description": "130ms Manual reset input Active Low 1.7V~6V 1 SOT-23-3 Supervisors RoHS",
+  "url": "https://www.lcsc.com/product-detail/C1852110.html",
+  "parsedAt": "2026-11-20T03:45:30.440895+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C1852110.html",
+  "archiveSha256": "a7cc1c21972fd4ceacf24c9238f09184a35c5e2eda6b757cf9ae0b15ed31b8f2",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

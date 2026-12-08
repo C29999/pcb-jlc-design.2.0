@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电池电压采样原理图 · Rev F</title>
+<style>
+.panel{fill:#fff;stroke:#bdcbd7;stroke-width:2}.chip{fill:#f2f7fd;stroke:#2c536f;stroke-width:2.2}.connector{fill:#f6fafc;stroke:#2c536f;stroke-width:2}.port{fill:#fff8ed;stroke:#a87932;stroke-width:2;stroke-dasharray:7 4}.wire,.symbol{stroke:#286756;stroke-width:2;fill:none}.symbol{fill:#fff}.junction{fill:#286756}.heading{fill:#164e78;font-weight:700}.muted{fill:#586d7e}.ref{fill:#153a57;font-weight:700}.pin,.value{fill:#244b60}.net{fill:#176b78;cursor:pointer}.net.selected{fill:#a13617;paint-order:stroke;stroke:#ffdf72;stroke-width:8;stroke-linejoin:round}.wire.selected{stroke:#e27225;stroke-width:4}.net:focus{outline:none;paint-order:stroke;stroke:#ffd775;stroke-width:8}text{font-family:'Microsoft YaHei','Segoe UI',sans-serif;fill:#183448}.net,.pin,.value{font-family:Consolas,'Microsoft YaHei',monospace}.nc{fill:#9aa8b4}
+.package-labels text{fill:#b51f2d;font-family:"Microsoft YaHei","Segoe UI",sans-serif;font-size:14px;font-weight:600;pointer-events:none}.package-labels text[data-package-code]{pointer-events:auto;cursor:pointer;user-select:none}.package-labels text[data-package-code]:focus{outline:none;paint-order:stroke;stroke:#ffd775;stroke-width:5;stroke-linejoin:round}
+body{margin:0;background:#eef3f7;color:#183448;font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1680px;margin:auto;padding:24px 16px 54px} h1{font-size:clamp(24px,4vw,36px);margin:.2em 0}
+p{margin:6px 0;color:#455c6c} nav{display:flex;gap:8px 12px;flex-wrap:wrap;margin:18px 0 24px}
+a{color:#075b78} nav a{background:#fff;border:1px solid #bdcbd7;border-radius:6px;padding:6px 12px;text-decoration:none}
+a:hover{text-decoration:underline} section{margin-bottom:28px;scroll-margin-top:12px}
+.diagram{overflow:auto;border-radius:7px} svg{display:block;width:100%;min-width:1680px}
+.net{cursor:pointer} .detail{display:inline-block;margin:6px 2px}
+</style>
+</head><body><main><aside id="demo-context" style="margin:12px 0;padding:10px 16px;border-left:4px solid #b78b2d;background:#fff5d8;color:#263c47;font:13px/1.7 system-ui,sans-serif"><a href="../index.html">C29999 工程demo首页</a> · 此页为Rev F生成式设计（U902 TPS62132）；<a href="../native/README.md">后续嘉立创快照</a>已换用TPS563201，版本未合并。<a href="../evidence/README.md">验证范围</a> / <a href="../docs/source-register.html">未分发的原始资料</a></aside>
+<header><p>Rev F / 2026-11-18；P4C5补充及采样修正 2026-11-19；通信/下载复审 2026-11-20 · 电气评审稿</p><h1>电池电压采样原理图</h1>
+<p>2026-11-19第二次仿真复核：保留R301/R307各68.1k，V母线≈16.1282×VADC；采样行为/DC结果与静态校核一致。42V仅用于独立采样前端，不扩展整板额定输入；直接42V冷启动和真实快速掉电仍未验证。</p>
+<nav aria-label="电源图目录"><a href="#battery-sense">电池采样电路</a><a href="原理图设计.html?module=power-input-6s#schematic">电池输入与保护</a></nav></header>
+<section id="battery-sense" aria-label="电池采样电路"><div class="diagram"><svg viewBox="3640 1390 3520 550" role="img" aria-label="电池采样电路"><g data-panel="battery-sense" transform="translate(3600 1230)"><g id="battery-sense"><rect x="40" y="160" width="3520" height="550" rx="10" class="panel"></rect>
+<text x="62" y="198" font-size="27" class="heading">07  3S / 4S / 6S 电压采样 · 粗略 SOC</text>
+<text x="62" y="229" font-size="18" class="muted">单路电池、与 MCU 共地；采样前端按 42V 稳态校核，不扩展整板额定输入。电流不采样；串数/容量/曲线由配置选择。</text>
+</g>
+<g data-wired-module="battery-sense" transform="translate(40 160)">
+<rect x="1850" y="95" width="410" height="316" rx="4" class="chip"></rect>
+<text x="2055" y="124" font-size="22" class="ref" text-anchor="middle">U301</text>
+<text x="2055" y="152" font-size="20" class="heading" text-anchor="middle">TMUX1511PWR</text>
+<line x1="1824" y1="185" x2="1850" y2="185" class="wire" data-wire="BAT_SENSE_EN"></line>
+<text x="1860" y="190" font-size="17" class="pin">1 SEL1</text>
+<line x1="1824" y1="221" x2="1850" y2="221" class="wire" data-wire="BAT_DIV"></line>
+<text x="1860" y="226" font-size="17" class="pin">2 S1</text>
+<line x1="1824" y1="257" x2="1850" y2="257" class="wire" data-wire="BAT_SW"></line>
+<text x="1860" y="262" font-size="17" class="pin">3 D1</text>
+<line x1="1824" y1="293" x2="1850" y2="293" class="wire" data-wire="GND"></line>
+<text x="1860" y="298" font-size="17" class="pin">4 SEL2</text>
+<line x1="1824" y1="329" x2="1850" y2="329" class="wire" data-wire="GND"></line>
+<text x="1860" y="334" font-size="17" class="pin">5 S2</text>
+<line x1="1824" y1="365" x2="1850" y2="365" class="wire" data-wire="GND"></line>
+<text x="1860" y="370" font-size="17" class="pin">6 D2</text>
+<line x1="1824" y1="401" x2="1850" y2="401" class="wire" data-wire="GND"></line>
+<text x="1860" y="406" font-size="17" class="pin">7 GND</text>
+<line x1="2260" y1="185" x2="2286" y2="185" class="wire" data-wire="+3V3"></line>
+<text x="2250" y="190" font-size="17" class="pin" text-anchor="end">VDD 14</text>
+<line x1="2260" y1="221" x2="2286" y2="221" class="wire" data-wire="GND"></line>
+<text x="2250" y="226" font-size="17" class="pin" text-anchor="end">SEL4 13</text>
+<line x1="2260" y1="257" x2="2286" y2="257" class="wire" data-wire="GND"></line>
+<text x="2250" y="262" font-size="17" class="pin" text-anchor="end">S4 12</text>
+<line x1="2260" y1="293" x2="2286" y2="293" class="wire" data-wire="GND"></line>
+<text x="2250" y="298" font-size="17" class="pin" text-anchor="end">D4 11</text>
+<line x1="2260" y1="329" x2="2286" y2="329" class="wire" data-wire="GND"></line>
+<text x="2250" y="334" font-size="17" class="pin" text-anchor="end">SEL3 10</text>
+<line x1="2260" y1="365" x2="2286" y2="365" class="wire" data-wire="GND"></line>
+<text x="2250" y="370" font-size="17" class="pin" text-anchor="end">S3 9</text>
+<line x1="2260" y1="401" x2="2286" y2="401" class="wire" data-wire="GND"></line>
+<text x="2250" y="406" font-size="17" class="pin" text-anchor="end">D3 8</text>
+<line x1="252" y1="221" x2="322" y2="221" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<line x1="360" y1="221" x2="430" y2="221" class="wire" data-wire="BAT_DIV_HI"></line>
+<g transform="translate(341 221)"><rect x="-19" y="-7" width="38" height="14" class="symbol"></rect></g>
+<text x="341" y="203" font-size="16" class="value" text-anchor="middle">R301 · 68.1k / 0.1%</text>
+<line x1="550" y1="221" x2="620" y2="221" class="wire" data-wire="BAT_DIV_HI"></line>
+<line x1="658" y1="221" x2="728" y2="221" class="wire" data-wire="BAT_DIV"></line>
+<g transform="translate(639 221)"><rect x="-19" y="-7" width="38" height="14" class="symbol"></rect></g>
+<text x="639" y="203" font-size="16" class="value" text-anchor="middle">R307 · 68.1k / 0.1%</text>
+<line x1="252" y1="221" x2="52" y2="221" class="wire" data-wire="BAT_SENSE_PROTECTED"></line>
+<text x="52" y="212" font-size="17" class="net" data-net="BAT_SENSE_PROTECTED" data-area="07  3S / 4S / 6S 电压采样 · 粗略 SOC" tabindex="0" role="button" aria-label="网络 BAT_SENSE_PROTECTED，07  3S / 4S / 6S 电压采样 · 粗略 SOC" text-anchor="start">BAT_SENSE_PROTECTED</text>
+<line x1="430" y1="221" x2="550" y2="221" class="wire" data-wire="BAT_DIV_HI"></line>
+<text x="492" y="213" font-size="16" class="net" data-net="BAT_DIV_HI" data-area="07  3S / 4S / 6S 电压采样 · 粗略 SOC" tabindex="0" role="button" aria-label="网络 BAT_DIV_HI，07  3S / 4S / 6S 电压采样 · 粗略 SOC" text-anchor="middle">BAT_DIV_HI</text>
+<line x1="728" y1="221" x2="1824" y2="221" class="wire" data-wire="BAT_DIV"></line>
+<circle cx="780" cy="221" r="4" class="junction"></circle>
+<circle cx="972" cy="221" r="4" class="junction"></circle>
+<text x="1055" y="212" font-size="17" class="net" data-net="BAT_DIV" data-area="07  3S / 4S / 6S 电压采样 · 粗略 SOC" tabindex="0" role="button" aria-label="网络 BAT_DIV，07  3S / 4S / 6S 电压采样 · 粗略 SOC" text-anchor="end">BAT_DIV</text>
+<line x1="780" y1="221" x2="780" y2="311.5" class="wire" data-wire="BAT_DIV"></line>
+<line x1="780" y1="349.5" x2="780" y2="440" class="wire" data-wire="GND"></line>
+<g transform="translate(780 330.5) rotate(90)"><rect x="-19" y="-7" width="38" height="14" class="symbol"></rect></g>
+<text x="764" y="331.5" font-size="16" class="ref" text-anchor="end">R302</text>
+<text x="764" y="350.5" font-size="16" class="value" text-anchor="end">10k / 0.1%</text>
+<line x1="972" y1="221" x2="972" y2="324.5" class="wire" data-wire="BAT_DIV"></line>
+<line x1="972" y1="336.5" x2="972" y2="440" class="wire" data-wire="GND"></line>
+<g transform="translate(972 330.5) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"></line><line x1="6" y1="-13" x2="6" y2="13" class="wire"></line></g>
+<text x="956" y="331.5" font-size="16" class="ref" text-anchor="end">C301</text>
+<text x="956" y="350.5" font-size="16" class="value" text-anchor="end">100nF / 16V</text>
+<line x1="780" y1="440" x2="972" y2="440" class="wire" data-wire="GND"></line>
+<circle cx="895" cy="440" r="4" class="junction"></circle>
+<line x1="895" y1="440" x2="895" y2="450" class="wire"></line>
+<line x1="882" y1="450" x2="908" y2="450" class="wire"></line>
+<line x1="887" y1="456" x2="903" y2="456" class="wire"></line>
+<line x1="892" y1="462" x2="898" y2="462" class="wire"></line>
+<text x="908" y="463" font-size="15" class="net" data-net="GND" data-area="07  3S / 4S / 6S 电压采样 · 粗略 SOC" tabindex="0" role="button" aria-label="网络 GND，07  3S / 4S / 6S 电压采样 · 粗略 SOC" text-anchor="start">GND</text>
+<rect x="1110" y="245" width="330" height="186" rx="4" class="chip"></rect>
+<text x="1275" y="274" font-size="22" class="ref" text-anchor="middle">U303</text>
+<text x="1275" y="302" font-size="20" class="heading" text-anchor="middle">TLV809EA29DBZR</text>
+<line x1="1440" y1="335" x2="1466" y2="335" class="wire" data-wire="+3V3"></line>
+<text x="1430" y="340" font-size="17" class="pin" text-anchor="end">VDD 3</text>
+<line x1="1440" y1="378" x2="1466" y2="378" class="wire" data-wire="BAT_SENSE_EN"></line>
+<text x="1430" y="383" font-size="17" class="pin" text-anchor="end">/RESET 2</text>
+<line x1="1440" y1="421" x2="1466" y2="421" class="wire" data-wire="GND"></line>
+<text x="1430" y="426" font-size="17" class="pin" text-anchor="end">GND 1</text>
+<line x1="1520" y1="335" x2="1559" y2="335" class="wire" data-wire="+3V3"></line>
+<line x1="1571" y1="335" x2="1610" y2="335" class="wire" data-wire="GND"></line>
+<g transform="translate(1565 335)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"></line><line x1="6" y1="-13" x2="6" y2="13" class="wire"></line></g>
+<text x="1565" y="317" font-size="14" class="value" text-anchor="middle">C304 · 100nF / 16V</text>
+<line x1="1466" y1="335" x2="1520" y2="335" class="wire" data-wire="+3V3"></line>
+<text x="1485" y="326" font-size="15" class="net" data-net="+3V3" data-area="07  3S / 4S / 6S 电压采样 · 粗略 SOC" tabindex="0" role="button" aria-label="网络 +3V3，07  3S / 4S / 6S 电压采样 · 粗略 SOC" text-anchor="middle">+3V3</text>
+<line x1="1610" y1="335" x2="1610" y2="346" class="wire" data-wire="GND"></line>
+<line x1="1610" y1="346" x2="1610" y2="356" class="wire"></line>
+<line x1="1597" y1="356" x2="1623" y2="356" class="wire"></line>
+<line x1="1602" y1="362" x2="1618" y2="362" class="wire"></line>
+<line x1="1607" y1="368" x2="1613" y2="368" class="wire"></line>
+<line x1="1466" y1="421" x2="1500" y2="421" class="wire" data-wire="GND"></line>
+<line x1="1500" y1="421" x2="1500" y2="440" class="wire" data-wire="GND"></line>
+<line x1="1500" y1="440" x2="1500" y2="450" class="wire"></line>
+<line x1="1487" y1="450" x2="1513" y2="450" class="wire"></line>
+<line x1="1492" y1="456" x2="1508" y2="456" class="wire"></line>
+<line x1="1497" y1="462" x2="1503" y2="462" class="wire"></line>
+<line x1="1466" y1="378" x2="1670" y2="378" class="wire" data-wire="BAT_SENSE_EN"></line>
+<line x1="1670" y1="378" x2="1670" y2="185" class="wire" data-wire="BAT_SENSE_EN"></line>
+<line x1="1670" y1="185" x2="1824" y2="185" class="wire" data-wire="BAT_SENSE_EN"></line>
+<line x1="1670" y1="378" x2="1670" y2="397" class="wire" data-wire="BAT_SENSE_EN"></line>
+<line x1="1670" y1="421" x2="1670" y2="440" class="wire" data-wire="GND"></line>
+<g transform="translate(1670 409) rotate(90)"><rect x="-12" y="-7" width="24" height="14" class="symbol"></rect></g>
+<text x="1654" y="410" font-size="16" class="ref" text-anchor="end">R306</text>
+<text x="1654" y="429" font-size="16" class="value" text-anchor="end">100k</text>
+<circle cx="1670" cy="378" r="4" class="junction"></circle>
+<line x1="1670" y1="440" x2="1670" y2="450" class="wire"></line>
+<line x1="1657" y1="450" x2="1683" y2="450" class="wire"></line>
+<line x1="1662" y1="456" x2="1678" y2="456" class="wire"></line>
+<line x1="1667" y1="462" x2="1673" y2="462" class="wire"></line>
+<text x="1678" y="178" font-size="16" class="net" data-net="BAT_SENSE_EN" data-area="07  3S / 4S / 6S 电压采样 · 粗略 SOC" tabindex="0" role="button" aria-label="网络 BAT_SENSE_EN，07  3S / 4S / 6S 电压采样 · 粗略 SOC" text-anchor="start">BAT_SENSE_EN</text>
+<line x1="2286" y1="185" x2="2355" y2="185" class="wire" data-wire="+3V3"></line>
+<text x="2363" y="176" font-size="15" class="net" data-net="+3V3" data-area="07  3S / 4S / 6S 电压采样 · 粗略 SOC" tabindex="0" role="button" aria-label="网络 +3V3，07  3S / 4S / 6S 电压采样 · 粗略 SOC" text-anchor="start">+3V3</text>
+<line x1="2355" y1="185" x2="2355" y2="199" class="wire" data-wire="+3V3"></line>
+<line x1="2355" y1="211" x2="2355" y2="225" class="wire" data-wire="GND"></line>
+<g transform="translate(2355 205) rotate(90)"><line x1="-6" y1="-13" x2="-6" y2="13" class="wire"></line><line x1="6" y1="-13" x2="6" y2="13" class="wire"></line></g>
+<text x="2371" y="206" font-size="14" class="ref" text-anchor="start">C303</text>
+<text x="2371" y="225" font-size="14" class="value" text-anchor="start">100nF / 16V</text>
+<line x1="2355" y1="225" x2="2355" y2="235" class="wire"></line>
+<line x1="2342" y1="235" x2="2368" y2="235" class="wire"></line>
+<line x1="2347" y1="241" x2="2363" y2="241" class="wire"></line>
+<line x1="2352" y1="247" x2="2358" y2="247" class="wire"></line>
+<line x1="1780" y1="293" x2="1780" y2="401" class="wire" data-wire="GND"></line>
+<line x1="1780" y1="293" x2="1824" y2="293" class="wire" data-wire="GND"></line>
+<line x1="1780" y1="329" x2="1824" y2="329" class="wire" data-wire="GND"></line>
+<circle cx="1780" cy="329" r="4" class="junction"></circle>
+<line x1="1780" y1="365" x2="1824" y2="365" class="wire" data-wire="GND"></line>
+<circle cx="1780" cy="365" r="4" class="junction"></circle>
+<line x1="1780" y1="401" x2="1824" y2="401" class="wire" data-wire="GND"></line>
+<line x1="1780" y1="401" x2="1780" y2="425" class="wire" data-wire="GND"></line>
+<line x1="1780" y1="425" x2="1780" y2="435" class="wire"></line>
+<line x1="1767" y1="435" x2="1793" y2="435" class="wire"></line>
+<line x1="1772" y1="441" x2="1788" y2="441" class="wire"></line>
+<line x1="1777" y1="447" x2="1783" y2="447" class="wire"></line>
+<line x1="2320" y1="221" x2="2320" y2="401" class="wire" data-wire="GND"></line>
+<line x1="2320" y1="221" x2="2286" y2="221" class="wire" data-wire="GND"></line>
+<line x1="2320" y1="257" x2="2286" y2="257" class="wire" data-wire="GND"></line>
+<circle cx="2320" cy="257" r="4" class="junction"></circle>
+<line x1="2320" y1="293" x2="2286" y2="293" class="wire" data-wire="GND"></line>
+<circle cx="2320" cy="293" r="4" class="junction"></circle>
+<line x1="2320" y1="329" x2="2286" y2="329" class="wire" data-wire="GND"></line>
+<circle cx="2320" cy="329" r="4" class="junction"></circle>
+<line x1="2320" y1="365" x2="2286" y2="365" class="wire" data-wire="GND"></line>
+<circle cx="2320" cy="365" r="4" class="junction"></circle>
+<line x1="2320" y1="401" x2="2286" y2="401" class="wire" data-wire="GND"></line>
+<line x1="2320" y1="401" x2="2320" y2="425" class="wire" data-wire="GND"></line>
+<line x1="2320" y1="425" x2="2320" y2="435" class="wire"></line>
+<line x1="2307" y1="435" x2="2333" y2="435" class="wire"></line>
+<line x1="2312" y1="441" x2="2328" y2="441" class="wire"></line>
+<line x1="2317" y1="447" x2="2323" y2="447" class="wire"></line>
+<line x1="2500" y1="257" x2="2568.5" y2="257" class="wire" data-wire="BAT_SW"></line>
+<line x1="2606.5" y1="257" x2="2675" y2="257" class="wire" data-wire="BAT_ADC_LINK"></line>
+<g transform="translate(2587.5 257)"><rect x="-19" y="-7" width="38" height="14" class="symbol"></rect></g>
+<text x="2587.5" y="239" font-size="16" class="value" text-anchor="middle">R303 · 1k / 0.1%</text>
+<line x1="2780" y1="257" x2="2851" y2="257" class="wire" data-wire="BAT_ADC_LINK"></line>
+<line x1="2889" y1="257" x2="2960" y2="257" class="wire" data-wire="BAT_ADC"></line>
+<g transform="translate(2870 257)"><rect x="-19" y="-7" width="38" height="14" class="symbol"></rect></g>
+<text x="2870" y="239" font-size="16" class="value" text-anchor="middle">R304 · 0Ω</text>
+<line x1="1824" y1="257" x2="1740" y2="257" class="wire" data-wire="BAT_SW"></line>
+<line x1="1740" y1="257" x2="1740" y2="460" class="wire" data-wire="BAT_SW"></line>
+<line x1="1740" y1="460" x2="2420" y2="460" class="wire" data-wire="BAT_SW"></line>
+<line x1="2420" y1="460" x2="2420" y2="257" class="wire" data-wire="BAT_SW"></line>
+<line x1="2420" y1="257" x2="2500" y2="257" class="wire" data-wire="BAT_SW"></line>
+<text x="2428" y="248" font-size="16" class="net" data-net="BAT_SW" data-area="07  3S / 4S / 6S 电压采样 · 粗略 SOC" tabindex="0" role="button" aria-label="网络 BAT_SW，07  3S / 4S / 6S 电压采样 · 粗略 SOC" text-anchor="start">BAT_SW</text>
+<line x1="2675" y1="257" x2="2780" y2="257" class="wire" data-wire="BAT_ADC_LINK"></line>
+<text x="2728" y="248" font-size="16" class="net" data-net="BAT_ADC_LINK" data-area="07  3S / 4S / 6S 电压采样 · 粗略 SOC" tabindex="0" role="button" aria-label="网络 BAT_ADC_LINK，07  3S / 4S / 6S 电压采样 · 粗略 SOC" text-anchor="middle">BAT_ADC_LINK</text>
+<line x1="2960" y1="257" x2="3450" y2="257" class="wire" data-wire="BAT_ADC"></line>
+<circle cx="3090" cy="257" r="4" class="junction"></circle>
+<circle cx="3290" cy="257" r="4" class="junction"></circle>
+<text x="3450" y="248" font-size="17" class="net" data-net="BAT_ADC" data-area="07  3S / 4S / 6S 电压采样 · 粗略 SOC" tabindex="0" role="button" aria-label="网络 BAT_ADC，07  3S / 4S / 6S 电压采样 · 粗略 SOC" text-anchor="end">BAT_ADC</text>
+<line x1="3090" y1="257" x2="3090" y2="329.5" class="wire" data-wire="BAT_ADC"></line>
+<line x1="3090" y1="367.5" x2="3090" y2="440" class="wire" data-wire="GND"></line>
+<g transform="translate(3090 348.5) rotate(90)"><rect x="-19" y="-7" width="38" height="14" class="symbol"></rect></g>
+<text x="3106" y="349.5" font-size="16" class="ref" text-anchor="start">R305</text>
+<text x="3106" y="368.5" font-size="16" class="value" text-anchor="start">100k / 0.1%</text>
+<line x1="3090" y1="440" x2="3090" y2="450" class="wire"></line>
+<line x1="3077" y1="450" x2="3103" y2="450" class="wire"></line>
+<line x1="3082" y1="456" x2="3098" y2="456" class="wire"></line>
+<line x1="3087" y1="462" x2="3093" y2="462" class="wire"></line>
+<circle cx="3290" cy="188" r="6" class="symbol"></circle>
+<line x1="3290" y1="194" x2="3290" y2="206" class="wire" data-wire="BAT_ADC"></line>
+<text x="3279" y="193" font-size="16" class="ref" text-anchor="end">TP301</text>
+<line x1="3290" y1="206" x2="3290" y2="257" class="wire" data-wire="BAT_ADC"></line>
+<text x="34" y="497" font-size="17" class="muted">V保护后 ≈ 16.1282 × VADC；42 V → 约 2.604 V，开关断开时 BAT_DIV 约 2.873 V。PC0 / pin15；上电等待至少 500 ms。</text>
+<text x="34" y="525" font-size="17" class="muted">2026-11-19 修正：R301 / R307 各 68.1k。仅采样前端静态核算；整板输入额定、TVS 钳位和掉电反灌仍需验证。</text>
+<g class="package-labels" id="package-R301" data-package-ref="R301" data-package-status="商品已核对"><text x="341" y="182" text-anchor="middle" data-package-code="C861521" title="单击选中 C861521，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C861521，按 C 复制">C861521</text></g><g class="package-labels" id="package-R307" data-package-ref="R307" data-package-status="商品已核对"><text x="639" y="182" text-anchor="middle" data-package-code="C861521" title="单击选中 C861521，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C861521，按 C 复制">C861521</text></g><g class="package-labels" id="package-R302" data-package-ref="R302" data-package-status="商品已核对"><text x="764" y="310.5" text-anchor="end" data-package-code="C95204" title="单击选中 C95204，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C95204，按 C 复制">C95204</text></g><g class="package-labels" id="package-C301" data-package-ref="C301" data-package-status="商品已核对"><text x="956" y="310.5" text-anchor="end" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-U303" data-package-ref="U303" data-package-status="商品已核对"><text x="1275" y="239" text-anchor="middle" data-package-code="C1852110" title="单击选中 C1852110，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C1852110，按 C 复制">C1852110</text></g><g class="package-labels" id="package-C304" data-package-ref="C304" data-package-status="商品已核对"><text x="1565" y="298" text-anchor="middle" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-C303" data-package-ref="C303" data-package-status="商品已核对"><text x="2371" y="187" text-anchor="start" data-package-code="C14663" title="单击选中 C14663，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C14663，按 C 复制">C14663</text></g><g class="package-labels" id="package-R306" data-package-ref="R306" data-package-status="商品已核对"><text x="1686" y="389" text-anchor="start" data-package-code="C25803" title="单击选中 C25803，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C25803，按 C 复制">C25803</text></g><g class="package-labels" id="package-U301" data-package-ref="U301" data-package-status="商品已核对"><text x="2055" y="89" text-anchor="middle" data-package-code="C2866750" title="单击选中 C2866750，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C2866750，按 C 复制">C2866750</text></g><g class="package-labels" id="package-R303" data-package-ref="R303" data-package-status="商品已核对"><text x="2587.5" y="218" text-anchor="middle" data-package-code="C110776" title="单击选中 C110776，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C110776，按 C 复制">C110776</text></g><g class="package-labels" id="package-R304" data-package-ref="R304" data-package-status="商品已核对"><text x="2870" y="218" text-anchor="middle" data-package-code="C21189" title="单击选中 C21189，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C21189，按 C 复制">C21189</text></g><g class="package-labels" id="package-R305" data-package-ref="R305" data-package-status="商品已核对"><text x="3106" y="328.5" text-anchor="start" data-package-code="C122538" title="单击选中 C122538，按 C 复制" role="button" tabindex="0" aria-label="商家编号 C122538，按 C 复制">C122538</text></g></g></g></svg></div><a class="detail" href="原理图设计.html?module=battery-sense#schematic">在整板图中追踪网络 →</a></section>
+</main>
+<p style="padding: 0px 24px; color: rgb(69, 92, 108);">左键选中网络名或红色商家编号，按 C 复制。</p><script id="schematic-data" type="application/json">{"components":[{"ref":"J901","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"F901","kind":"physical","packageSelection":{"lcscCode":"C46640955","selectionStatus":"不适用"}},{"ref":"D901","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"D902","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C901","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"TP901","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"U901","kind":"physical","packageSelection":{"lcscCode":"C2840771","selectionStatus":"条件候选"}},{"ref":"C902","kind":"physical","packageSelection":{"lcscCode":"C6120029","selectionStatus":"条件候选"}},{"ref":"C903","kind":"physical","packageSelection":{"lcscCode":"C398816","selectionStatus":"商品已核对"}},{"ref":"R903","kind":"physical","packageSelection":{"lcscCode":"C25811","selectionStatus":"商品已核对"}},{"ref":"C904","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"L901","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"D903","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R905","kind":"physical","packageSelection":{"lcscCode":"C23074","selectionStatus":"商品已核对"}},{"ref":"R906","kind":"physical","packageSelection":{"lcscCode":"C22772","selectionStatus":"商品已核对"}},{"ref":"R904","kind":"physical","packageSelection":{"lcscCode":"C23003","selectionStatus":"商品已核对"}},{"ref":"C907","kind":"physical","packageSelection":{"lcscCode":"C1613","selectionStatus":"商品已核对"}},{"ref":"C908","kind":"physical","packageSelection":{"lcscCode":"C1653","selectionStatus":"商品已核对"}},{"ref":"C905","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C906","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C913","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C914","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"U903","kind":"physical","packageSelection":{"lcscCode":"C2840771","selectionStatus":"条件候选"}},{"ref":"C921","kind":"physical","packageSelection":{"lcscCode":"C6120029","selectionStatus":"条件候选"}},{"ref":"C922","kind":"physical","packageSelection":{"lcscCode":"C398816","selectionStatus":"商品已核对"}},{"ref":"R921","kind":"physical","packageSelection":{"lcscCode":"C25811","selectionStatus":"商品已核对"}},{"ref":"C923","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"L903","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"D904","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R922","kind":"physical","packageSelection":{"lcscCode":"C23074","selectionStatus":"商品已核对"}},{"ref":"R923","kind":"physical","packageSelection":{"lcscCode":"C22772","selectionStatus":"商品已核对"}},{"ref":"R924","kind":"physical","packageSelection":{"lcscCode":"C23003","selectionStatus":"商品已核对"}},{"ref":"C928","kind":"physical","packageSelection":{"lcscCode":"C1613","selectionStatus":"商品已核对"}},{"ref":"C929","kind":"physical","packageSelection":{"lcscCode":"C1653","selectionStatus":"商品已核对"}},{"ref":"C924","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C925","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C926","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"C927","kind":"physical","packageSelection":{"lcscCode":"C2932477","selectionStatus":"条件候选"}},{"ref":"U902","kind":"physical","packageSelection":{"lcscCode":"C81563","selectionStatus":"商品已核对"}},{"ref":"C909","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C910","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C912","kind":"physical","packageSelection":{"lcscCode":"C1613","selectionStatus":"商品已核对"}},{"ref":"L902","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C911","kind":"physical","packageSelection":{"lcscCode":"C45783","selectionStatus":"条件候选"}},{"ref":"R907","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"TP902","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP903","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP904","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP905","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP906","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"R301","kind":"physical","packageSelection":{"lcscCode":"C861521","selectionStatus":"商品已核对"}},{"ref":"R307","kind":"physical","packageSelection":{"lcscCode":"C861521","selectionStatus":"商品已核对"}},{"ref":"R302","kind":"physical","packageSelection":{"lcscCode":"C95204","selectionStatus":"商品已核对"}},{"ref":"C301","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"U303","kind":"physical","packageSelection":{"lcscCode":"C1852110","selectionStatus":"商品已核对"}},{"ref":"C304","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C303","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R306","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"U301","kind":"physical","packageSelection":{"lcscCode":"C2866750","selectionStatus":"商品已核对"}},{"ref":"R303","kind":"physical","packageSelection":{"lcscCode":"C110776","selectionStatus":"商品已核对"}},{"ref":"R304","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R305","kind":"physical","packageSelection":{"lcscCode":"C122538","selectionStatus":"商品已核对"}},{"ref":"TP301","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"C101","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C102","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C103","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C104","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C105","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C106","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C107","kind":"physical","packageSelection":{"lcscCode":"C19666","selectionStatus":"商品已核对"}},{"ref":"C108","kind":"physical","packageSelection":{"lcscCode":"C23630","selectionStatus":"条件候选"}},{"ref":"C109","kind":"physical","packageSelection":{"lcscCode":"C23630","selectionStatus":"条件候选"}},{"ref":"C110","kind":"physical","packageSelection":{"lcscCode":"C15849","selectionStatus":"商品已核对"}},{"ref":"C111","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R101","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"C112","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R102","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C113","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R103","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"R104","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"J101","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"Y101","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C114","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C115","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"TP101","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP102","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"J301","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J302","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"U1","kind":"physical","packageSelection":{"lcscCode":"C28730","selectionStatus":"商品已核对"}},{"ref":"U2","kind":"physical","packageSelection":{"lcscCode":"C12084","selectionStatus":"商品已核对"}},{"ref":"C201","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R201","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"J201","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R202","kind":"physical","packageSelection":{"lcscCode":"C22787","selectionStatus":"商品已核对"}},{"ref":"U3","kind":"physical","packageSelection":{"lcscCode":"C18148","selectionStatus":"商品已核对"}},{"ref":"R211","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C211","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"J211","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R212","kind":"physical","packageSelection":{"lcscCode":"C22787","selectionStatus":"商品已核对"}},{"ref":"R401","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R402","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R403","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R404","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R405","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"J401","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R406","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"J406","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J501","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R501","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R502","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"J510","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J511","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J512","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J513","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J514","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"U4","kind":"physical","packageSelection":{"lcscCode":"C18148","selectionStatus":"商品已核对"}},{"ref":"R513","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C501","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R514","kind":"physical","packageSelection":{"lcscCode":"C22787","selectionStatus":"商品已核对"}},{"ref":"R407","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"J407","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R409","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"C407","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R408","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"J408","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R410","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"C408","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"U701","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C701","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C702","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C703","kind":"physical","packageSelection":{"lcscCode":"C45783","selectionStatus":"条件候选"}},{"ref":"C704","kind":"physical","packageSelection":{"lcscCode":"C15849","selectionStatus":"商品已核对"}},{"ref":"R701","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C705","kind":"physical","packageSelection":{"lcscCode":"C15849","selectionStatus":"商品已核对"}},{"ref":"SW701","kind":"physical","packageSelection":{"lcscCode":"C720477","selectionStatus":"商品已核对"}},{"ref":"U702","kind":"physical","packageSelection":{"lcscCode":"C12084","selectionStatus":"商品已核对"}},{"ref":"C711","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R711","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R712","kind":"physical","packageSelection":{"lcscCode":"C22787","selectionStatus":"商品已核对"}},{"ref":"R721","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"R722","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"SW702","kind":"physical","packageSelection":{"lcscCode":"C720477","selectionStatus":"商品已核对"}},{"ref":"TP701","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP702","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"TP703","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"不适用"}},{"ref":"J701","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J702","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R731","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R732","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R733","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"R734","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"R735","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"SW704","kind":"physical","packageSelection":{"lcscCode":"C720477","selectionStatus":"商品已核对"}},{"ref":"SW703","kind":"physical","packageSelection":{"lcscCode":"C720477","selectionStatus":"商品已核对"}},{"ref":"R736","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"SW705","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J801","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R801","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R802","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R803","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R804","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R805","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R806","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R807","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"C801","kind":"physical","packageSelection":{"lcscCode":"C19702","selectionStatus":"条件候选"}},{"ref":"C802","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R840","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"U801","kind":"physical","packageSelection":{"lcscCode":"C129581","selectionStatus":"商品已核对"}},{"ref":"J802","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R811","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"R812","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C811","kind":"physical","packageSelection":{"lcscCode":"C15849","selectionStatus":"商品已核对"}},{"ref":"C812","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"C813","kind":"physical","packageSelection":{"lcscCode":"C19702","selectionStatus":"条件候选"}},{"ref":"R813","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"U802","kind":"physical","packageSelection":{"lcscCode":"C783615","selectionStatus":"商品已核对"}},{"ref":"U803","kind":"physical","packageSelection":{"lcscCode":"C2653307","selectionStatus":"商品已核对"}},{"ref":"C821","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"C822","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R851","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"R852","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"R853","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"R854","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"R821","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R822","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R823","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R824","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R825","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R826","kind":"physical","packageSelection":{"lcscCode":"C23162","selectionStatus":"商品已核对"}},{"ref":"R831","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R832","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R833","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R834","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R835","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R837","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R838","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R839","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R836","kind":"physical","packageSelection":{"lcscCode":"C25819","selectionStatus":"商品已核对"}},{"ref":"R855","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R856","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R857","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R858","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"J601","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R630","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R631","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R632","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R633","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"R634","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"C601","kind":"physical","packageSelection":{"lcscCode":"C15849","selectionStatus":"商品已核对"}},{"ref":"C602","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"U601","kind":"physical","packageSelection":{"lcscCode":"C18148","selectionStatus":"商品已核对"}},{"ref":"J602","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R601","kind":"physical","packageSelection":{"lcscCode":"C25804","selectionStatus":"商品已核对"}},{"ref":"C611","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R602","kind":"physical","packageSelection":{"lcscCode":"C22787","selectionStatus":"商品已核对"}},{"ref":"J604","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J606","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"J605","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R611","kind":"physical","packageSelection":{"lcscCode":"C21189","selectionStatus":"商品已核对"}},{"ref":"C621","kind":"physical","packageSelection":{"lcscCode":"C19702","selectionStatus":"条件候选"}},{"ref":"C622","kind":"physical","packageSelection":{"lcscCode":"C14663","selectionStatus":"商品已核对"}},{"ref":"R621","kind":"physical","packageSelection":{"lcscCode":"C22775","selectionStatus":"商品已核对"}},{"ref":"R622","kind":"physical","packageSelection":{"lcscCode":"C25803","selectionStatus":"商品已核对"}},{"ref":"J603","kind":"physical","packageSelection":{"lcscCode":null,"selectionStatus":"待选型"}},{"ref":"R641","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D641","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}},{"ref":"R642","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D642","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}},{"ref":"R643","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D643","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}},{"ref":"R644","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D644","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}},{"ref":"R645","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D645","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}},{"ref":"R646","kind":"physical","packageSelection":{"lcscCode":"C21190","selectionStatus":"商品已核对"}},{"ref":"D646","kind":"physical","packageSelection":{"lcscCode":"C2286","selectionStatus":"商品已核对"}}]}</script><script id="package-clipboard-ui">(function(){
+ 'use strict';
+ const source=document.getElementById('schematic-data');if(!source)return;
+ const data=JSON.parse(source.textContent),codes=new Map();
+ for(const c of data.components||[]){
+  const s=c.packageSelection;
+  if(c.kind==='physical'&&s&&typeof s.lcscCode==='string'&&/^C\d+$/.test(s.lcscCode)&&s.lcscCode.trim()===s.lcscCode&&['商品已核对','条件候选','不适用'].includes(s.selectionStatus))codes.set(c.ref,s.lcscCode);
+ }
+ const feedback=document.createElement('div');feedback.id='package-copy-feedback';feedback.hidden=true;
+ feedback.style.cssText='position:fixed;right:16px;bottom:16px;z-index:1000;max-width:calc(100vw - 32px);padding:12px 16px;background:#fff;border:2px solid #b51f2d;border-radius:8px;color:#183448;box-shadow:0 3px 16px #18344830;font:14px/1.6 system-ui,sans-serif';
+ const message=document.createElement('span');message.setAttribute('role','status');message.setAttribute('aria-live','polite');
+ const manual=document.createElement('input');manual.type='text';manual.readOnly=true;manual.hidden=true;manual.setAttribute('aria-label','复制失败，请选择此文本手动复制');manual.style.cssText='width:240px;max-width:100%;margin-left:8px;font:16px monospace;user-select:text';
+ manual.addEventListener('click',()=>manual.select());feedback.append(message,manual);document.body.append(feedback);
+ let request=0;
+ const feedbackHost=()=>document.querySelector('dialog[open]')||document.body;
+ function report(code,ok,id){
+  if(id!==request)return;
+  // Modal dialogs use the top layer; feedback and manual copy must be inside it.
+  feedbackHost().append(feedback);
+  feedback.hidden=false;message.textContent=ok?'已复制 '+code:'复制失败，请手动复制：'+code;
+  manual.hidden=ok;manual.value=code;
+  if(!ok){manual.focus({preventScroll:true});manual.select();}
+ }
+ function fallback(code){
+  const active=document.activeElement,selection=window.getSelection(),ranges=[];
+  if(selection)for(let i=0;i<selection.rangeCount;i++)ranges.push(selection.getRangeAt(i).cloneRange());
+  const start=active?.selectionStart,end=active?.selectionEnd;
+  const field=document.createElement('textarea');field.value=code;field.setAttribute('aria-hidden','true');field.style.cssText='position:fixed;left:0;top:0;opacity:0;pointer-events:none';feedbackHost().append(field);
+  let ok=false;
+  try{field.focus({preventScroll:true});field.select();ok=typeof document.execCommand==='function'&&document.execCommand('copy')===true;}catch(_){}
+  finally{
+   field.remove();
+   try{active?.focus({preventScroll:true});if(typeof start==='number'&&typeof end==='number')active.setSelectionRange(start,end);if(selection){selection.removeAllRanges();for(const range of ranges)selection.addRange(range);}}catch(_){}
+  }
+  return ok;
+ }
+ function copy(code){
+  const id=++request;
+  // Keep the legacy path in the gesture when Clipboard API is absent (file://).
+  try{
+   if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+    Promise.resolve(navigator.clipboard.writeText(code)).then(()=>report(code,true,id),()=>{if(id===request)report(code,fallback(code),id);});return;
+   }
+  }catch(_){}
+  report(code,fallback(code),id);
+ }
+ function bindCopyLabel(label,value,{isolate=false}={}){
+  if(isolate)label.addEventListener('pointerdown',event=>event.stopPropagation());
+  label.addEventListener('click',event=>{
+   if(event.button!==0)return;
+   if(isolate)event.stopPropagation();
+   label.focus({preventScroll:true});
+  });
+  label.addEventListener('keydown',event=>{
+   if(event.key?.toLowerCase()!=='c'||event.ctrlKey||event.metaKey||event.altKey||event.isComposing||event.repeat)return;
+   if(document.activeElement!==label)return;
+   event.preventDefault();
+   event.stopPropagation();
+   copy(value);
+  });
+ }
+ for(const label of document.querySelectorAll('.package-labels text[data-package-code]')){
+  const ref=label.closest('[data-package-ref]')?.dataset.packageRef,code=codes.get(ref);
+  // Copy the registry-derived value, never the rendered label or HTML.
+  if(!code||label.dataset.packageCode!==code)continue;
+  bindCopyLabel(label,code,{isolate:true});
+ }
+ for(const label of document.querySelectorAll('svg text[data-net]')){
+  const name=label.dataset.net;
+  if(name)bindCopyLabel(label,name);
+ }
+})();
+</script></body></html>

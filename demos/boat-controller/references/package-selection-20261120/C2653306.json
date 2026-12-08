@@ -1,0 +1,27 @@
+{
+  "code": "C2653306",
+  "mpn": "TCA9543ADR",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "TI"
+  },
+  "properties": {
+    "Package": "SOIC-14",
+    "Type": "Bus Switch",
+    "Number of Channels": "-",
+    "Voltage - Supply": "1.65V~5.5V",
+    "Operating Temperature": "-40℃~+85℃",
+    "Quiescent Current": "2uA",
+    "Current - Output High(IOH)": "10uA",
+    "Propagation Delay": "1ns@50pF",
+    "Function": "Level shifting;Hot-swap protection",
+    "Current - Output Low(IOL)": "7mA"
+  },
+  "description": "1.65V~5.5V 2uA 1ns@50pF SOIC-14 Signal Switches, Multiplexers, Decoders RoHS",
+  "url": "https://www.lcsc.com/product-detail/C2653306.html",
+  "parsedAt": "2026-11-20T03:40:42.441619+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C2653306.html",
+  "archiveSha256": "2a79cc8c1398c4d4eff2df1adade8ce66667d83602f1d89d530d3a7d95b3a4b8",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

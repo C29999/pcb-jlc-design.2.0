@@ -1,0 +1,4 @@
+interface:
+  display_name: "PCB 设计与嘉立创全流程"
+  short_description: "从交互原理图到嘉立创原生绘板，支持网络核验和AI比赛复现材料"
+  default_prompt: "使用 $pcb-jlc-design，从当前板卡实际阶段继续，交付左侧导航、单张整板图、真实连接及同网高亮复制；接入嘉立创后保存读回并核对网表，需要参赛时另整理目标验收和模型运行证据。"

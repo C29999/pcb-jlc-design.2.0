@@ -1,0 +1,22 @@
+{
+  "code": "C2932477",
+  "mpn": "CL32A476KOJNNNE",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "Samsung Electro-Mechanics"
+  },
+  "properties": {
+    "Package": "1210",
+    "Capacitance": "47uF",
+    "Temperature Coefficient": "X5R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "16V"
+  },
+  "description": "47uF ±10% 16V Ceramic Capacitor X5R 1210",
+  "url": "https://www.lcsc.com/product-detail/C2932477.html",
+  "parsedAt": "2026-11-20T03:56:12.950445+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C2932477.html",
+  "archiveSha256": "285cb042eed5570f06dac4550465a6a6a1943e3ea183663bb7d03d0a8671f03e",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

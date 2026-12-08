@@ -1,0 +1,22 @@
+{
+  "code": "C398816",
+  "mpn": "CL21B104KCFSFNE",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "Samsung Electro-Mechanics"
+  },
+  "properties": {
+    "Package": "0805",
+    "Capacitance": "100nF",
+    "Temperature Coefficient": "X7R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "100V"
+  },
+  "description": "100nF ±10% 100V Ceramic Capacitor X7R 0805",
+  "url": "https://www.lcsc.com/product-detail/C398816.html",
+  "parsedAt": "2026-11-20T03:56:12.796104+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C398816.html",
+  "archiveSha256": "e3f0d6878d2db41f1a406eb3c5ae02b9f0e0c5d4b61c2313f7191315d71ca36b",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

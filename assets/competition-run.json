@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "record_kind": "agent_eda_run",
+  "status": "not_run",
+  "case_id": null,
+  "started_at": null,
+  "finished_at": null,
+  "source": {
+    "commit": null,
+    "dirty": null,
+    "input_files": []
+  },
+  "model": {
+    "provider": null,
+    "name": null,
+    "version": null,
+    "host": null,
+    "host_version": null,
+    "identity_evidence": null
+  },
+  "tools": {
+    "eda_version": null,
+    "cli_version": null,
+    "run_mode": null
+  },
+  "prompt_file": null,
+  "replay_instructions_file": null,
+  "commands": [],
+  "expected_checks": [],
+  "observed_checks": [],
+  "native_evidence": {
+    "status": "not_run",
+    "project_path": null,
+    "project_file_hashes": [],
+    "library_and_pin_mapping": null,
+    "save_receipt": null,
+    "readback_netlist": null,
+    "netlist_comparison": null,
+    "rule_check": null,
+    "reopen_evidence": null,
+    "screenshots": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "notes": "这是未执行模板。填写相对路径；文件记录用 {path, sha256}，命令记录用 {argv, exit_code, log}。正常案例和故障检测使用各自预期判据；实际模型或工具未运行时保持not_run。未知模型版本保留null并在limitations说明。"
+}

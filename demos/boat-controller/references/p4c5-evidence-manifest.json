@@ -1,0 +1,93 @@
+{
+  "checkedDate": "2026-11-19",
+  "sources": [
+    {
+      "repo": "devboard-esp32p4c5_module",
+      "commit": "416e821e0ba84ae5a44f15b2dfa3f81b2d3fa359",
+      "path": "docs/ESP32-P4C5-Module_Schematic_V1.5.pdf",
+      "url": "https://raw.githubusercontent.com/osptek/devboard-esp32p4c5_module/416e821e0ba84ae5a44f15b2dfa3f81b2d3fa359/docs/ESP32-P4C5-Module_Schematic_V1.5.pdf",
+      "sha256": "20301e30dd51b38abef6d35b2a35c288f94c62f785254e1a14f79cd1e2c84663"
+    },
+    {
+      "repo": "devboard-esp32p4c5_module",
+      "commit": "416e821e0ba84ae5a44f15b2dfa3f81b2d3fa359",
+      "path": "docs/ESP32-P4C5-Module_UserGuide_CN_20260910.pdf",
+      "url": "https://raw.githubusercontent.com/osptek/devboard-esp32p4c5_module/416e821e0ba84ae5a44f15b2dfa3f81b2d3fa359/docs/ESP32-P4C5-Module_UserGuide_CN_20260910.pdf",
+      "sha256": "f5c351b32d1e1c1683617b339a8305b444cb40ce2d5f21f34b106440843b3ca8"
+    },
+    {
+      "repo": "devboard-esp32p4c5_module",
+      "commit": "416e821e0ba84ae5a44f15b2dfa3f81b2d3fa359",
+      "path": "docs/ESP32-P4-Camera_Spec.pdf",
+      "url": "https://raw.githubusercontent.com/osptek/devboard-esp32p4c5_module/416e821e0ba84ae5a44f15b2dfa3f81b2d3fa359/docs/ESP32-P4-Camera_Spec.pdf",
+      "sha256": "94d15610a5ea25964bb7934f0597ef33d6423d795e724d6de0681370375fd464"
+    },
+    {
+      "repo": "esp32-p4c5-core-board",
+      "commit": "72eec71bc2dfc9ac94ae81fda6e32a6a10c31cca",
+      "path": "docs/ESP32-P4C5-Core_User Guide 20260521.pdf",
+      "url": "https://raw.githubusercontent.com/osptek/esp32-p4c5-core-board/72eec71bc2dfc9ac94ae81fda6e32a6a10c31cca/docs/ESP32-P4C5-Core_User%20Guide%2020260521.pdf",
+      "sha256": "f97cadd37d8cbd90b408fe25dd90717bdbe20c9eb99b974d89435c8ea23dac42"
+    },
+    {
+      "repo": "esp32-p4c5-core-board",
+      "commit": "72eec71bc2dfc9ac94ae81fda6e32a6a10c31cca",
+      "path": "pages/引脚定义.md",
+      "url": "https://raw.githubusercontent.com/osptek/esp32-p4c5-core-board/72eec71bc2dfc9ac94ae81fda6e32a6a10c31cca/pages/%E5%BC%95%E8%84%9A%E5%AE%9A%E4%B9%89.md",
+      "sha256": "1d722da3888b75149e1ded6a6aa76efc55162d2bc93fe9826f10f105a3fdc1df"
+    }
+  ],
+  "cameraRepository": {
+    "url": "https://github.com/osptek/camera-mipi-csi-sc2336",
+    "commit": "9f51a2187531e17b389faa72572a3316d6f6208d",
+    "paths": [
+      "docs/SCH_OV2710&SC2336摄像头转接板V1.1_2026-10-13.pdf",
+      "examples/esp32p4c6-395mipi-480x480-camera_sc2336-demo/sdkconfig.defaults",
+      "examples/esp32p4c6-395mipi-480x480-camera_sc2336-demo/main/app_camera_common.c",
+      "examples/esp32p4c6-395mipi-480x480-camera_sc2336-demo/main/Kconfig.projbuild"
+    ]
+  },
+  "localFiles": [
+    {
+      "file": "P4C5开发板使用指南20260910.pdf",
+      "sha256": "f5c351b32d1e1c1683617b339a8305b444cb40ce2d5f21f34b106440843b3ca8",
+      "source": "ESP32-P4C5-Module_UserGuide_CN_20260910.pdf"
+    },
+    {
+      "file": "ESP32-P4-Camera规格书.pdf",
+      "sha256": "94d15610a5ea25964bb7934f0597ef33d6423d795e724d6de0681370375fd464",
+      "source": "ESP32-P4-Camera_Spec.pdf"
+    },
+    {
+      "file": "SC2336_OV2710转接板V1.1.pdf",
+      "sha256": "afee3862184db078bb6bceef72e7e6ddbb4a3ee1a3ac0e5fb0e2eb916299be20",
+      "source": "SCH_OV2710&SC2336摄像头转接板V1.1_2026-10-13.pdf"
+    },
+    {
+      "file": "P4-module开发板使用指南.pdf",
+      "sha256": "08a197c7407d0daadda80e8ec9dd62db19aa8deaf867eddf9253238fd8f317de",
+      "source": "用户原PDF；Downloads与工程同名文件SHA一致"
+    },
+    {
+      "file": "P4-module开发板原理图V1.4.pdf",
+      "sha256": "76df6c9871a3bbdcaaf29346901ecb92b9d5f216dd8242046f56508fc7f1ddc1",
+      "source": "用户原PDF；Downloads与工程同名文件SHA一致"
+    },
+    {
+      "file": "P4C5核心板说明书.pdf",
+      "sha256": "c6eda10fd4d93d331601796464f82e203096dd75a5611e904340c7c51614ce05",
+      "source": "用户原PDF；Downloads与工程同名文件SHA一致"
+    },
+    {
+      "file": "P4核心板说明书.pdf",
+      "sha256": "a0e9458f62229059f4b743ea2178f036073a1f4ea582be69e07b3577cc04c133",
+      "source": "用户原PDF；Downloads与工程同名文件SHA一致"
+    },
+    {
+      "file": "carrier-v1.5.pdf",
+      "sha256": "20301e30dd51b38abef6d35b2a35c288f94c62f785254e1a14f79cd1e2c84663",
+      "source": "商家仓库V1.5下载SHA一致"
+    }
+  ],
+  "publicDemoScope": "Historical upstream URL/commit/digest register; referenced PDFs and vendor firmware are not redistributed."
+}

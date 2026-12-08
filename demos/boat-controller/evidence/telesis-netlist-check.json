@@ -1,0 +1,10 @@
+{
+  "method": "Independent TEL parse and full physical-node/source equality; no EDA importer or footprint validation",
+  "components": 236,
+  "nets": 197,
+  "endpoints": 736,
+  "dnpComponents": 26,
+  "excludedVirtualPorts": 7,
+  "noConnectPins": 62,
+  "passed": true
+}

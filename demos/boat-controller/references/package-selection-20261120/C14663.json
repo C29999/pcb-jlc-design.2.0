@@ -1,0 +1,22 @@
+{
+  "code": "C14663",
+  "mpn": "CC0603KRX7R9BB104",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "YAGEO"
+  },
+  "properties": {
+    "Package": "0603",
+    "Capacitance": "100nF",
+    "Temperature Coefficient": "X7R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "50V"
+  },
+  "description": "100nF ±10% 50V Ceramic Capacitor X7R 0603",
+  "url": "https://www.lcsc.com/product-detail/C14663.html",
+  "parsedAt": "2026-11-20T03:37:54.238891+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+  "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

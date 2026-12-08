@@ -1,0 +1,25 @@
+{
+  "code": "C85100",
+  "mpn": "B560C-13-F",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "DIODES"
+  },
+  "properties": {
+    "Package": "SMC(DO-214AB)",
+    "Diode Configuration": "1 Independent",
+    "Operating Junction Temperature Range": "-55℃~+150℃",
+    "Voltage - DC Reverse (Vr) (Max)": "60V",
+    "Voltage - Forward(Vf@If)": "700mV@5A",
+    "Reverse Leakage Current (Ir)": "500uA@60V",
+    "Non-Repetitive Peak Forward Surge Current": "100A",
+    "Current - Rectified": "5A"
+  },
+  "description": "1 Independent 60V 700mV@5A 5A SMC(DO-214AB) Single Diodes RoHS",
+  "url": "https://www.lcsc.com/product-detail/C85100.html",
+  "parsedAt": "2026-11-20T03:40:43.012158+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C85100.html",
+  "archiveSha256": "815eaa2d2e29543a2e129f0780817d803d93b3bcff4db7bea61307163c6060db",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

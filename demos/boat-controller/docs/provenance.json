@@ -1,0 +1,752 @@
+{
+  "captured_date": "2026-12-04",
+  "source": "Existing Hardware working-tree snapshot (uncommitted engineering work included); original tree not edited",
+  "scope": "Original pre-adaptation file digests. Public demo changes paths, packaging and provenance text; these are not hashes of modified public files.",
+  "files": [
+    {
+      "source": "design/DCDC电源原理图.html",
+      "sha256": "b09ef557f6e33cab4a3a4b1eb4a864cb801e943d2af433f0d179dad1c2dbd7a8",
+      "bytes": 86519
+    },
+    {
+      "source": "design/ESP32P4C5引脚配置图.html",
+      "sha256": "a612d7a37e36d4c64baf8fa71782602c6d622b8a6a926b325ac8bf25b3674f65",
+      "bytes": 193276
+    },
+    {
+      "source": "design/ESP32P4C5引脚配置图.svg",
+      "sha256": "def91e6275dfd3ee65880ddfe82754137cd65d021edbf539ded0ac80f6e72511",
+      "bytes": 71764
+    },
+    {
+      "source": "design/ESP32P4C5引脚配置数据.json",
+      "sha256": "7c556ab3b3fa948092c6e1189929ac509266237d3ee656522a414e7214e5c30a",
+      "bytes": 83679
+    },
+    {
+      "source": "design/PCB设计.html",
+      "sha256": "c020ea16ac5b47c9f09c41a7b8785cd84fc05e19e63ff896dcb9ae0a7e8515d9",
+      "bytes": 473529
+    },
+    {
+      "source": "design/RevF_PCB布局.json",
+      "sha256": "9438c50638936891394c8a0f238947e1d0e607ed184f3f1883ecafa1fdc09ea6",
+      "bytes": 393244
+    },
+    {
+      "source": "design/RevF_PCB布局.svg",
+      "sha256": "7d3cb2e0e9e43837c24b7a74e7e96bdbf1d82bc569ffe3d01adda5a1e1558d40",
+      "bytes": 168458
+    },
+    {
+      "source": "design/RevF_封装与嘉立创选型.html",
+      "sha256": "44474922cbbe1431b9c0335ef7c3dd1837f0b862bf67988edc20d018e3468aa3",
+      "bytes": 303160
+    },
+    {
+      "source": "design/RevF_封装与嘉立创选型.json",
+      "sha256": "8cd44e80e835919970d1a7b19340fd06b9e05b66e1662fcdd8da6e3b0572c217",
+      "bytes": 331935
+    },
+    {
+      "source": "design/RevF_封装与嘉立创选型_BOM.csv",
+      "sha256": "4618662b3667d3b0cb72ce21e44ba8ac25afbcab6370a28d9a7e066ce5044413",
+      "bytes": 126866
+    },
+    {
+      "source": "design/RevF_封装与嘉立创选型_附件.csv",
+      "sha256": "fe5169dc1147442eaf7ce31fd0cddf2955489d9383596166226303fa4e19a2fd",
+      "bytes": 115
+    },
+    {
+      "source": "design/RevF_封装与嘉立创选型_附件.json",
+      "sha256": "70cdecdfc71c7de53f8a76cfea2f00abbae3b4dd36d97ad6148e4f0d44bef27c",
+      "bytes": 148
+    },
+    {
+      "source": "design/STM32F407引脚配置图.html",
+      "sha256": "a6e704ed3255d069ba58b6004c9aa3fddff5513ac64c86cc61684575b453db41",
+      "bytes": 140414
+    },
+    {
+      "source": "design/STM32F407引脚配置图.svg",
+      "sha256": "a2e325597d5e174bf81a5d9d9659bdfdb82ba599e71a39a7e33a419242490677",
+      "bytes": 65616
+    },
+    {
+      "source": "design/STM32F407引脚配置数据.json",
+      "sha256": "3f89529b4d889c8a891eba39019be6ee7633951497abf7aec7b5547ec36f61e5",
+      "bytes": 61536
+    },
+    {
+      "source": "design/STM32_CAN通信拓扑.svg",
+      "sha256": "de058c6a5cbac6e7e42c4793b90491d66b2e2289e29ee4e7ed10dc27ddf28635",
+      "bytes": 3269
+    },
+    {
+      "source": "design/原理图设计.html",
+      "sha256": "cc52663987de33b55ea2db4e4f7924b8304d283901476e7cf248168050f58554",
+      "bytes": 1168008
+    },
+    {
+      "source": "design/无人船_STM32F4_原理图.html",
+      "sha256": "ba7cb68319c5b26ea62422fdd3aa09492aea8d50b244b87b0e47b6d104692528",
+      "bytes": 318493
+    },
+    {
+      "source": "design/无人船_STM32F4_原理图.svg",
+      "sha256": "4ee3bf87c2cd08226c9785cfaca3e39b24b8f2446c99c11b4927d81dca76fc9c",
+      "bytes": 148283
+    },
+    {
+      "source": "design/无人船_STM32F4_原理图连接表.json",
+      "sha256": "e3fcf9633c04cf1bd8831678804e3fbd2a1e1f41d2be177b046c6c9518eaf84d",
+      "bytes": 211379
+    },
+    {
+      "source": "design/无人船_整板_RevF.tel",
+      "sha256": "7cd3e85a20fd73fb7400c064f0db72b8ba1c6a90042c3ec239cb1760b25d6f0b",
+      "bytes": 19736
+    },
+    {
+      "source": "design/无人船_整板_RevF_网表映射.json",
+      "sha256": "85d45a9999580680f89861ae812b7b439a04e98b7fe96fa5ead18043290e339a",
+      "bytes": 452086
+    },
+    {
+      "source": "design/无人船_整板_原理图.svg",
+      "sha256": "4130c1130ad5fff69bff4c6977dc60be10ad02a5935e07ec58596453eb190ab1",
+      "bytes": 464561
+    },
+    {
+      "source": "design/无人船_整板_原理图连接表.json",
+      "sha256": "e41fbaef2305ee594ee0f0ad0604f7ec3ffc6b6f3f3b2121b51044a5b0ef39c2",
+      "bytes": 841094
+    },
+    {
+      "source": "design/无人船统一主板方案.html",
+      "sha256": "e220a8d7868acdfa6977607ed8e38c22e35bf0072ba5572ec339a70a61a52107",
+      "bytes": 564030
+    },
+    {
+      "source": "design/无人船统一控制板可编辑版.html",
+      "sha256": "32bd86d11b9e4f0892c03ce3651dfa209934d79c7ee77fdc746c7664ca243030",
+      "bytes": 41246
+    },
+    {
+      "source": "design/无人船统一控制板示意图.svg",
+      "sha256": "2443eeb080c7814ea1122f353ce561a06e0c428a0f42e3db933987fe55867ec0",
+      "bytes": 29969
+    },
+    {
+      "source": "design/电池电压采样原理图.html",
+      "sha256": "bacd636e10a1859d77eb74c02c28ed632b5af750cbc9aed4d70e7e499780547a",
+      "bytes": 53630
+    },
+    {
+      "source": "design/硬件设计导航.css",
+      "sha256": "9f874a0c40a59aff727cf1649de6aa398cec98da8eaca633fe9941c16f2068f1",
+      "bytes": 10258
+    },
+    {
+      "source": "design/硬件设计导航.js",
+      "sha256": "cee7c7738ce75aa38eded0c5dc09935ff1254a791004cda3e0ab809d03e1b262",
+      "bytes": 2369
+    },
+    {
+      "source": "scripts/apply_wired_modules.cjs",
+      "sha256": "2c0d61799161de456b00cf5a337f0f1ee4c3bbaca3539dfa2c3a1f77ab3e1a60",
+      "bytes": 1076
+    },
+    {
+      "source": "scripts/build.cjs",
+      "sha256": "9bcaf5e78638894502ffecb06addd66ad71630cbc89001dc27218c8ebc044af1",
+      "bytes": 664
+    },
+    {
+      "source": "scripts/build_f4_schematic.cjs",
+      "sha256": "02e5a25f7738cb530e792ebaa05d219ab1b45831814e40f552786d266e9ec9f6",
+      "bytes": 31889
+    },
+    {
+      "source": "scripts/build_full_schematic.cjs",
+      "sha256": "93eecd766a2292a137d9a139c63bd45b25f081f51d2c219c90ddc62dd2e0c495",
+      "bytes": 21014
+    },
+    {
+      "source": "scripts/build_p4module.cjs",
+      "sha256": "b40c02f7e49638112bf33b4015fe7b573064e775164db999b7e6e0af5677a63b",
+      "bytes": 28467
+    },
+    {
+      "source": "scripts/build_package_selection.cjs",
+      "sha256": "68dab51311f33e86b07c7dfd18901bc71f1de0d68b674853d6401770b80b255e",
+      "bytes": 11394
+    },
+    {
+      "source": "scripts/build_pcb_layout.cjs",
+      "sha256": "92aab3e518deb528108112bc679b7472868a2b9087bc1bd27c63eb51e999590b",
+      "bytes": 26204
+    },
+    {
+      "source": "scripts/build_pin100.cjs",
+      "sha256": "a44e9f3092ba71005c81fb0d24ee91ee9f32f2b75e606901b92597ded66b0cfd",
+      "bytes": 29364
+    },
+    {
+      "source": "scripts/check_battery_margin.cjs",
+      "sha256": "f30253dd1c400581e59d3e97a17ae629037ff1ebbdb22d292283678f6cbe0fef",
+      "bytes": 4516
+    },
+    {
+      "source": "scripts/check_capacitor_polarity.cjs",
+      "sha256": "495cac8fa867a45faddb0cdd55f650a75e1ac62ae0a904939820e174a7dcca08",
+      "bytes": 5839
+    },
+    {
+      "source": "scripts/check_design.cjs",
+      "sha256": "bd914953e7eb53a8e4437816bf498c1b163b1aa6cff64c853902e0c58efeefc9",
+      "bytes": 48048
+    },
+    {
+      "source": "scripts/check_netlist_export.cjs",
+      "sha256": "40195e69e1f9a1729f6a380369abbb61622948a019677590917039c804332fff",
+      "bytes": 4238
+    },
+    {
+      "source": "scripts/check_p4c5_download.cjs",
+      "sha256": "143f1b91661e7b7d7d9ea076fc5a5261506d93260fadddf92510d5451324d7a4",
+      "bytes": 5624
+    },
+    {
+      "source": "scripts/check_package_selection.cjs",
+      "sha256": "3d95bce472d7e09f24256e9a0329a8371537d48e07d745f70ff66e7f729de7e3",
+      "bytes": 23490
+    },
+    {
+      "source": "scripts/check_pcb_layout.cjs",
+      "sha256": "301e3a9a406a4abdd5a9f8d3a868e5b877d298cd6370a8db9db991cccff9b4ab",
+      "bytes": 9963
+    },
+    {
+      "source": "scripts/check_pin_sync.cjs",
+      "sha256": "89e5e0832616d854a96c2a84f185c36de14a61d501b2406156ad16e80fe35325",
+      "bytes": 14067
+    },
+    {
+      "source": "scripts/check_reader_ui.cjs",
+      "sha256": "7cc655880036e0f2f073add0a2f9d6db780429c958803ff3bce35a718ca8be32",
+      "bytes": 11242
+    },
+    {
+      "source": "scripts/check_schematic_package_labels.cjs",
+      "sha256": "517a7e07fe7b19dac77f5aee2ed535249fedf94a07d67b81231ef4ce3f374049",
+      "bytes": 24909
+    },
+    {
+      "source": "scripts/check_workspace.cjs",
+      "sha256": "11f56f4803bd8df4ee50aa7f572f510d759a3c7dd5e398124932d64d5da295bd",
+      "bytes": 4408
+    },
+    {
+      "source": "scripts/compose_single_schematic.cjs",
+      "sha256": "7011d25c17306f2ccae87738698ecde407dff2bd7256c4c1f3a101fb77e90c74",
+      "bytes": 4190
+    },
+    {
+      "source": "scripts/export_telesis_netlist.cjs",
+      "sha256": "cf3276f2d75da69cb271704f8fb82ffd0cbc3eea99872cb5a5e5cf50a1bced00",
+      "bytes": 4350
+    },
+    {
+      "source": "scripts/f4_schematic_styles.css",
+      "sha256": "4ed6ada2993307e1122cd32e227ff7adb6405613e4ceb09c407c0f6c962e7c8d",
+      "bytes": 7673
+    },
+    {
+      "source": "scripts/f4_schematic_ui.js",
+      "sha256": "22d37baa3708a9cba687a0689f061edbe875752da14cadabbb3c9186ec381277",
+      "bytes": 6495
+    },
+    {
+      "source": "scripts/full_schematic_ui.js",
+      "sha256": "bfd68e97546304d05fd381deb721d600fb08e093b6fa9381658135c52892f8d6",
+      "bytes": 13074
+    },
+    {
+      "source": "scripts/pin_definitions.cjs",
+      "sha256": "0b860915b8b60972fc808cefc400023eb1b3d55e666809d035b1a0a230bb4330",
+      "bytes": 9439
+    },
+    {
+      "source": "scripts/schematic_battery_rev_f.cjs",
+      "sha256": "19102bf34749b2b39ac3f80a9fb3975e95ecf28de7d244972e3d6a59527a19e6",
+      "bytes": 3419
+    },
+    {
+      "source": "scripts/schematic_c5_download.cjs",
+      "sha256": "c7b1a54dda88cb750a1ca4ea2a4685dfc61e5b267764f7fde0e7a2be1384ac8b",
+      "bytes": 4168
+    },
+    {
+      "source": "scripts/schematic_cameras_rev_d.cjs",
+      "sha256": "75deb6da944263a938bc5f0a90a0bf0364b858ece313b9b94c9bec168090540a",
+      "bytes": 7588
+    },
+    {
+      "source": "scripts/schematic_camera_reserve_notes.cjs",
+      "sha256": "d29431cdb74ed65ca78906c49d845b600e276dd74351486e140e9a2b452fd13c",
+      "bytes": 1008
+    },
+    {
+      "source": "scripts/schematic_draw.cjs",
+      "sha256": "9a5266085637277bc9b09ae1304a3671f05f5ff82792713cd4890beb0d3e5d45",
+      "bytes": 5702
+    },
+    {
+      "source": "scripts/schematic_flashing_guide.cjs",
+      "sha256": "a17b90d6434a45cfd6ff89b6f0543de02553cedbc3dc0a091f8e7f8077ef31f2",
+      "bytes": 4649
+    },
+    {
+      "source": "scripts/schematic_interfaces_rev_d.cjs",
+      "sha256": "fee15ddd9736a4778bf2e80779fb6763e00552500ead76a0cfed26d0d8cc19fa",
+      "bytes": 8740
+    },
+    {
+      "source": "scripts/schematic_p4_rev_d.cjs",
+      "sha256": "5cc587daa26d7716c4139e1912e04f3fe4e6ad246811e87fb41236d642ae8333",
+      "bytes": 7945
+    },
+    {
+      "source": "scripts/schematic_package_clipboard.js",
+      "sha256": "ae5b51e18ab094735fdfbe16f27d6f0ad205933527e65c0fe161747bd4dbea3d",
+      "bytes": 4289
+    },
+    {
+      "source": "scripts/schematic_package_labels.cjs",
+      "sha256": "c72f1def8fe2c03f6ec8d4f16abe3f52b39e46901de57fb358f3bdc734b3d954",
+      "bytes": 8767
+    },
+    {
+      "source": "scripts/schematic_power_rev_d.cjs",
+      "sha256": "5182e081f28ec3e3596a92cf3b4f266be206e0b9ec74fbf87d1d01b6abed8714",
+      "bytes": 17493
+    },
+    {
+      "source": "scripts/schematic_power_view.cjs",
+      "sha256": "c143cdb4f5a6e35580dbe653aaee3d8c7e942df7c381335bf6ba9dc5c823867b",
+      "bytes": 2273
+    },
+    {
+      "source": "scripts/schematic_reader_shell.cjs",
+      "sha256": "e81eeace56ca254dd4d1e6e186afb7943c9714b96c22972087177d52082b10be",
+      "bytes": 6251
+    },
+    {
+      "source": "scripts/schematic_reader_styles.css",
+      "sha256": "56249b163d034e1b2dabcec68307bd8896a8905420a575b8e67a857636fb4dd5",
+      "bytes": 12599
+    },
+    {
+      "source": "scripts/simplify_main.cjs",
+      "sha256": "5a365b13c0f665a0de7ce62043b68fa12cdc5114ea26a3dd5601f9bea572a5cd",
+      "bytes": 18825
+    },
+    {
+      "source": "scripts/stm32f407_lqfp100_verified.json",
+      "sha256": "732088ab16cf032dc989e597bc9c701ca361d266c11ab9b742ace3d156246014",
+      "bytes": 26033
+    },
+    {
+      "source": "scripts/wired_module_draw.cjs",
+      "sha256": "ba9d80b48eb9733d42794b4b3761988480081f2bb0a5de3d325fc36c7c1bd56a",
+      "bytes": 10298
+    },
+    {
+      "source": "scripts/wired_module_layouts.cjs",
+      "sha256": "bc763225d45ca28c16a9e3a17d61d8617ec38304a487c54c4062d549bcec070f",
+      "bytes": 23569
+    },
+    {
+      "source": "scripts/data/p4c5-core-pins.md",
+      "sha256": "1d722da3888b75149e1ded6a6aa76efc55162d2bc93fe9826f10f105a3fdc1df",
+      "bytes": 4881
+    },
+    {
+      "source": "scripts/data/p4c5-hardware-profile.json",
+      "sha256": "3388c382b2665f127c36cc9714a5a37b5cd6a5a34e2d77385f682fbc8598ac5c",
+      "bytes": 3216
+    },
+    {
+      "source": "scripts/data/revf-package-selection.json",
+      "sha256": "abdb3d7f22292b3b88276368e675cb6eb57d30dd85df214cf5cfe643cf2b6b1a",
+      "bytes": 310017
+    },
+    {
+      "source": "scripts/data/revf-pcb-layout.json",
+      "sha256": "9778795563fef92ab99c6eac70815d596e8864da76ccf384bd81a32e8e492ef0",
+      "bytes": 15506
+    },
+    {
+      "source": "scripts/templates/schematic.html",
+      "sha256": "8fb3033293212cb997fa54db7426c391d26b4ad407c9fc6b7fdf172b44cdf09e",
+      "bytes": 212969
+    },
+    {
+      "source": "scripts/check_electrical_consistency.py",
+      "sha256": "7c74692c020fb47f3465145d567d239b8db6344e5059fb72bfdf925ed38d99d5",
+      "bytes": 6721
+    },
+    {
+      "source": "scripts/run_revf_simulation.py",
+      "sha256": "9e59e5e6aa1e2e2f5603b1ec0f4962a32766c966c4e751486530822a7a33dbec",
+      "bytes": 17021
+    },
+    {
+      "source": "scripts/run_revf_communications.py",
+      "sha256": "26604823f9499857be2c69f8e4af1d32a4ed3da4f0adee17541d5cc75cfff409",
+      "bytes": 23887
+    },
+    {
+      "source": "scripts/plot_revf_simulation.py",
+      "sha256": "f045c1f09ce6f6c6b30a42b493c26c63beb20823a5a0a58491630155cf265d03",
+      "bytes": 8620
+    },
+    {
+      "source": "scripts/plot_revf_communications.py",
+      "sha256": "4530e90f0f259d7a0b825ab24134e45fd23d8df93e38c6d8d2dee26f295367b5",
+      "bytes": 6121
+    },
+    {
+      "source": "docs/无人船硬件方案整理.md",
+      "sha256": "ee6c95a3b3abb36f1cd30481f98a2a1e5a09460c7780fceee118d414f138d82c",
+      "bytes": 6300
+    },
+    {
+      "source": "docs/双主控资源预算与候选引脚.md",
+      "sha256": "02bd864f0fd2404414b26c1e04eac5416515f7051d0ee60457a29738254c8748",
+      "bytes": 25646
+    },
+    {
+      "source": "docs/P4C5商家资料与接口核对.md",
+      "sha256": "3724b26e26b20426cdf586521eb3dea15bf0d527515b84eded0ed702fcc52cfd",
+      "bytes": 11072
+    },
+    {
+      "source": "docs/RevF电池电压采样简明说明.md",
+      "sha256": "4c2b967215ec9872eaf42ddfec9dffc8c5bcc0c8198ab53e7886ba5a7cf8e6d4",
+      "bytes": 6073
+    },
+    {
+      "source": "docs/嘉立创网表导出说明.md",
+      "sha256": "80767c84dafddac820d866939bb9c28f0fe7aee700adefa23d2a220b6fc72e47",
+      "bytes": 3364
+    },
+    {
+      "source": "docs/power_verified_rev_e.md",
+      "sha256": "7e8e52d5b87f613a373e26263a0311990aeb7e8141de6f262d804ca3c28bb544",
+      "bytes": 4992
+    },
+    {
+      "source": "docs/p4_interfaces_verified_rev_d.md",
+      "sha256": "ec755900a4e7edc278ea538d512be5accd5dc6c4391a2e95b113c39fa516e9b4",
+      "bytes": 8987
+    },
+    {
+      "source": "package.json",
+      "sha256": "c6b8ef2a2eb9cb92164be5ff7d3050ae133273772d452708c8b3f36582c58748",
+      "bytes": 1337
+    },
+    {
+      "source": "package-lock.json",
+      "sha256": "bd119c461dc52993a0545f3b8e3d7654af765571dfda51dc67fcb288206077d1",
+      "bytes": 12997
+    },
+    {
+      "source": "references/package-selection-20261120/baseline-connections.json",
+      "sha256": "0f9c97b38c6a02a73561e294582229f75fe623cef2025148c54ab67bdea237c2",
+      "bytes": 296015
+    },
+    {
+      "source": "references/package-selection-20261120/C100114.json",
+      "sha256": "d85f8b777a188aec246b53dc0463cb843327bc1db77f730ee3cee50940943617",
+      "bytes": 893
+    },
+    {
+      "source": "references/package-selection-20261120/C110776.json",
+      "sha256": "ff2f78fa5cfc96106d8cfd585a37edd83f2faa6985aa93c9a02abc73216f259f",
+      "bytes": 1846
+    },
+    {
+      "source": "references/package-selection-20261120/C12084.json",
+      "sha256": "bf15a490eccba472fc4bedc75248d590a234189a2ddc250d91e6fc9d69a3ab9a",
+      "bytes": 1868
+    },
+    {
+      "source": "references/package-selection-20261120/C122538.json",
+      "sha256": "05e28c5a8a8bd54bd2fbed5e378fbf07903b16402e42009f89a9bd2365cfb1a2",
+      "bytes": 1851
+    },
+    {
+      "source": "references/package-selection-20261120/C124375.json",
+      "sha256": "f852971b92fcb80dbaf99989173380f86839a6d9cc3eace3bf5375ad5246394a",
+      "bytes": 1335
+    },
+    {
+      "source": "references/package-selection-20261120/C124378.json",
+      "sha256": "c51b7450b5aa694b0ae467bbbcb9c39615bcb23e1a7212b10b5c6fe6d8cecdc8",
+      "bytes": 1517
+    },
+    {
+      "source": "references/package-selection-20261120/C124379.json",
+      "sha256": "9dced47f19bad47f45ce08cd398d3d9fd1bbcf0746c2dcc9ea1de50a7e8b1c78",
+      "bytes": 1335
+    },
+    {
+      "source": "references/package-selection-20261120/C129581.json",
+      "sha256": "64de2cc201207cdee0f1056280e89767fab9ed695d6b59e195fdbb62d74b7610",
+      "bytes": 1813
+    },
+    {
+      "source": "references/package-selection-20261120/C14663.json",
+      "sha256": "b83f86872d572b898242d7f800b51b8298dbe5eb6877293f6230ac6f03158f57",
+      "bytes": 1949
+    },
+    {
+      "source": "references/package-selection-20261120/C15849.json",
+      "sha256": "af42984b1ee3ab9e0b4fa3821c0b1a2ac859012a838dc475c09c83030213da48",
+      "bytes": 1778
+    },
+    {
+      "source": "references/package-selection-20261120/C1613.json",
+      "sha256": "299c92739b8d2a1fe8d06714029d8ebc9e048d110737261ccb58f3f3e4cca721",
+      "bytes": 1780
+    },
+    {
+      "source": "references/package-selection-20261120/C1653.json",
+      "sha256": "8ce594bae4444214059ed4d90cef0af8d50308634e1218b7f6bb20787ab8e04d",
+      "bytes": 1668
+    },
+    {
+      "source": "references/package-selection-20261120/C18148.json",
+      "sha256": "305c289977da0a6f27d0d3f63feb9a684621314df7ee990d473444443325b828",
+      "bytes": 1785
+    },
+    {
+      "source": "references/package-selection-20261120/C1852110.json",
+      "sha256": "8b99889f9f9a67b201b993a7ea488db7b99d7889c3f046c08ec9295aa5d742f5",
+      "bytes": 1874
+    },
+    {
+      "source": "references/package-selection-20261120/C19666.json",
+      "sha256": "709998f35e6ad69e0a75c86394cad94d681667ae8ce80c63ffadd4677161f4d3",
+      "bytes": 1674
+    },
+    {
+      "source": "references/package-selection-20261120/C19702.json",
+      "sha256": "7b393ebcd1770ec0b405ae809372273d4551137c5a7a0c9d14ed8128b178fe7c",
+      "bytes": 1780
+    },
+    {
+      "source": "references/package-selection-20261120/C21189.json",
+      "sha256": "0711763655c7fbe45609359cdecc54ac9d36d593854cd7b9b13c9d96a5c2f233",
+      "bytes": 1295
+    },
+    {
+      "source": "references/package-selection-20261120/C21190.json",
+      "sha256": "6d36b7774a0a63aa1c442cf6cfb667d50739d6ff2f962bffaf6b7500618d9da4",
+      "bytes": 1611
+    },
+    {
+      "source": "references/package-selection-20261120/C22772.json",
+      "sha256": "5a4296f2720bdf45ddcc5abaa56a20cee921c0c8cb19952e6277212c17adbb24",
+      "bytes": 1423
+    },
+    {
+      "source": "references/package-selection-20261120/C22775.json",
+      "sha256": "15fa954eb00e3f34883976e3f90ac8ddccd18e44395b5a2e49e5c2bf39d9a474",
+      "bytes": 1614
+    },
+    {
+      "source": "references/package-selection-20261120/C22787.json",
+      "sha256": "1ba36a783b6ad7f9f8c5f1e1c3dfb932b665abbae31d9957b8b8193187599e09",
+      "bytes": 1523
+    },
+    {
+      "source": "references/package-selection-20261120/C23003.json",
+      "sha256": "3e8a7db67aed6728b03bf12b35e0f11cd56ccdc7cdf63284bed7ef3ac144eb49",
+      "bytes": 1527
+    },
+    {
+      "source": "references/package-selection-20261120/C23074.json",
+      "sha256": "9aa35b8aa42f3ff6ba3fc3aca459939af2ff0e42ff3af7a20b84a7365e593713",
+      "bytes": 1420
+    },
+    {
+      "source": "references/package-selection-20261120/C23162.json",
+      "sha256": "69789415447f59ee1defb7c9ca6b0a9778fc6e919efbd88b3961a2e5c861daef",
+      "bytes": 1525
+    },
+    {
+      "source": "references/package-selection-20261120/C23630.json",
+      "sha256": "a2024c478a08be7dd485657e9877625ef0a1b5088fa4cbbf510fe1a9dbf7cd2c",
+      "bytes": 1677
+    },
+    {
+      "source": "references/package-selection-20261120/C25803.json",
+      "sha256": "9564d7eb6f647599ad177d2002dced5d826f88db812cb31f2c0d6dbcd7c764bd",
+      "bytes": 1523
+    },
+    {
+      "source": "references/package-selection-20261120/C25804.json",
+      "sha256": "ec9bfa364fceb90e46275e63722c8eff16fb38438681ab5d0dc112c300b4c272",
+      "bytes": 1796
+    },
+    {
+      "source": "references/package-selection-20261120/C25811.json",
+      "sha256": "313ac5bdc0bf0cecda41fe15a4b4a03f168497874c7f1a477bbead20d3dc8740",
+      "bytes": 1526
+    },
+    {
+      "source": "references/package-selection-20261120/C25819.json",
+      "sha256": "0f643715f4867da03890b7dcd7436192e6f150670885408b5543c053bcb77124",
+      "bytes": 1524
+    },
+    {
+      "source": "references/package-selection-20261120/C2653306.json",
+      "sha256": "9e494e5e0dbb031280069cc231a625f9bf0bf963a6b34f86409fc5c022344199",
+      "bytes": 1315
+    },
+    {
+      "source": "references/package-selection-20261120/C2653307.json",
+      "sha256": "1423c07f5444a85beeb4844ad79d918a23832bf83a62a54230641743fb6a114f",
+      "bytes": 1328
+    },
+    {
+      "source": "references/package-selection-20261120/C2840771.json",
+      "sha256": "118be016eb7231d7838597c726fc1fc25d4dfc33fabcf78379f905eb9b81f782",
+      "bytes": 1465
+    },
+    {
+      "source": "references/package-selection-20261120/C2866750.json",
+      "sha256": "3fa529e4faeff049e749a5fe76daa8e6f592761c1dc783c0a88d0b0a10cb2ace",
+      "bytes": 1716
+    },
+    {
+      "source": "references/package-selection-20261120/C28730.json",
+      "sha256": "0c1746886a1bca948ee7a2118a2b8f872e0bab27e6f50b967d60889509261b48",
+      "bytes": 1969
+    },
+    {
+      "source": "references/package-selection-20261120/C2932477.json",
+      "sha256": "9fd7b30686a310f7463f9bc6e7519beb26e972a6298b7d9cb9b9cc7f7d2d6bee",
+      "bytes": 1684
+    },
+    {
+      "source": "references/package-selection-20261120/C398816.json",
+      "sha256": "d94c522899ff4421ca3e6ba423d79d689d8827e2e875d8caeac5d37acb558a0b",
+      "bytes": 1788
+    },
+    {
+      "source": "references/package-selection-20261120/C45783.json",
+      "sha256": "43c1c56f74c791ec33e5aa63a857984dac1e8de981271a57e575304ccab2e4e1",
+      "bytes": 1419
+    },
+    {
+      "source": "references/package-selection-20261120/C49257.json",
+      "sha256": "961143e24673795fefae3fb345a565495c05a932f886f52787d7846a85b9c834",
+      "bytes": 1493
+    },
+    {
+      "source": "references/package-selection-20261120/C6120029.json",
+      "sha256": "70f41835115e08793da819f7a61f75a064ad198c32e556481941da79cd8af4d0",
+      "bytes": 1287
+    },
+    {
+      "source": "references/package-selection-20261120/C720477.json",
+      "sha256": "abb92e7ec010299e1ea31b7b11c248b3e2f7410de3a250f28e164f6bd4cf93ae",
+      "bytes": 1405
+    },
+    {
+      "source": "references/package-selection-20261120/C783615.json",
+      "sha256": "b6a8b7103e749083c1634ef138e756572bda10357dd61295b72222bb8bd6e9eb",
+      "bytes": 1309
+    },
+    {
+      "source": "references/package-selection-20261120/C81563.json",
+      "sha256": "70f9be349741795154d2f536654fe8bd723eb05ea5d3e8397c5f7a31bfe7f7aa",
+      "bytes": 1634
+    },
+    {
+      "source": "references/package-selection-20261120/C85100.json",
+      "sha256": "857f050db75679e2d656eb21f67bb9d61735e3ab259d6949f2d79386b7ad041f",
+      "bytes": 2097
+    },
+    {
+      "source": "references/package-selection-20261120/C861521.json",
+      "sha256": "98077b0e7475831a96630f135b6ff6471fee3b77452be9cb7cd41a84156175e6",
+      "bytes": 1855
+    },
+    {
+      "source": "references/package-selection-20261120/C87995.json",
+      "sha256": "543e1831bf6b8d8342f30bd55feff52ca7b7e5bf1d942451c6efbdaa4231d696",
+      "bytes": 1788
+    },
+    {
+      "source": "references/package-selection-20261120/C95204.json",
+      "sha256": "6aa60a39d5a04d331bf82f7aadf7f087ca2560d1c4f90187bc1f706db4ac30be",
+      "bytes": 1844
+    },
+    {
+      "source": "references/package-selection-20261126/C2286.json",
+      "sha256": "b9fff870aaf228c48f3a4c732b7b4b2079119cf521d14a3a1f726d358d3de480",
+      "bytes": 1414
+    },
+    {
+      "source": "references/package-selection-20261126/C5306681.json",
+      "sha256": "95c8dd66ba0ccc432f778fdbbbbed6af1ab08fb3afba4bf4795886a8f14ec6c3",
+      "bytes": 2254
+    },
+    {
+      "source": "references/package-selection-20261126/C72043.json",
+      "sha256": "09d0b569c23a66e47ba267812dfb58079539732e4c9b18f12e651a04cd914328",
+      "bytes": 1550
+    },
+    {
+      "source": "references/package-selection-20261120/baseline.tel",
+      "sha256": "b53f6e83feaf07b1d289c0ce2342cdf9907f08a78379f181d7b525f864629dfb",
+      "bytes": 18563
+    },
+    {
+      "source": "仿真/models-original-20261119/sct2650-dual-average.cir",
+      "sha256": "8fb6daecf66b505e743c5ca7417c1b8933c82168e4961eb98e0c5950ef52f3d9",
+      "bytes": 2544
+    },
+    {
+      "source": "仿真/models-original-20261119/historical-logs/sct2650-dual-average.log",
+      "sha256": "a4a35bb16620d05a4a821e9caf25654fd9eccd59928b7a358860d35974ccd9e2",
+      "bytes": 4958
+    },
+    {
+      "source": "仿真/models-original-20261119/u902-reset-behavior.cir",
+      "sha256": "b834cf31c848ffad7897884edd3c14fddce2c4061abaac1d124dc400f64cfea4",
+      "bytes": 1487
+    },
+    {
+      "source": "仿真/models-original-20261119/historical-logs/u902-reset-behavior.log",
+      "sha256": "a1794760b5c5396f2ab1c59269821f1f665a213b3dcfccfbf654f17b99fe66f6",
+      "bytes": 1306
+    },
+    {
+      "source": "仿真/models-original-20261119/adc-startup.cir",
+      "sha256": "f167866796f821010a83af7c1b402cf80dfeed0edd9251ba0f65fc5aa151c4a4",
+      "bytes": 1868
+    },
+    {
+      "source": "仿真/models-original-20261119/historical-logs/adc-startup.log",
+      "sha256": "6517259d858351e16c24eea1f87ec9ac497e6423d81631785556986150c2623c",
+      "bytes": 1648
+    }
+  ]
+}

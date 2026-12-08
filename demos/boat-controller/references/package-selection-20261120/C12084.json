@@ -1,0 +1,26 @@
+{
+  "code": "C12084",
+  "mpn": "SN65HVD230DR",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "TI"
+  },
+  "properties": {
+    "Package": "SOIC-8",
+    "Voltage - Supply": "3V~3.6V",
+    "Type": "CAN Transceiver",
+    "number of channels": "1",
+    "Data Rate": "1Mbps",
+    "Operating Temperature": "-40℃~+85℃",
+    "Features": "Low-power mode;Wake-up function;Thermal shutdown protection;Bus Fault Protection;Hot-swap protection;ESD Protection",
+    "Supply Current": "17mA",
+    "Quiescent Supply Current": "370uA"
+  },
+  "description": "3V~3.6V CAN Transceiver 1Mbps SOIC-8 Drivers, Receivers, Transceivers RoHS",
+  "url": "https://www.lcsc.com/product-detail/C12084.html",
+  "parsedAt": "2026-11-20T03:37:35.888883+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C12084.html",
+  "archiveSha256": "5fd1181280c7be6a95b79a770939a6ec736237acb89b2a6ebdc98c482764f35a",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

@@ -1,0 +1,69 @@
+RevF 24 V power-up of the two SCT2650 supplies, averaged simulation
+* C908 and C929 are DNP. D901 and F901 are as-yet unspecified.
+* D902 is omitted for the nominal, non-surge run. D903 and D904 are represented by 0.6 V forward drop.
+* Assumed F901 plus source resistance = 30 mohm. Inductor DCR and capacitor ESR are illustrative.
+* LC filter and external feedback and compensation values come from RevF.
+Vbat bat 0 PWL(0 0 1m 24 25m 24)
+R_input bat bat_fused 30m
+D901 bat_fused protected series_schottky
+.model series_schottky D(is=50u n=1.25 rs=35m)
+C901 protected 0 47u
+C902_C903 protected 0 10.1u
+C921_C922 protected 0 10.1u
+
+XU901 protected v5 fb5 comp5 sct2650_average
+R905 v5 fb5 53.6k
+R906 fb5 0 10.2k
+R904 comp5 rc5 33.2k
+C907 rc5 0 3.3n
+R_ESR5 v5 c5 8m
+C905_906_913_914 c5 0 188u
+C909_910_811 v5 0 11.1u
+R_logic v5 0 10
+
+XU903 protected servo fbservo compservo sct2650_average
+R922 servo fbservo 53.6k
+R923 fbservo 0 10.2k
+R924 compservo rcservo 33.2k
+C928 rcservo 0 3.3n
+R_ESRservo servo cservo 8m
+C924_C925_C926_C927 cservo 0 188u
+C407_C408 servo 0 200n
+R_idle_servo servo 0 10
+I_servo_step servo 0 PWL(0 0 10m 0 10.05m 2.5 17m 2.5 17.05m 0 25m 0)
+
+.subckt sct2650_average vin vout fb comp
+* Typical UVLO onset and a 4 ms reference ramp.
+Bvalid valid 0 V=0.5*(1+tanh((v(vin)-4.2)/0.04))
+Bss 0 ref I=20u*v(valid)*0.5*(1-tanh((v(ref)-0.800)/0.0001))
+Css ref 0 100n
+Rss ref 0 1g
+* Data-sheet 300 uS external compensation drive and 17 A/V current command gain.
+Bgm 0 comp I=300u*(v(ref)-v(fb))
+Rcomp_leak comp 0 100meg
+Bi_cmd cmd 0 V=min(8,max(0,17*v(comp)))*v(valid)
+* Idealized inner current loop driven by available switch voltage, not a switch-level model.
+Bduty duty 0 V=min(0.97,max(0,(v(vout)+0.6+2*(v(cmd)-i(Vsense)))/max(0.6,v(vin)+0.6-0.08*max(0,i(Vsense)))))*v(valid)
+Bswitch sw 0 V=v(duty)*(max(0,v(vin))-0.08*max(0,i(Vsense)))-(1-v(duty))*0.6*tanh(max(0,i(Vsense))/0.01)
+Lpower sw series_l 7.8u
+Rpower series_l sense 20m
+Vsense sense vout 0
+Bi_in vin 0 I=v(duty)*max(0,i(Vsense))
+.ends sct2650_average
+
+.options method=gear reltol=0.001
+.control
+tran 1u 25m 0 2u
+meas tran vin_24 FIND v(protected) AT=9m
+meas tran v5_at_5ms FIND v(v5) AT=5m
+meas tran v5_normal AVG v(v5) FROM=8m TO=9.5m
+meas tran servo_normal AVG v(servo) FROM=8m TO=9.5m
+meas tran servo_step_min MIN v(servo) FROM=10m TO=17m
+meas tran servo_step_avg AVG v(servo) FROM=15m TO=16m
+meas tran servo_recover_max MAX v(servo) FROM=17m TO=20m
+set wr_vecnames
+set wr_singlescale
+wrdata sct2650-dual-average.dat v(bat) v(protected) v(v5) v(servo)
+quit
+.endc
+.end

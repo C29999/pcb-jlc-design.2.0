@@ -1,0 +1,27 @@
+{
+  "code": "C18148",
+  "mpn": "MAX3485ESA+T",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "MAXIM"
+  },
+  "properties": {
+    "Package": "SOIC-8",
+    "Voltage - Supply": "3V~3.6V",
+    "Type": "Transceiver",
+    "Data Rate": "10Mbps",
+    "Number of Nodes": "32",
+    "Operating Temperature": "-40℃~+85℃",
+    "Communication Mode": "Half-Duplex",
+    "Number of Drivers": "1",
+    "Features": "Tx/Rx enable;Enable shutdown;Overcurrent Protection;Thermal shutdown protection;Low-power mode",
+    "Number of Receivers": "1"
+  },
+  "description": "3V~3.6V Transceiver 10Mbps 32 SOIC-8 Drivers, Receivers, Transceivers RoHS",
+  "url": "https://www.lcsc.com/product-detail/C18148.html",
+  "parsedAt": "2026-11-20T03:37:40.198415+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C18148.html",
+  "archiveSha256": "9ef0ba7e2eb59f9340700ccb3b311673ddf57af9563fe7fe60babc8d4235cc72",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{PROJECT_TITLE}} · PCB方案设计</title><link rel="stylesheet" href="design-nav.css"></head><body>
+<button class="mobile-nav-toggle" aria-expanded="false" aria-controls="document-nav">☰ 导航</button>
+<aside class="sidebar" id="document-nav"><a class="brand" href="index.html"><span class="brand-mark">▤</span><span>{{PROJECT_TITLE}}<br><small>硬件设计</small></span></a><nav class="doc-nav" aria-label="设计文档"><a class="active" aria-current="page" href="index.html"><b>01</b> PCB方案设计</a><a href="schematic.html"><b>02</b> 原理图设计</a><span class="stage-pending"><b>03</b> PCB设计 · 待开展</span></nav><p class="nav-label">本页</p><nav class="toc"><a href="#architecture" data-section="architecture">PCB方案图</a><a href="#controllers" data-section="controllers">MCU与外设</a><a href="#pins" data-section="pins">引脚定义图</a><a href="#power" data-section="power">电源预算</a><a href="#evidence" data-section="evidence">依据与未决项</a></nav><div class="nav-foot">{{REVISION}}</div></aside>
+<main class="document-main"><header class="page-heading"><div class="breadcrumb">硬件设计 / PCB方案设计</div><h1>{{PROJECT_TITLE}} · PCB方案设计</h1><p>{{DESIGN_SCOPE}}</p></header>
+<section class="section-card" id="architecture"><div class="section-head"><h2>PCB方案图</h2></div><div class="section-body">{{EDITABLE_ARCHITECTURE_SVG}}</div></section>
+<section class="section-card" id="controllers"><div class="section-head"><h2>MCU与外设</h2></div><div class="section-body">{{CONTROLLERS_AND_PERIPHERALS}}</div></section>
+<section class="section-card" id="pins"><div class="section-head"><h2>引脚定义图与资源预算</h2></div><div class="section-body">{{PIN_DIAGRAM_AND_BUDGET}}</div></section>
+<section class="section-card" id="power"><div class="section-head"><h2>电源树与预算</h2></div><div class="section-body">{{POWER_TREE_AND_BUDGET}}</div></section>
+<section class="section-card" id="evidence"><div class="section-head"><h2>依据与未决项</h2></div><div class="section-body">{{EVIDENCE_AND_OPEN_ITEMS}}</div></section>
+</main><script src="design-nav.js"></script></body></html>

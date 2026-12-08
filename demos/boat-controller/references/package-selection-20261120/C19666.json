@@ -1,0 +1,22 @@
+{
+  "code": "C19666",
+  "mpn": "CL10A475KO8NNNC",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "Samsung Electro-Mechanics"
+  },
+  "properties": {
+    "Package": "0603",
+    "Capacitance": "4.7uF",
+    "Temperature Coefficient": "X5R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "16V"
+  },
+  "description": "4.7uF ±10% 16V Ceramic Capacitor X5R 0603",
+  "url": "https://www.lcsc.com/product-detail/C19666.html",
+  "parsedAt": "2026-11-20T03:37:51.899658+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C19666.html",
+  "archiveSha256": "de5a6528b33ed3d422ea62304d9defddf0e501989c9a5fefdcde5c3b4a04d2e2",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

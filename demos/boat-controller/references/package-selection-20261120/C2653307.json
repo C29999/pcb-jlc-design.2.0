@@ -1,0 +1,27 @@
+{
+  "code": "C2653307",
+  "mpn": "TCA9543APWR",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "TI"
+  },
+  "properties": {
+    "Package": "TSSOP-14",
+    "Type": "Bus Switch",
+    "Number of Channels": "-",
+    "Voltage - Supply": "1.65V~5.5V",
+    "Operating Temperature": "-40℃~+85℃",
+    "Quiescent Current": "2uA",
+    "Current - Output High(IOH)": "10uA",
+    "Propagation Delay": "1ns@5.5V,50pF",
+    "Function": "Level shifting;Hot-swap protection",
+    "Current - Output Low(IOL)": "3mA"
+  },
+  "description": "1.65V~5.5V 2uA 1ns@5.5V,50pF TSSOP-14 Signal Switches, Multiplexers, Decoders RoHS",
+  "url": "https://www.lcsc.com/product-detail/C2653307.html",
+  "parsedAt": "2026-11-20T03:45:34.047386+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C2653307.html",
+  "archiveSha256": "62fea987e93ad76263ea9a608a73cead6dbb0cf294f50025f4746ebb97c5e0dc",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

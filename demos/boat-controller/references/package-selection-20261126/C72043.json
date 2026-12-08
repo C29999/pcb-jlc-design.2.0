@@ -1,0 +1,31 @@
+{
+  "code": "C72043",
+  "mpn": "19-217/GHC-YR1S2/3T",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "EVERLIGHT"
+  },
+  "properties": {
+    "Package": "0603",
+    "Installation method": "-",
+    "Color Temperature": "-",
+    "Peak Wavelength": "518nm",
+    "Lens Color": "Water Clear",
+    "Luminous Intensity": "199mcd",
+    "Viewing Angle": "120°",
+    "Forward Current": "20mA",
+    "Illumination Color": "Emerald Green",
+    "Lamp Holder Type": "-",
+    "Voltage - Forward(Vf)": "3.3V",
+    "Operating Temperature": "-40℃~+85℃",
+    "Wavelength": "520nm~535nm",
+    "Diode Configuration": "Discrete Diode"
+  },
+  "description": "Emerald Green 518nm LED Indication - Discrete 3.3V 0603",
+  "url": "https://www.lcsc.com/product-detail/C72043.html",
+  "parsedAt": "2026-11-26T06:53:08.347098+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261126/C72043.html",
+  "archiveSha256": "6172f7dd8c6e1d9bd875820f53c778d62553e9beebc5f2227a0d8c53ce1bfb56",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-04",
+  "scope": "Public demo packaging and generated-design checks; native DRC is failed; hardware not tested",
+  "build": "passed",
+  "npm_test": "passed",
+  "source_files_preserved": 149,
+  "source_git_state_preserved": true,
+  "source_electrical_content_unchanged": true,
+  "source_net_index_unchanged": true,
+  "browser_visual_check": {
+    "renderer": "local Chrome headless",
+    "viewport": "1440x1100",
+    "pages": [
+      "index.html",
+      "design/无人船统一主板方案.html",
+      "design/原理图设计.html"
+    ],
+    "result": "Rendered and visually inspected; schematic overview uses zoom/module navigation for detail"
+  },
+  "checks": {
+    "battery-margin": {
+      "method": "Static DC calculation, not SPICE or bench verification"
+    },
+    "capacitor-polarity-check": {
+      "passed": true
+    },
+    "design-check": {
+      "method": "jsdom and standalone single SVG/connection consistency; no browser/network; not EDA ERC/DRC",
+      "passed": 35,
+      "failed": 0,
+      "counts": {
+        "sheets": 1,
+        "domains": 6,
+        "panels": 36,
+        "components": 243,
+        "physical": 236,
+        "nets": 197,
+        "f4Pins": 100,
+        "p4Pads": 88
+      }
+    },
+    "electrical-consistency-check": {
+      "method": "Read-only JSON endpoint and SVG symbol consistency; not EDA ERC/DRC or hardware validation",
+      "errors": [],
+      "component_count": 243,
+      "network_count": 197,
+      "html_data_matches": true,
+      "net_index_matches": true
+    },
+    "native-archive-check": {
+      "status": "passed"
+    },
+    "p4c5-download-check": {
+      "method": "Generated connectivity and steady-state switch-path regression; not silicon, transition timing, EDA or physical flashing validation",
+      "passed": 8,
+      "failed": 0
+    },
+    "package-selection-check": {
+      "method": "Historical supplier-field consistency and omitted-source register; original supplier pages/mechanical PDFs are NOT reverified; authorized value changes and the authorized IMU/LED rework (REWORK references excluded, new nets enumerated) with normalized baseline pin/network/assembly/switch and TEL $NETS connectivity equality; generated BOM and jsdom UI checks. Not EDA binding, SPICE, procurement approval or physical validation.",
+      "passed": 13,
+      "failed": 0
+    },
+    "pin-sync-check": {
+      "method": "jsdom; owned inline script only; no browser or network",
+      "passed": 17
+    },
+    "reader-ui-check": {
+      "method": "jsdom + SVG consistency, no browser or EDA validation",
+      "passed": 15,
+      "failed": 0
+    },
+    "schematic-package-labels-check": {
+      "method": "Delivered inline SVG/data consistency, conservative navigation bounds and jsdom interactions; browser text/geometry QA reported separately; no EDA footprint binding or electrical validation",
+      "passed": 45,
+      "failed": 0
+    },
+    "telesis-netlist-check": {
+      "method": "Independent TEL parse and full physical-node/source equality; no EDA importer or footprint validation",
+      "passed": true,
+      "components": 236,
+      "nets": 197
+    }
+  },
+  "input_sha256": {
+    "design/无人船_整板_原理图连接表.json": "0bead19b15b5bf12e242d20be5b51e138c8dccad2481a4bb8b2ff6cabd28214a",
+    "design/无人船_整板_RevF.tel": "7cd3e85a20fd73fb7400c064f0db72b8ba1c6a90042c3ec239cb1760b25d6f0b",
+    "design/原理图设计.html": "5527335eb6eb970e4c6013d43551b25c581e25afb9611283a668063360eb7e01",
+    "design/无人船统一主板方案.html": "f1a08bb073d804c861819b7be7123eccc17baee76ad95e7c1d7b9a1f0ba8ede2",
+    "scripts/run_revf_simulation.py": "d9397aea5c8a62574a5a8e469e34926ce816c10547485aa216c49c54e6b98fa5",
+    "scripts/run_revf_communications.py": "ebbfc8d114a69a7d8091a3414fa3dcaa973dc328112c905e07297a9335d77ad6",
+    "native/boat-controller-20261204.epro": "bc227f00ed5dac62489e5a65920ce91ffd5f512e731ad97c03eed98f49b32f53"
+  },
+  "simulation": {
+    "power_required_runs": 11,
+    "communications_runs": 3,
+    "connectivity_passed": 141,
+    "reset_dc_failed_conditions": 11,
+    "reset_transient_failed_conditions": 1,
+    "scope": "Behavioral/averaged/passive networks only"
+  },
+  "native_drc": {
+    "state": "failed",
+    "violations": 233,
+    "safe_spacing": 28,
+    "differential_pair": 1,
+    "no_connection": 203,
+    "netlist_error": 1
+  },
+  "clean_checkout": {
+    "status": "passed",
+    "source": "git checkout-index --all from the staged release tree",
+    "commands": [
+      "npm ci --ignore-scripts --no-audit --no-fund",
+      "node scripts/check_workspace.cjs",
+      "npm run build",
+      "npm test",
+      "python -X utf8 scripts/check_native_archive.py"
+    ],
+    "design_artifacts_byte_identical": 30,
+    "input_hashes_verified": 7,
+    "scope": "Fresh dependency install, local HTML, regenerated design, static/UI checks and native archive structure. Simulation was run separately in the release copy; native EDA import and hardware are not tested."
+  }
+}

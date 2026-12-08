@@ -1,0 +1,158 @@
+{
+  "method": "jsdom and standalone single SVG/connection consistency; no browser/network; not EDA ERC/DRC",
+  "generatedAt": "2026-12-04T03:05:35.406Z",
+  "counts": {
+    "sheets": 1,
+    "domains": 6,
+    "panels": 36,
+    "components": 243,
+    "physical": 236,
+    "nets": 197,
+    "f4Pins": 100,
+    "p4Pads": 88
+  },
+  "passed": 35,
+  "failed": 0,
+  "results": [
+    {
+      "name": "One board SVG exposes all six functional domains without a sheet selector or hidden sections",
+      "passed": true
+    },
+    {
+      "name": "Embedded single SVG equals the standalone whole-board output, ignoring runtime zoom",
+      "passed": true
+    },
+    {
+      "name": "IDs, panels and component references are unique and all panels are navigable",
+      "passed": true
+    },
+    {
+      "name": "F4 100 pins and P4 88 module pads preserve verified source numbering/names",
+      "passed": true
+    },
+    {
+      "name": "P4C5 is one four-sided symbol with all 88 visible pad names, numbers and unchanged networks",
+      "passed": true
+    },
+    {
+      "name": "Endpoint table exactly reconstructs from component pins and excludes every NC",
+      "passed": true
+    },
+    {
+      "name": "Rendered networks/wires resolve to their domains and NC counts match every pin",
+      "passed": true
+    },
+    {
+      "name": "Battery sense draws the full PC0 path inside its visible panel",
+      "passed": true
+    },
+    {
+      "name": "Whole-board battery symbols follow package pin order with every pin connected and clear routing",
+      "passed": true
+    },
+    {
+      "name": "Derived battery page preserves package pin order, pin networks and clear routing",
+      "passed": true
+    },
+    {
+      "name": "CAN uses separate MCU-side TX/RX and shared cross-region H/L with USB-CAN port",
+      "passed": true
+    },
+    {
+      "name": "Three independent RS485 buses preserve BMS/ultrasonic/tether ownership and five sensor taps",
+      "passed": true
+    },
+    {
+      "name": "J601 2×4 keeps the fixed pin order and selects SPI / UART / I²C only through 0Ω links",
+      "passed": true
+    },
+    {
+      "name": "Six test LEDs each carry a 1kΩ series resistor and return to the single GND",
+      "passed": true
+    },
+    {
+      "name": "Only the unified GND network exists and the three return zones stay layout notes",
+      "passed": true
+    },
+    {
+      "name": "SD supply, six signals and card-detect are DNP-separated; pad66 stays NC",
+      "passed": true
+    },
+    {
+      "name": "Five PWM and LED are F4 outputs; pump is P4; connectors carry control not motor power",
+      "passed": true
+    },
+    {
+      "name": "USB camera uses dedicated HS pads, controlled VBUS and 10uF bypass; CSI/DVP reservations use plain text",
+      "passed": true
+    },
+    {
+      "name": "Camera expander unused inputs have four 100k pulls and mux has reset/separate channels",
+      "passed": true
+    },
+    {
+      "name": "One protected battery input feeds a switched, scaled ADC channel",
+      "passed": true
+    },
+    {
+      "name": "Both independent SCT2650 candidate bucks match the verified pin table and reference networks",
+      "passed": true
+    },
+    {
+      "name": "Domain navigation only zooms and pans the continuous board, preserving all six regions",
+      "passed": true
+    },
+    {
+      "name": "Every sidebar module pans to its global coordinates and updates URL/dropdown/active state",
+      "passed": true
+    },
+    {
+      "name": "Location dropdown and zoom controls operate on one board with predictable limits and fit reset",
+      "passed": true
+    },
+    {
+      "name": "Ctrl/Meta wheel zooms around the cursor while ordinary wheel remains native",
+      "passed": true
+    },
+    {
+      "name": "Blank-area pointer dragging pans only the active pointer and stops on release/cancel",
+      "passed": true
+    },
+    {
+      "name": "CAN highlight crosses functional regions and endpoint dialog pans to P4 transceiver",
+      "passed": true
+    },
+    {
+      "name": "Enter/Space dialogs list exact AIS/LED/IMU endpoints and close correctly",
+      "passed": true
+    },
+    {
+      "name": "Source dialog preserves boundaries and query deep-links pan to modules or regions",
+      "passed": true
+    },
+    {
+      "name": "All four legacy P4-unit deep links resolve to the single P4C5 module and preserve the full board",
+      "passed": true
+    },
+    {
+      "name": "BOM download contains each physical part once, correct DNP state, and no virtual ports",
+      "passed": true
+    },
+    {
+      "name": "JSON export round-trips and whole-board SVG export keeps all regions without live zoom/highlight",
+      "passed": true
+    },
+    {
+      "name": "Print action uses a single large sheet with no forced region page breaks",
+      "passed": true
+    },
+    {
+      "name": "Editable PCB still matches SVG and AIS label save/cancel works only in memory",
+      "passed": true
+    },
+    {
+      "name": "No runtime jsdom/window errors during all interactions",
+      "passed": true
+    }
+  ]
+}

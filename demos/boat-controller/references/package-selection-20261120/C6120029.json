@@ -1,0 +1,22 @@
+{
+  "code": "C6120029",
+  "mpn": "CGA1210X7R106K630RT",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "HRE"
+  },
+  "properties": {
+    "Package": "1210",
+    "Capacitance": "10uF",
+    "Temperature Coefficient": "X7R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "63V"
+  },
+  "description": "10uF ±10% 63V Ceramic Capacitor X7R 1210",
+  "url": "https://www.lcsc.com/product-detail/C6120029.html",
+  "parsedAt": "2026-11-20T03:56:12.125717+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C6120029.html",
+  "archiveSha256": "4540903ab95bdf3c52b792dfa2cf3b195f263caff8bd9db17f21721e1fcf1520",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

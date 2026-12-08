@@ -1,0 +1,27 @@
+{
+  "code": "C783615",
+  "mpn": "TCA9534PWR",
+  "manufacturer": {
+    "@type": "Brand",
+    "name": "TI"
+  },
+  "properties": {
+    "Package": "TSSOP-16",
+    "Operating Temperature": "-40℃~+85℃",
+    "Interrupt Output": "Interrupt Output",
+    "Number of I/O": "8",
+    "Features": "Reset function;Built-in LED driver;Cascade and address expansion",
+    "Voltage - Supply": "1.65V~5.5V",
+    "Quiescent Supply Current": "1.5uA",
+    "Number of Supporting Devices": "8",
+    "Current - Output High(IOH)": "10mA",
+    "Interface": "I2C"
+  },
+  "description": "8 I2C TSSOP-16 I/O Expanders RoHS",
+  "url": "https://www.lcsc.com/product-detail/C783615.html",
+  "parsedAt": "2026-11-20T03:37:39.870516+00:00",
+  "verificationScope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘",
+  "archivedSnapshot": "references/package-selection-20261120/C783615.html",
+  "archiveSha256": "9e68f74a2ab228fc0e6f23e0f4a346acec7ad6174a823bf6efb18898ec3b28c5",
+  "publicDemoScope": "Historical identity/parameter record only. The archived page is not redistributed or independently reverified by the demo."
+}

@@ -1,0 +1,7127 @@
+{
+  "title": "无人船统一主板 STM32F4 主控与接口原理图",
+  "revision": "Rev F / 2026-11-18",
+  "status": "方案评审稿，未完成EDA/电气验证",
+  "part": "STM32F407VET6",
+  "package": "LQFP100",
+  "width": 3600,
+  "height": 2546,
+  "packageAnnotations": {
+    "groups": [
+      {
+        "id": "power",
+        "title": "01  F4 供电与去耦",
+        "x": 40,
+        "y": 160,
+        "w": 1040,
+        "h": 570,
+        "refs": [
+          "C101",
+          "C102",
+          "C103",
+          "C104",
+          "C105",
+          "C106",
+          "C107",
+          "C108",
+          "C109",
+          "C110",
+          "C111"
+        ]
+      },
+      {
+        "id": "system",
+        "title": "02  时钟 / 复位 / 启动 / SWD",
+        "x": 40,
+        "y": 750,
+        "w": 1040,
+        "h": 580,
+        "refs": [
+          "R101",
+          "C112",
+          "R102",
+          "C113",
+          "R103",
+          "R104",
+          "J101",
+          "Y101",
+          "C114",
+          "C115"
+        ]
+      },
+      {
+        "id": "analog",
+        "title": "03  电池 ADC / GPS / 声纳业务口",
+        "x": 40,
+        "y": 1350,
+        "w": 1040,
+        "h": 550,
+        "refs": [
+          "J301",
+          "J302"
+        ]
+      },
+      {
+        "id": "mcu",
+        "title": "04  U1 · STM32F407VET6 / LQFP100",
+        "x": 1100,
+        "y": 160,
+        "w": 1380,
+        "h": 1740,
+        "refs": [
+          "U1"
+        ]
+      },
+      {
+        "id": "can",
+        "title": "05  STM32 CAN1 · 双 MCU + USB-CAN",
+        "x": 2500,
+        "y": 160,
+        "w": 1060,
+        "h": 410,
+        "refs": [
+          "U2",
+          "C201",
+          "R201",
+          "J201",
+          "R202"
+        ]
+      },
+      {
+        "id": "bms",
+        "title": "06  电池 BMS · USART2 / RS485",
+        "x": 2500,
+        "y": 590,
+        "w": 1060,
+        "h": 430,
+        "refs": [
+          "U3",
+          "R211",
+          "C211",
+          "J211",
+          "R212"
+        ]
+      },
+      {
+        "id": "pwm",
+        "title": "07  五路 PWM 七针口 + LED",
+        "x": 2500,
+        "y": 1040,
+        "w": 1060,
+        "h": 380,
+        "refs": [
+          "R401",
+          "R402",
+          "R403",
+          "R404",
+          "R405",
+          "J401",
+          "R406",
+          "J406"
+        ]
+      },
+      {
+        "id": "sensors",
+        "title": "08  传感器端口 / 五个 RS485 超声波",
+        "x": 2500,
+        "y": 1440,
+        "w": 1060,
+        "h": 980,
+        "refs": [
+          "J501",
+          "R501",
+          "R502",
+          "J510",
+          "J511",
+          "J512",
+          "J513",
+          "J514"
+        ]
+      },
+      {
+        "id": "ultrasonic",
+        "title": "09  超声波 · USART3 / 独立 RS485",
+        "x": 40,
+        "y": 1920,
+        "w": 1040,
+        "h": 500,
+        "refs": [
+          "U4",
+          "R513",
+          "C501",
+          "R514"
+        ]
+      },
+      {
+        "id": "servo",
+        "title": "10  两路舵机 · TIM3 CH1 / CH2",
+        "x": 1100,
+        "y": 1920,
+        "w": 1380,
+        "h": 500,
+        "refs": [
+          "R407",
+          "J407",
+          "R409",
+          "C407",
+          "R408",
+          "J408",
+          "R410",
+          "C408"
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "ref": "C101",
+        "panel": "power",
+        "x": 332,
+        "y": 360,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C102",
+        "panel": "power",
+        "x": 447,
+        "y": 360,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C103",
+        "panel": "power",
+        "x": 562,
+        "y": 360,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C104",
+        "panel": "power",
+        "x": 677,
+        "y": 360,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C105",
+        "panel": "power",
+        "x": 792,
+        "y": 360,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C106",
+        "panel": "power",
+        "x": 907,
+        "y": 360,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C107",
+        "panel": "power",
+        "x": 1024,
+        "y": 360,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C108",
+        "panel": "power",
+        "x": 172,
+        "y": 560.5,
+        "w": 54,
+        "h": 18,
+        "status": "条件候选"
+      },
+      {
+        "ref": "C109",
+        "panel": "power",
+        "x": 416,
+        "y": 560.5,
+        "w": 54,
+        "h": 18,
+        "status": "条件候选"
+      },
+      {
+        "ref": "C110",
+        "panel": "power",
+        "x": 656,
+        "y": 560.5,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C111",
+        "panel": "power",
+        "x": 881,
+        "y": 560.5,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R101",
+        "panel": "system",
+        "x": 213.5,
+        "y": 860,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C112",
+        "panel": "system",
+        "x": 420,
+        "y": 941.5,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R102",
+        "panel": "system",
+        "x": 535,
+        "y": 943,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C113",
+        "panel": "system",
+        "x": 580,
+        "y": 1057,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R103",
+        "panel": "system",
+        "x": 596,
+        "y": 1201.5,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R104",
+        "panel": "system",
+        "x": 816,
+        "y": 1199,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "J101",
+        "panel": "system",
+        "x": 934,
+        "y": 841,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "Y101",
+        "panel": "system",
+        "x": 252,
+        "y": 1114,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "C114",
+        "panel": "system",
+        "x": 176,
+        "y": 1184.5,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "C115",
+        "panel": "system",
+        "x": 391,
+        "y": 1184.5,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "J301",
+        "panel": "analog",
+        "x": 958,
+        "y": 1584,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "J302",
+        "panel": "analog",
+        "x": 958,
+        "y": 1737,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "U1",
+        "panel": "mcu",
+        "x": 1763,
+        "y": 848,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "U2",
+        "panel": "can",
+        "x": 2850.5,
+        "y": 252,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C201",
+        "panel": "can",
+        "x": 2582,
+        "y": 426,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R201",
+        "panel": "can",
+        "x": 3074,
+        "y": 283,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "J201",
+        "panel": "can",
+        "x": 3451,
+        "y": 305,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "R202",
+        "panel": "can",
+        "x": 3251,
+        "y": 432,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "U3",
+        "panel": "bms",
+        "x": 2850.5,
+        "y": 682,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R211",
+        "panel": "bms",
+        "x": 2582,
+        "y": 856,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C211",
+        "panel": "bms",
+        "x": 3102,
+        "y": 713,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "J211",
+        "panel": "bms",
+        "x": 3451,
+        "y": 735,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "R212",
+        "panel": "bms",
+        "x": 3251,
+        "y": 862,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R401",
+        "panel": "pwm",
+        "x": 2866.5,
+        "y": 1207,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R402",
+        "panel": "pwm",
+        "x": 2866.5,
+        "y": 1237,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R403",
+        "panel": "pwm",
+        "x": 2866.5,
+        "y": 1267,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R404",
+        "panel": "pwm",
+        "x": 2866.5,
+        "y": 1297,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R405",
+        "panel": "pwm",
+        "x": 2866.5,
+        "y": 1327,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "J401",
+        "panel": "pwm",
+        "x": 3121,
+        "y": 1102,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "R406",
+        "panel": "pwm",
+        "x": 3311.5,
+        "y": 1118,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "J406",
+        "panel": "pwm",
+        "x": 3454,
+        "y": 1099,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "J501",
+        "panel": "sensors",
+        "x": 3404,
+        "y": 1518,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "R501",
+        "panel": "sensors",
+        "x": 3173.5,
+        "y": 1601,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R502",
+        "panel": "sensors",
+        "x": 3173.5,
+        "y": 1644,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "J510",
+        "panel": "sensors",
+        "x": 2591.5,
+        "y": 1914,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "J511",
+        "panel": "sensors",
+        "x": 2781.5,
+        "y": 1914,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "J512",
+        "panel": "sensors",
+        "x": 2971.5,
+        "y": 1914,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "J513",
+        "panel": "sensors",
+        "x": 3161.5,
+        "y": 1914,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "J514",
+        "panel": "sensors",
+        "x": 3351.5,
+        "y": 1914,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "U4",
+        "panel": "ultrasonic",
+        "x": 390.5,
+        "y": 2012,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R513",
+        "panel": "ultrasonic",
+        "x": 122,
+        "y": 2186,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C501",
+        "panel": "ultrasonic",
+        "x": 701,
+        "y": 2043,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R514",
+        "panel": "ultrasonic",
+        "x": 771,
+        "y": 2192,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R407",
+        "panel": "servo",
+        "x": 1331,
+        "y": 2137,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "J407",
+        "panel": "servo",
+        "x": 1674,
+        "y": 2008,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "R409",
+        "panel": "servo",
+        "x": 1420,
+        "y": 2210,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C407",
+        "panel": "servo",
+        "x": 1230,
+        "y": 2084.5,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "R408",
+        "panel": "servo",
+        "x": 2001,
+        "y": 2137,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "J408",
+        "panel": "servo",
+        "x": 2344,
+        "y": 2008,
+        "w": 42,
+        "h": 18,
+        "status": "待选型"
+      },
+      {
+        "ref": "R410",
+        "panel": "servo",
+        "x": 2090,
+        "y": 2210,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      },
+      {
+        "ref": "C408",
+        "panel": "servo",
+        "x": 1900,
+        "y": 2084.5,
+        "w": 54,
+        "h": 18,
+        "status": "商品已核对"
+      }
+    ],
+    "red": "#b51f2d",
+    "placement": "inline-above-component"
+  },
+  "components": [
+    {
+      "ref": "PWR1",
+      "value": "电源页端口",
+      "footprint": "跨页端口，无物理封装",
+      "pins": {
+        "1": {
+          "name": "+3V3",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "电源页提供稳定3.3V",
+      "kind": "page-port",
+      "area": "01  F4 供电与去耦",
+      "assembly": "逻辑端口"
+    },
+    {
+      "ref": "C101",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "分别靠近U1.11；有效电容量与耐压按数据手册",
+      "kind": "physical",
+      "area": "01  F4 供电与去耦",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C101",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "C102",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "分别靠近U1.19；有效电容量与耐压按数据手册",
+      "kind": "physical",
+      "area": "01  F4 供电与去耦",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C102",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "C103",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "分别靠近U1.28；有效电容量与耐压按数据手册",
+      "kind": "physical",
+      "area": "01  F4 供电与去耦",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C103",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "C104",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "分别靠近U1.50；有效电容量与耐压按数据手册",
+      "kind": "physical",
+      "area": "01  F4 供电与去耦",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C104",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "C105",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "分别靠近U1.75；有效电容量与耐压按数据手册",
+      "kind": "physical",
+      "area": "01  F4 供电与去耦",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C105",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "C106",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "分别靠近U1.100；有效电容量与耐压按数据手册",
+      "kind": "physical",
+      "area": "01  F4 供电与去耦",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C106",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "C107",
+      "value": "4.7µF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻容；封装与耐压待BOM冻结",
+      "kind": "physical",
+      "area": "01  F4 供电与去耦",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C107",
+        "expectedDesignValue": "4.7µF",
+        "manufacturer": "Samsung Electro-Mechanics",
+        "mpn": "CL10A475KO8NNNC",
+        "lcscCode": "C19666",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C19666.html",
+            "file": "references/package-selection-20261120/C19666.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:51.899658+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C19666.html",
+            "archiveSha256": "de5a6528b33ed3d422ea62304d9defddf0e501989c9a5fefdcde5c3b4a04d2e2"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "4.7uF",
+          "Temperature Coefficient": "X5R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "16V"
+        }
+      }
+    },
+    {
+      "ref": "C108",
+      "value": "2.2µF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "VCAP1"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "DS8626 Rev12 p84 表16：2.2µF，ESR<2Ω；料号/有效容量待定",
+      "kind": "physical",
+      "area": "01  F4 供电与去耦",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C108",
+        "expectedDesignValue": "2.2µF",
+        "manufacturer": "Samsung Electro-Mechanics",
+        "mpn": "CL10A225KO8NNNC",
+        "lcscCode": "C23630",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C23630.html",
+            "file": "references/package-selection-20261120/C23630.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:53.182441+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C23630.html",
+            "archiveSha256": "56ebf757c21fee4223f34b92acb2cb8f7a99b9ee3fe12b2b57faa8a7ed951120"
+          }
+        ],
+        "selectionStatus": "条件候选",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "标称2.2µF/16V X5R；VCAP工作偏压下有效容量及ESR<2Ω仍须按ST要求确认。",
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "2.2uF",
+          "Temperature Coefficient": "X5R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "16V"
+        }
+      }
+    },
+    {
+      "ref": "C109",
+      "value": "2.2µF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "VCAP2"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "DS8626 Rev12 p84 表16：2.2µF，ESR<2Ω；料号/有效容量待定",
+      "kind": "physical",
+      "area": "01  F4 供电与去耦",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C109",
+        "expectedDesignValue": "2.2µF",
+        "manufacturer": "Samsung Electro-Mechanics",
+        "mpn": "CL10A225KO8NNNC",
+        "lcscCode": "C23630",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C23630.html",
+            "file": "references/package-selection-20261120/C23630.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:53.182441+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C23630.html",
+            "archiveSha256": "56ebf757c21fee4223f34b92acb2cb8f7a99b9ee3fe12b2b57faa8a7ed951120"
+          }
+        ],
+        "selectionStatus": "条件候选",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "标称2.2µF/16V X5R；VCAP工作偏压下有效容量及ESR<2Ω仍须按ST要求确认。",
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "2.2uF",
+          "Temperature Coefficient": "X5R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "16V"
+        }
+      }
+    },
+    {
+      "ref": "C110",
+      "value": "1µF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "VDDA"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻容；封装与耐压待BOM冻结",
+      "kind": "physical",
+      "area": "01  F4 供电与去耦",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C110",
+        "expectedDesignValue": "1µF",
+        "manufacturer": "Samsung Electro-Mechanics",
+        "mpn": "CL10A105KB8NNNC",
+        "lcscCode": "C15849",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C15849.html",
+            "file": "references/package-selection-20261120/C15849.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:53.147660+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C15849.html",
+            "archiveSha256": "78d03897ebba8e49e8a19c4163362e54ed882f0ad764f97b0d92259bb2c5baa2"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "1uF",
+          "Temperature Coefficient": "X5R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "C111",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "VDDA"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻容；封装与耐压待BOM冻结",
+      "kind": "physical",
+      "area": "01  F4 供电与去耦",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C111",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "R101",
+      "value": "0Ω",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "VDDA"
+        }
+      },
+      "note": "模拟电源支路；磁珠替代需结合噪声与压降设计",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R101",
+        "expectedDesignValue": "0Ω",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF0000T5E",
+        "lcscCode": "C21189",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C21189.html",
+            "file": "references/package-selection-20261120/C21189.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:40.780564+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C21189.html",
+            "archiveSha256": "b6ed8862ae71f2c5e4291a6dd0af671f2ce0aa072fafc3cb595e89c6439e8459"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "0Ω链路：允许电流须按厂家跳线规格和实际负载核定，不能由功率额定值推算。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "0Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "-",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "C112",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "靠近VBAT pin6",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C112",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "R102",
+      "value": "10k",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "NRST"
+        }
+      },
+      "note": "候选阻值",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R102",
+        "expectedDesignValue": "10k",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1002T5E",
+        "lcscCode": "C25804",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C25804.html",
+            "file": "references/package-selection-20261120/C25804.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.504024+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C25804.html",
+            "archiveSha256": "19f83264b33c281e7c9bca978785dabba4bdd58dca89abc5cc301476a1f40ccf"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "10kΩ",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "C113",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "NRST"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻容；封装与耐压待BOM冻结",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C113",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "R103",
+      "value": "10k",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "BOOT0"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻值",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R103",
+        "expectedDesignValue": "10k",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1002T5E",
+        "lcscCode": "C25804",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C25804.html",
+            "file": "references/package-selection-20261120/C25804.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.504024+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C25804.html",
+            "archiveSha256": "19f83264b33c281e7c9bca978785dabba4bdd58dca89abc5cc301476a1f40ccf"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "10kΩ",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "R104",
+      "value": "10k",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "BOOT1"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻值",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R104",
+        "expectedDesignValue": "10k",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1002T5E",
+        "lcscCode": "C25804",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C25804.html",
+            "file": "references/package-selection-20261120/C25804.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.504024+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C25804.html",
+            "archiveSha256": "19f83264b33c281e7c9bca978785dabba4bdd58dca89abc5cc301476a1f40ccf"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "10kΩ",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "J101",
+      "value": "SWD / VTref",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "+3V3",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "SWDIO",
+          "net": "SWDIO"
+        },
+        "3": {
+          "name": "SWCLK",
+          "net": "SWCLK"
+        },
+        "4": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "5": {
+          "name": "NRST",
+          "net": "NRST"
+        }
+      },
+      "note": "项目自定义1x5针序；+3V3是目标参考电压，不给目标板反向供电",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J101",
+        "expectedDesignValue": "SWD / VTref",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "supplierProperties": null,
+        "previousSelection": {
+          "ref": "J101",
+          "expectedDesignValue": "SWD / VTref",
+          "manufacturer": "Ckmtw",
+          "mpn": "B-2100S05P-A110",
+          "lcscCode": "C124379",
+          "supplierPackage": "Through Hole,P=2.54mm",
+          "recommendedFootprint": "通孔排针1×5，P2.54mm，直插",
+          "evidence": [
+            {
+              "kind": "商城快照",
+              "url": "https://www.lcsc.com/product-detail/C124379.html",
+              "file": "references/package-selection-20261120/C124379.json",
+              "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+              "checkedAt": "2026-11-20T03:45:32.990854+00:00",
+              "archivedSnapshot": "references/package-selection-20261120/C124379.html",
+              "archiveSha256": "21123db24b41961acde5fb7cdadf1e1eac61d6e34efe6c1f4988b66ed9a9fb34"
+            },
+            {
+              "kind": "机械图",
+              "file": "docs/source-register.html#source-8202aad57657",
+              "sha256": "53219f777f842b9c4552c9b0cebe7a9b0d3cd4359781e84dc912006c6c6606af",
+              "scope": "已查看第一页机械图；仍须核对所用EDA库和实物焊盘。"
+            }
+          ],
+          "selectionStatus": "商品已核对",
+          "edaBindingStatus": "未绑定；焊盘映射待核",
+          "conditions": [
+            "1×5直针P2.54mm，方针0.64mm；对插6mm/焊接3mm，PCB钻孔与1脚方向待确认；本项目针序并非通用ARM接口。"
+          ],
+          "supplierProperties": {
+            "Package": "Through Hole,P=2.54mm",
+            "Connector Type": "Through Hole",
+            "Voltage Rating (Max)": "250V",
+            "Contact Material": "Brass",
+            "Number of Rows": "1",
+            "Pitch": "2.54mm",
+            "Circluar Pins/Square Pins": "Square pin",
+            "Current Rating": "3A",
+            "Insulation Height": "2.54mm",
+            "Length of Mating Pin": "6mm",
+            "Number of PINs": "5P",
+            "Operating Temperature": "-40℃~+105℃",
+            "Length of End Connection Pin": "3mm",
+            "Contact Plating": "Gold",
+            "Color": "Black",
+            "Pin Structure": "1x5P",
+            "Row Spacing": "-"
+          }
+        },
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "Y101",
+      "value": "8MHz 候选",
+      "footprint": "2端晶体，封装待选",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "HSE_IN"
+        },
+        "2": {
+          "name": "2",
+          "net": "HSE_OUT"
+        }
+      },
+      "note": "频率候选；晶体料号/CL/ESR及负阻验证未定",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "Y101",
+        "expectedDesignValue": "8MHz 候选",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "2端晶体，封装待选",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "8MHz候选，需晶体CL、ESR、驱动等级、温漂及ST起振裕量；不能仅按频率定料。"
+        ]
+      }
+    },
+    {
+      "ref": "C114",
+      "value": "CL待定",
+      "footprint": "0603候选",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "HSE_IN"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻容；封装与耐压待BOM冻结",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C114",
+        "expectedDesignValue": "CL待定",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "0603候选",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "需先确定Y101的CL及PCB寄生，再计算晶体负载电容；容量/封装/C编号待选。"
+        ]
+      }
+    },
+    {
+      "ref": "C115",
+      "value": "CL待定",
+      "footprint": "0603候选",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "HSE_OUT"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻容；封装与耐压待BOM冻结",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C115",
+        "expectedDesignValue": "CL待定",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "0603候选",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "需先确定Y101的CL及PCB寄生，再计算晶体负载电容；容量/封装/C编号待选。"
+        ]
+      }
+    },
+    {
+      "ref": "TP101",
+      "value": "BOOT0测试点",
+      "footprint": "PCB测试焊盘；尺寸/阻焊开窗待夹具确认",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "BOOT0"
+        }
+      },
+      "note": "测试夹具入口；不加专用串口",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "TP101",
+        "expectedDesignValue": "BOOT0测试点",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "PCB测试焊盘；尺寸/阻焊开窗待夹具确认",
+        "evidence": [],
+        "selectionStatus": "不适用",
+        "edaBindingStatus": "PCB测试焊盘待定义",
+        "conditions": [
+          "按裸PCB测试焊盘处理，不对应外购器件C编号；夹具、可达性和尺寸待定义。"
+        ]
+      }
+    },
+    {
+      "ref": "TP102",
+      "value": "NRST测试点",
+      "footprint": "PCB测试焊盘；尺寸/阻焊开窗待夹具确认",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "NRST"
+        }
+      },
+      "note": "测试夹具入口；不加专用串口",
+      "kind": "physical",
+      "area": "02  时钟 / 复位 / 启动 / SWD",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "TP102",
+        "expectedDesignValue": "NRST测试点",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "PCB测试焊盘；尺寸/阻焊开窗待夹具确认",
+        "evidence": [],
+        "selectionStatus": "不适用",
+        "edaBindingStatus": "PCB测试焊盘待定义",
+        "conditions": [
+          "按裸PCB测试焊盘处理，不对应外购器件C编号；夹具、可达性和尺寸待定义。"
+        ]
+      }
+    },
+    {
+      "ref": "P_BAT_ADC",
+      "value": "电池采样跨区口",
+      "footprint": "跨页端口，无物理封装",
+      "pins": {
+        "1": {
+          "name": "ADC",
+          "net": "BAT_ADC"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "PC0 / pin15 / ADC1_IN10；来自电池采样区R304输出，MCU与电池共地；仅粗略SOC，不测电流或容量",
+      "kind": "page-port",
+      "area": "03  电池 ADC / GPS / 声纳业务口",
+      "assembly": "逻辑端口"
+    },
+    {
+      "ref": "J301",
+      "value": "GPS / 水面",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "GPS_TX",
+          "net": "GPS_TX"
+        },
+        "2": {
+          "name": "GPS_RX",
+          "net": "GPS_RX"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "连接器针序为本项目定义，未承诺与外部成品模块兼容",
+      "kind": "physical",
+      "area": "03  电池 ADC / GPS / 声纳业务口",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J301",
+        "expectedDesignValue": "GPS / 水面",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "J302",
+      "value": "声纳候选 TTL",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "SONAR_TX",
+          "net": "SONAR_TX"
+        },
+        "2": {
+          "name": "SONAR_RX",
+          "net": "SONAR_RX"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "仅3V3 UART逻辑接口，供电未接；若模块为RS232/RS485需另增收发器",
+      "kind": "physical",
+      "area": "03  电池 ADC / GPS / 声纳业务口",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J302",
+        "expectedDesignValue": "声纳候选 TTL",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "P_AIS",
+      "value": "AIS 电气层待定",
+      "footprint": "跨页端口，无物理封装",
+      "pins": {
+        "1": {
+          "name": "TX",
+          "net": "AIS_TX"
+        },
+        "2": {
+          "name": "RX",
+          "net": "AIS_RX"
+        }
+      },
+      "note": "仅MCU侧UART5逻辑跨页端口：PC12/pin80 TX、PD2/pin83 RX，均AF8。AIS型号、方向、波特率、协议及供电待定；TTL/RS232/RS422/RS485物理层未锁，无实物连接器或收发器。",
+      "kind": "page-port",
+      "area": "04  U1 · STM32F407VET6 / LQFP100",
+      "assembly": "逻辑端口"
+    },
+    {
+      "ref": "U1",
+      "value": "STM32F407VET6",
+      "footprint": "LQFP-100(14x14)",
+      "pins": {
+        "1": {
+          "name": "PE2",
+          "net": null
+        },
+        "2": {
+          "name": "PE3",
+          "net": "LED_HEARTBEAT"
+        },
+        "3": {
+          "name": "PE4",
+          "net": "LED_IMU"
+        },
+        "4": {
+          "name": "PE5",
+          "net": "PWM5"
+        },
+        "5": {
+          "name": "PE6",
+          "net": "LED_DEPTH"
+        },
+        "6": {
+          "name": "VBAT",
+          "net": "+3V3"
+        },
+        "7": {
+          "name": "PC13-ANTI_TAMP",
+          "net": null
+        },
+        "8": {
+          "name": "PC14-OSC32_IN",
+          "net": null
+        },
+        "9": {
+          "name": "PC15-OSC32_OUT",
+          "net": null
+        },
+        "10": {
+          "name": "VSS",
+          "net": "GND"
+        },
+        "11": {
+          "name": "VDD",
+          "net": "+3V3"
+        },
+        "12": {
+          "name": "PH0-OSC_IN",
+          "net": "HSE_IN"
+        },
+        "13": {
+          "name": "PH1-OSC_OUT",
+          "net": "HSE_OUT"
+        },
+        "14": {
+          "name": "NRST",
+          "net": "NRST"
+        },
+        "15": {
+          "name": "PC0",
+          "net": "BAT_ADC"
+        },
+        "16": {
+          "name": "PC1",
+          "net": null
+        },
+        "17": {
+          "name": "PC2",
+          "net": null
+        },
+        "18": {
+          "name": "PC3",
+          "net": null
+        },
+        "19": {
+          "name": "VDD",
+          "net": "+3V3"
+        },
+        "20": {
+          "name": "VSSA",
+          "net": "GND"
+        },
+        "21": {
+          "name": "VREF+",
+          "net": "VDDA"
+        },
+        "22": {
+          "name": "VDDA",
+          "net": "VDDA"
+        },
+        "23": {
+          "name": "PA0-WKUP",
+          "net": null
+        },
+        "24": {
+          "name": "PA1",
+          "net": null
+        },
+        "25": {
+          "name": "PA2",
+          "net": "BMS_TX"
+        },
+        "26": {
+          "name": "PA3",
+          "net": "BMS_RX"
+        },
+        "27": {
+          "name": "VSS",
+          "net": "GND"
+        },
+        "28": {
+          "name": "VDD",
+          "net": "+3V3"
+        },
+        "29": {
+          "name": "PA4",
+          "net": null
+        },
+        "30": {
+          "name": "PA5",
+          "net": null
+        },
+        "31": {
+          "name": "PA6",
+          "net": "SERVO1"
+        },
+        "32": {
+          "name": "PA7",
+          "net": "SERVO2"
+        },
+        "33": {
+          "name": "PC4",
+          "net": null
+        },
+        "34": {
+          "name": "PC5",
+          "net": null
+        },
+        "35": {
+          "name": "PB0",
+          "net": null
+        },
+        "36": {
+          "name": "PB1",
+          "net": null
+        },
+        "37": {
+          "name": "PB2",
+          "net": "BOOT1"
+        },
+        "38": {
+          "name": "PE7",
+          "net": null
+        },
+        "39": {
+          "name": "PE8",
+          "net": null
+        },
+        "40": {
+          "name": "PE9",
+          "net": "PWM1"
+        },
+        "41": {
+          "name": "PE10",
+          "net": null
+        },
+        "42": {
+          "name": "PE11",
+          "net": "PWM2"
+        },
+        "43": {
+          "name": "PE12",
+          "net": null
+        },
+        "44": {
+          "name": "PE13",
+          "net": "PWM3"
+        },
+        "45": {
+          "name": "PE14",
+          "net": "PWM4"
+        },
+        "46": {
+          "name": "PE15",
+          "net": null
+        },
+        "47": {
+          "name": "PB10",
+          "net": "DEPTH_SCL"
+        },
+        "48": {
+          "name": "PB11",
+          "net": "DEPTH_SDA"
+        },
+        "49": {
+          "name": "VCAP_1",
+          "net": "VCAP1"
+        },
+        "50": {
+          "name": "VDD",
+          "net": "+3V3"
+        },
+        "51": {
+          "name": "PB12",
+          "net": null
+        },
+        "52": {
+          "name": "PB13",
+          "net": null
+        },
+        "53": {
+          "name": "PB14",
+          "net": null
+        },
+        "54": {
+          "name": "PB15",
+          "net": null
+        },
+        "55": {
+          "name": "PD8",
+          "net": "USONIC_TX"
+        },
+        "56": {
+          "name": "PD9",
+          "net": "USONIC_RX"
+        },
+        "57": {
+          "name": "PD10",
+          "net": "USONIC_DE"
+        },
+        "58": {
+          "name": "PD11",
+          "net": null
+        },
+        "59": {
+          "name": "PD12",
+          "net": null
+        },
+        "60": {
+          "name": "PD13",
+          "net": null
+        },
+        "61": {
+          "name": "PD14",
+          "net": null
+        },
+        "62": {
+          "name": "PD15",
+          "net": null
+        },
+        "63": {
+          "name": "PC6",
+          "net": "IMU_TX"
+        },
+        "64": {
+          "name": "PC7",
+          "net": "IMU_RX"
+        },
+        "65": {
+          "name": "PC8",
+          "net": "LED_USONIC"
+        },
+        "66": {
+          "name": "PC9",
+          "net": null
+        },
+        "67": {
+          "name": "PA8",
+          "net": null
+        },
+        "68": {
+          "name": "PA9",
+          "net": "GPS_TX"
+        },
+        "69": {
+          "name": "PA10",
+          "net": "GPS_RX"
+        },
+        "70": {
+          "name": "PA11",
+          "net": null
+        },
+        "71": {
+          "name": "PA12",
+          "net": null
+        },
+        "72": {
+          "name": "PA13",
+          "net": "SWDIO"
+        },
+        "73": {
+          "name": "VCAP_2",
+          "net": "VCAP2"
+        },
+        "74": {
+          "name": "VSS",
+          "net": "GND"
+        },
+        "75": {
+          "name": "VDD",
+          "net": "+3V3"
+        },
+        "76": {
+          "name": "PA14",
+          "net": "SWCLK"
+        },
+        "77": {
+          "name": "PA15",
+          "net": "IMU_CS"
+        },
+        "78": {
+          "name": "PC10",
+          "net": "SONAR_TX"
+        },
+        "79": {
+          "name": "PC11",
+          "net": "SONAR_RX"
+        },
+        "80": {
+          "name": "PC12",
+          "net": "AIS_TX"
+        },
+        "81": {
+          "name": "PD0",
+          "net": "CAN_RX"
+        },
+        "82": {
+          "name": "PD1",
+          "net": "CAN_TX"
+        },
+        "83": {
+          "name": "PD2",
+          "net": "AIS_RX"
+        },
+        "84": {
+          "name": "PD3",
+          "net": null
+        },
+        "85": {
+          "name": "PD4",
+          "net": "RS485_DE"
+        },
+        "86": {
+          "name": "PD5",
+          "net": null
+        },
+        "87": {
+          "name": "PD6",
+          "net": null
+        },
+        "88": {
+          "name": "PD7",
+          "net": "LED_COMMS"
+        },
+        "89": {
+          "name": "PB3",
+          "net": "IMU_SCK"
+        },
+        "90": {
+          "name": "PB4",
+          "net": "IMU_MISO"
+        },
+        "91": {
+          "name": "PB5",
+          "net": "IMU_MOSI"
+        },
+        "92": {
+          "name": "PB6",
+          "net": "IMU_SCL"
+        },
+        "93": {
+          "name": "PB7",
+          "net": "IMU_SDA"
+        },
+        "94": {
+          "name": "BOOT0",
+          "net": "BOOT0"
+        },
+        "95": {
+          "name": "PB8",
+          "net": "LED_PWM"
+        },
+        "96": {
+          "name": "PB9",
+          "net": null
+        },
+        "97": {
+          "name": "PE0",
+          "net": null
+        },
+        "98": {
+          "name": "PE1",
+          "net": null
+        },
+        "99": {
+          "name": "VSS",
+          "net": "GND"
+        },
+        "100": {
+          "name": "VDD",
+          "net": "+3V3"
+        }
+      },
+      "note": "100脚物理编号与AF已核验；未连接GPIO为本版NC，PD6仅预留",
+      "kind": "physical",
+      "area": "04  U1 · STM32F407VET6 / LQFP100",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "U1",
+        "expectedDesignValue": "STM32F407VET6",
+        "manufacturer": "ST",
+        "mpn": "STM32F407VET6",
+        "lcscCode": "C28730",
+        "supplierPackage": "LQFP-100(14x14)",
+        "recommendedFootprint": "LQFP-100(14x14)",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C28730.html",
+            "file": "references/package-selection-20261120/C28730.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:32.789018+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C28730.html",
+            "archiveSha256": "cd76ffef25ed01121f9d36f2178368d7cec6a13f4a3fbe81316eddad216b74cc"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "LQFP100本体14×14mm；1脚方向、引脚到焊盘及庭院按ST封装图核对。"
+        ],
+        "supplierProperties": {
+          "Package": "LQFP-100(14x14)",
+          "DAC (Bit)": "12bit",
+          "ADC (Bit)": "12bit",
+          "Number of I/O": "82",
+          "Operating Temperature": "-40℃~+85℃",
+          "Voltage - Supply": "1.8V~3.6V",
+          "Program Memory Type": "FLASH",
+          "EEPROM": "-",
+          "Program Storage Size": "512KB",
+          "CPU Core": "ARM Cortex-M4",
+          "Core Size": "32 Bit",
+          "CPU Maximum Speed": "168MHz",
+          "Oscillator Type": "Built-in"
+        }
+      }
+    },
+    {
+      "ref": "U2",
+      "value": "SN65HVD230D",
+      "footprint": "SOIC-8",
+      "pins": {
+        "1": {
+          "name": "D",
+          "net": "CAN_TX"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "VCC",
+          "net": "+3V3"
+        },
+        "4": {
+          "name": "R",
+          "net": "CAN_RX"
+        },
+        "5": {
+          "name": "Vref",
+          "net": null
+        },
+        "6": {
+          "name": "L",
+          "net": "CAN_L"
+        },
+        "7": {
+          "name": "H",
+          "net": "CAN_H"
+        },
+        "8": {
+          "name": "Rs",
+          "net": "CAN_RS"
+        }
+      },
+      "note": "TI pin functions；高速模式Rs通过0Ω到GND",
+      "kind": "physical",
+      "area": "05  STM32 CAN1 · 双 MCU + USB-CAN",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "U2",
+        "expectedDesignValue": "SN65HVD230D",
+        "manufacturer": "TI",
+        "mpn": "SN65HVD230DR",
+        "lcscCode": "C12084",
+        "supplierPackage": "SOIC-8",
+        "recommendedFootprint": "SOIC-8",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C12084.html",
+            "file": "references/package-selection-20261120/C12084.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:35.888883+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C12084.html",
+            "archiveSha256": "5fd1181280c7be6a95b79a770939a6ec736237acb89b2a6ebdc98c482764f35a"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [],
+        "supplierProperties": {
+          "Package": "SOIC-8",
+          "Voltage - Supply": "3V~3.6V",
+          "Type": "CAN Transceiver",
+          "number of channels": "1",
+          "Data Rate": "1Mbps",
+          "Operating Temperature": "-40℃~+85℃",
+          "Features": "Low-power mode;Wake-up function;Thermal shutdown protection;Bus Fault Protection;Hot-swap protection;ESD Protection",
+          "Supply Current": "17mA",
+          "Quiescent Supply Current": "370uA"
+        }
+      }
+    },
+    {
+      "ref": "C201",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻容；封装与耐压待BOM冻结",
+      "kind": "physical",
+      "area": "05  STM32 CAN1 · 双 MCU + USB-CAN",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C201",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "R201",
+      "value": "0Ω",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "CAN_RS"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻值",
+      "kind": "physical",
+      "area": "05  STM32 CAN1 · 双 MCU + USB-CAN",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R201",
+        "expectedDesignValue": "0Ω",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF0000T5E",
+        "lcscCode": "C21189",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C21189.html",
+            "file": "references/package-selection-20261120/C21189.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:40.780564+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C21189.html",
+            "archiveSha256": "b6ed8862ae71f2c5e4291a6dd0af671f2ce0aa072fafc3cb595e89c6439e8459"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "0Ω链路：允许电流须按厂家跳线规格和实际负载核定，不能由功率额定值推算。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "0Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "-",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "J201",
+      "value": "CAN总线",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "CAN_H",
+          "net": "CAN_H"
+        },
+        "2": {
+          "name": "CAN_L",
+          "net": "CAN_L"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "1 CAN_H / 2 CAN_L / 3 GND；共用经典CAN总线的外部短支线口，不提供电源；P4侧另接收发器",
+      "kind": "physical",
+      "area": "05  STM32 CAN1 · 双 MCU + USB-CAN",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J201",
+        "expectedDesignValue": "CAN总线",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "R202",
+      "value": "120Ω / DNP",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "CAN_H"
+        },
+        "2": {
+          "name": "2",
+          "net": "CAN_L"
+        }
+      },
+      "note": "只在物理总线端点装配；全总线恰好两端各一个终端",
+      "kind": "physical",
+      "area": "05  STM32 CAN1 · 双 MCU + USB-CAN",
+      "assembly": "默认不装",
+      "packageSelection": {
+        "ref": "R202",
+        "expectedDesignValue": "120Ω / DNP",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1200T5E",
+        "lcscCode": "C22787",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C22787.html",
+            "file": "references/package-selection-20261120/C22787.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:45:34.272011+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C22787.html",
+            "archiveSha256": "cf7015972d566a5821144eadff3ab3aa9b85cdd18a48f69b272295f8a93ced86"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+          "终端仅按实际电缆拓扑及远端终端配置装配，不统一补装。",
+          "保持默认DNP；给出货号不授权安装或短接。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "120Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "U3",
+      "value": "MAX3485ESA+",
+      "footprint": "SOIC-8",
+      "pins": {
+        "1": {
+          "name": "RO",
+          "net": "BMS_RX"
+        },
+        "2": {
+          "name": "/RE",
+          "net": "RS485_DE"
+        },
+        "3": {
+          "name": "DE",
+          "net": "RS485_DE"
+        },
+        "4": {
+          "name": "DI",
+          "net": "BMS_TX"
+        },
+        "5": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "6": {
+          "name": "A",
+          "net": "BMS_A"
+        },
+        "7": {
+          "name": "B",
+          "net": "BMS_B"
+        },
+        "8": {
+          "name": "VCC",
+          "net": "+3V3"
+        }
+      },
+      "note": "3V3半双工；PD4低接收、高发送",
+      "kind": "physical",
+      "area": "06  电池 BMS · USART2 / RS485",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "U3",
+        "expectedDesignValue": "MAX3485ESA+",
+        "manufacturer": "MAXIM",
+        "mpn": "MAX3485ESA+T",
+        "lcscCode": "C18148",
+        "supplierPackage": "SOIC-8",
+        "recommendedFootprint": "SOIC-8",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C18148.html",
+            "file": "references/package-selection-20261120/C18148.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:40.198415+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C18148.html",
+            "archiveSha256": "9ef0ba7e2eb59f9340700ccb3b311673ddf57af9563fe7fe60babc8d4235cc72"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "MAXIM原型号；未授权替换为其它厂家同名料。"
+        ],
+        "supplierProperties": {
+          "Package": "SOIC-8",
+          "Voltage - Supply": "3V~3.6V",
+          "Type": "Transceiver",
+          "Data Rate": "10Mbps",
+          "Number of Nodes": "32",
+          "Operating Temperature": "-40℃~+85℃",
+          "Communication Mode": "Half-Duplex",
+          "Number of Drivers": "1",
+          "Features": "Tx/Rx enable;Enable shutdown;Overcurrent Protection;Thermal shutdown protection;Low-power mode",
+          "Number of Receivers": "1"
+        }
+      }
+    },
+    {
+      "ref": "R211",
+      "value": "10k",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "RS485_DE"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻值",
+      "kind": "physical",
+      "area": "06  电池 BMS · USART2 / RS485",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R211",
+        "expectedDesignValue": "10k",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1002T5E",
+        "lcscCode": "C25804",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C25804.html",
+            "file": "references/package-selection-20261120/C25804.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.504024+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C25804.html",
+            "archiveSha256": "19f83264b33c281e7c9bca978785dabba4bdd58dca89abc5cc301476a1f40ccf"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "10kΩ",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "C211",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "候选阻容；封装与耐压待BOM冻结",
+      "kind": "physical",
+      "area": "06  电池 BMS · USART2 / RS485",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C211",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "J211",
+      "value": "BMS485",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "BMS_A",
+          "net": "BMS_A"
+        },
+        "2": {
+          "name": "BMS_B",
+          "net": "BMS_B"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "连接器针序为本项目定义，未承诺与外部成品模块兼容",
+      "kind": "physical",
+      "area": "06  电池 BMS · USART2 / RS485",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J211",
+        "expectedDesignValue": "BMS485",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "R212",
+      "value": "120Ω / DNP",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "BMS_A"
+        },
+        "2": {
+          "name": "2",
+          "net": "BMS_B"
+        }
+      },
+      "note": "按BMS端终端及实际线长决定，不能每节点均加",
+      "kind": "physical",
+      "area": "06  电池 BMS · USART2 / RS485",
+      "assembly": "默认不装",
+      "packageSelection": {
+        "ref": "R212",
+        "expectedDesignValue": "120Ω / DNP",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1200T5E",
+        "lcscCode": "C22787",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C22787.html",
+            "file": "references/package-selection-20261120/C22787.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:45:34.272011+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C22787.html",
+            "archiveSha256": "cf7015972d566a5821144eadff3ab3aa9b85cdd18a48f69b272295f8a93ced86"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+          "终端仅按实际电缆拓扑及远端终端配置装配，不统一补装。",
+          "保持默认DNP；给出货号不授权安装或短接。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "120Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "R401",
+      "value": "100Ω",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "PWM1"
+        },
+        "2": {
+          "name": "2",
+          "net": "PWM1_OUT"
+        }
+      },
+      "note": "串联阻尼候选；按驱动输入及线长核定",
+      "kind": "physical",
+      "area": "07  五路 PWM 七针口 + LED",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R401",
+        "expectedDesignValue": "100Ω",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1000T5E",
+        "lcscCode": "C22775",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C22775.html",
+            "file": "references/package-selection-20261120/C22775.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.503843+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C22775.html",
+            "archiveSha256": "a863e3f8c8faff86ccb278baf9f737fc91830e5352c6e553698552f711e5edb7"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "100Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Tolerance": "±1%",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "R402",
+      "value": "100Ω",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "PWM2"
+        },
+        "2": {
+          "name": "2",
+          "net": "PWM2_OUT"
+        }
+      },
+      "note": "串联阻尼候选；按驱动输入及线长核定",
+      "kind": "physical",
+      "area": "07  五路 PWM 七针口 + LED",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R402",
+        "expectedDesignValue": "100Ω",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1000T5E",
+        "lcscCode": "C22775",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C22775.html",
+            "file": "references/package-selection-20261120/C22775.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.503843+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C22775.html",
+            "archiveSha256": "a863e3f8c8faff86ccb278baf9f737fc91830e5352c6e553698552f711e5edb7"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "100Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Tolerance": "±1%",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "R403",
+      "value": "100Ω",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "PWM3"
+        },
+        "2": {
+          "name": "2",
+          "net": "PWM3_OUT"
+        }
+      },
+      "note": "串联阻尼候选；按驱动输入及线长核定",
+      "kind": "physical",
+      "area": "07  五路 PWM 七针口 + LED",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R403",
+        "expectedDesignValue": "100Ω",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1000T5E",
+        "lcscCode": "C22775",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C22775.html",
+            "file": "references/package-selection-20261120/C22775.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.503843+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C22775.html",
+            "archiveSha256": "a863e3f8c8faff86ccb278baf9f737fc91830e5352c6e553698552f711e5edb7"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "100Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Tolerance": "±1%",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "R404",
+      "value": "100Ω",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "PWM4"
+        },
+        "2": {
+          "name": "2",
+          "net": "PWM4_OUT"
+        }
+      },
+      "note": "串联阻尼候选；按驱动输入及线长核定",
+      "kind": "physical",
+      "area": "07  五路 PWM 七针口 + LED",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R404",
+        "expectedDesignValue": "100Ω",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1000T5E",
+        "lcscCode": "C22775",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C22775.html",
+            "file": "references/package-selection-20261120/C22775.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.503843+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C22775.html",
+            "archiveSha256": "a863e3f8c8faff86ccb278baf9f737fc91830e5352c6e553698552f711e5edb7"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "100Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Tolerance": "±1%",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "R405",
+      "value": "100Ω",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "PWM5"
+        },
+        "2": {
+          "name": "2",
+          "net": "PWM5_OUT"
+        }
+      },
+      "note": "串联阻尼候选；按驱动输入及线长核定",
+      "kind": "physical",
+      "area": "07  五路 PWM 七针口 + LED",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R405",
+        "expectedDesignValue": "100Ω",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1000T5E",
+        "lcscCode": "C22775",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C22775.html",
+            "file": "references/package-selection-20261120/C22775.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.503843+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C22775.html",
+            "archiveSha256": "a863e3f8c8faff86ccb278baf9f737fc91830e5352c6e553698552f711e5edb7"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "100Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Tolerance": "±1%",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "J401",
+      "value": "五路驱动 · 1×7",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "1 VCC",
+          "net": "+5V"
+        },
+        "2": {
+          "name": "2 GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "3 PWM1",
+          "net": "PWM1_OUT"
+        },
+        "4": {
+          "name": "4 PWM2",
+          "net": "PWM2_OUT"
+        },
+        "5": {
+          "name": "5 PWM3",
+          "net": "PWM3_OUT"
+        },
+        "6": {
+          "name": "6 PWM4",
+          "net": "PWM4_OUT"
+        },
+        "7": {
+          "name": "7 PWM5",
+          "net": "PWM5_OUT"
+        }
+      },
+      "note": "本项目针序1=逻辑+5V输出/参考，2=GND，3～7=PWM1～5；信号为3.3V。禁止外部5V反灌；连接器配额待预算，不承载电机功率。",
+      "kind": "physical",
+      "area": "07  五路 PWM 七针口 + LED",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J401",
+        "expectedDesignValue": "五路驱动 · 1×7",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "R406",
+      "value": "100Ω",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "LED_PWM"
+        },
+        "2": {
+          "name": "2",
+          "net": "LED_PWM_OUT"
+        }
+      },
+      "note": "LED外部驱动控制，非灯功率",
+      "kind": "physical",
+      "area": "07  五路 PWM 七针口 + LED",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R406",
+        "expectedDesignValue": "100Ω",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1000T5E",
+        "lcscCode": "C22775",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C22775.html",
+            "file": "references/package-selection-20261120/C22775.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.503843+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C22775.html",
+            "archiveSha256": "a863e3f8c8faff86ccb278baf9f737fc91830e5352c6e553698552f711e5edb7"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "100Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Tolerance": "±1%",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "J406",
+      "value": "LED调光",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "SIG",
+          "net": "LED_PWM_OUT"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "控制信号3V3；非功率输出",
+      "kind": "physical",
+      "area": "07  五路 PWM 七针口 + LED",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J406",
+        "expectedDesignValue": "LED调光",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "J501",
+      "value": "深度 I²C",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "+3V3",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "DEPTH_SCL",
+          "net": "DEPTH_SCL"
+        },
+        "4": {
+          "name": "DEPTH_SDA",
+          "net": "DEPTH_SDA"
+        }
+      },
+      "note": "连接器针序为本项目定义，未承诺与外部成品模块兼容",
+      "kind": "physical",
+      "area": "08  传感器端口 / 五个 RS485 超声波",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J501",
+        "expectedDesignValue": "深度 I²C",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "R501",
+      "value": "4.7k*",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "DEPTH_SCL"
+        }
+      },
+      "note": "可选上拉；存在模块上拉时按并联总值决定DNP",
+      "kind": "physical",
+      "area": "08  传感器端口 / 五个 RS485 超声波",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R501",
+        "expectedDesignValue": "4.7k*",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF4701T5E",
+        "lcscCode": "C23162",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C23162.html",
+            "file": "references/package-selection-20261120/C23162.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:43.682033+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C23162.html",
+            "archiveSha256": "a46269812a01e6bd884882b0f81adf112baf1f3391a6a1f7207630464262b6de"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "4.7kΩ",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "R502",
+      "value": "4.7k*",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "DEPTH_SDA"
+        }
+      },
+      "note": "可选上拉；根据电容与速率校核上升时间",
+      "kind": "physical",
+      "area": "08  传感器端口 / 五个 RS485 超声波",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R502",
+        "expectedDesignValue": "4.7k*",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF4701T5E",
+        "lcscCode": "C23162",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C23162.html",
+            "file": "references/package-selection-20261120/C23162.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:43.682033+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C23162.html",
+            "archiveSha256": "a46269812a01e6bd884882b0f81adf112baf1f3391a6a1f7207630464262b6de"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "4.7kΩ",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "J510",
+      "value": "超声波1",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "USONIC_A",
+          "net": "USONIC_A"
+        },
+        "2": {
+          "name": "USONIC_B",
+          "net": "USONIC_B"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "五口并接同一总线，不是五路UART；仅A/B/参考地，模块另供电且电压未定；针序需匹配模块",
+      "kind": "physical",
+      "area": "08  传感器端口 / 五个 RS485 超声波",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J510",
+        "expectedDesignValue": "超声波1",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "J511",
+      "value": "超声波2",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "USONIC_A",
+          "net": "USONIC_A"
+        },
+        "2": {
+          "name": "USONIC_B",
+          "net": "USONIC_B"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "五口并接同一总线，不是五路UART；仅A/B/参考地，模块另供电且电压未定；针序需匹配模块",
+      "kind": "physical",
+      "area": "08  传感器端口 / 五个 RS485 超声波",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J511",
+        "expectedDesignValue": "超声波2",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "J512",
+      "value": "超声波3",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "USONIC_A",
+          "net": "USONIC_A"
+        },
+        "2": {
+          "name": "USONIC_B",
+          "net": "USONIC_B"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "五口并接同一总线，不是五路UART；仅A/B/参考地，模块另供电且电压未定；针序需匹配模块",
+      "kind": "physical",
+      "area": "08  传感器端口 / 五个 RS485 超声波",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J512",
+        "expectedDesignValue": "超声波3",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "J513",
+      "value": "超声波4",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "USONIC_A",
+          "net": "USONIC_A"
+        },
+        "2": {
+          "name": "USONIC_B",
+          "net": "USONIC_B"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "五口并接同一总线，不是五路UART；仅A/B/参考地，模块另供电且电压未定；针序需匹配模块",
+      "kind": "physical",
+      "area": "08  传感器端口 / 五个 RS485 超声波",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J513",
+        "expectedDesignValue": "超声波4",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "J514",
+      "value": "超声波5",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "USONIC_A",
+          "net": "USONIC_A"
+        },
+        "2": {
+          "name": "USONIC_B",
+          "net": "USONIC_B"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      },
+      "note": "五口并接同一总线，不是五路UART；仅A/B/参考地，模块另供电且电压未定；针序需匹配模块",
+      "kind": "physical",
+      "area": "08  传感器端口 / 五个 RS485 超声波",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J514",
+        "expectedDesignValue": "超声波5",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "U4",
+      "value": "MAX3485ESA+",
+      "footprint": "SOIC-8",
+      "pins": {
+        "1": {
+          "name": "RO",
+          "net": "USONIC_RX"
+        },
+        "2": {
+          "name": "/RE",
+          "net": "USONIC_DE"
+        },
+        "3": {
+          "name": "DE",
+          "net": "USONIC_DE"
+        },
+        "4": {
+          "name": "DI",
+          "net": "USONIC_TX"
+        },
+        "5": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "6": {
+          "name": "A",
+          "net": "USONIC_A"
+        },
+        "7": {
+          "name": "B",
+          "net": "USONIC_B"
+        },
+        "8": {
+          "name": "VCC",
+          "net": "+3V3"
+        }
+      },
+      "note": "ADI候选，不代替UMW验证；PD10低接收、高发送，等待USART TC后释放总线",
+      "kind": "physical",
+      "area": "09  超声波 · USART3 / 独立 RS485",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "U4",
+        "expectedDesignValue": "MAX3485ESA+",
+        "manufacturer": "MAXIM",
+        "mpn": "MAX3485ESA+T",
+        "lcscCode": "C18148",
+        "supplierPackage": "SOIC-8",
+        "recommendedFootprint": "SOIC-8",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C18148.html",
+            "file": "references/package-selection-20261120/C18148.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:40.198415+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C18148.html",
+            "archiveSha256": "9ef0ba7e2eb59f9340700ccb3b311673ddf57af9563fe7fe60babc8d4235cc72"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "MAXIM原型号；未授权替换为其它厂家同名料。"
+        ],
+        "supplierProperties": {
+          "Package": "SOIC-8",
+          "Voltage - Supply": "3V~3.6V",
+          "Type": "Transceiver",
+          "Data Rate": "10Mbps",
+          "Number of Nodes": "32",
+          "Operating Temperature": "-40℃~+85℃",
+          "Communication Mode": "Half-Duplex",
+          "Number of Drivers": "1",
+          "Features": "Tx/Rx enable;Enable shutdown;Overcurrent Protection;Thermal shutdown protection;Low-power mode",
+          "Number of Receivers": "1"
+        }
+      }
+    },
+    {
+      "ref": "R513",
+      "value": "10k",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "USONIC_DE"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "默认关闭驱动、使能接收；不能替代总线偏置",
+      "kind": "physical",
+      "area": "09  超声波 · USART3 / 独立 RS485",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R513",
+        "expectedDesignValue": "10k",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1002T5E",
+        "lcscCode": "C25804",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C25804.html",
+            "file": "references/package-selection-20261120/C25804.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.504024+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C25804.html",
+            "archiveSha256": "19f83264b33c281e7c9bca978785dabba4bdd58dca89abc5cc301476a1f40ccf"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "10kΩ",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "C501",
+      "value": "100nF",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "靠近U4 pin8；此3V3仅供收发器，不代表模块供电",
+      "kind": "physical",
+      "area": "09  超声波 · USART3 / 独立 RS485",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C501",
+        "expectedDesignValue": "100nF",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "R514",
+      "value": "120Ω / DNP",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "USONIC_A"
+        },
+        "2": {
+          "name": "2",
+          "net": "USONIC_B"
+        }
+      },
+      "note": "仅主板处于物理总线端点且无重复终端时装；检查模块内置终端",
+      "kind": "physical",
+      "area": "09  超声波 · USART3 / 独立 RS485",
+      "assembly": "默认不装",
+      "packageSelection": {
+        "ref": "R514",
+        "expectedDesignValue": "120Ω / DNP",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1200T5E",
+        "lcscCode": "C22787",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C22787.html",
+            "file": "references/package-selection-20261120/C22787.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:45:34.272011+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C22787.html",
+            "archiveSha256": "cf7015972d566a5821144eadff3ab3aa9b85cdd18a48f69b272295f8a93ced86"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+          "终端仅按实际电缆拓扑及远端终端配置装配，不统一补装。",
+          "保持默认DNP；给出货号不授权安装或短接。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "120Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "R407",
+      "value": "100Ω",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "SERVO1"
+        },
+        "2": {
+          "name": "2",
+          "net": "SERVO1_OUT"
+        }
+      },
+      "note": "3.3V PWM串联阻尼候选；核对舵机VIH、线长及周期/脉宽",
+      "kind": "physical",
+      "area": "10  两路舵机 · TIM3 CH1 / CH2",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R407",
+        "expectedDesignValue": "100Ω",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1000T5E",
+        "lcscCode": "C22775",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C22775.html",
+            "file": "references/package-selection-20261120/C22775.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.503843+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C22775.html",
+            "archiveSha256": "a863e3f8c8faff86ccb278baf9f737fc91830e5352c6e553698552f711e5edb7"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "100Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Tolerance": "±1%",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "J407",
+      "value": "舵机 1",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "1 VCC",
+          "net": "+5V_SERVO"
+        },
+        "2": {
+          "name": "2 GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "3 PWM",
+          "net": "SERVO1_OUT"
+        }
+      },
+      "note": "本项目针序VCC/GND/PWM；VCC=舵机专用5V，PWM=3.3V；不承诺兼容所有舵机插头，电流/堵转/温升待定",
+      "kind": "physical",
+      "area": "10  两路舵机 · TIM3 CH1 / CH2",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J407",
+        "expectedDesignValue": "舵机 1",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "R409",
+      "value": "100k",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "SERVO1_OUT"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "默认拉低候选；须验证舵机上电及失联安全行为",
+      "kind": "physical",
+      "area": "10  两路舵机 · TIM3 CH1 / CH2",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R409",
+        "expectedDesignValue": "100k",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1003T5E",
+        "lcscCode": "C25803",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C25803.html",
+            "file": "references/package-selection-20261120/C25803.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:47.618699+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C25803.html",
+            "archiveSha256": "7ad25d3964b997ec268b701e3ebe3cfc6fde032ae5a2ea9aa323d1bf21d2935d"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "100kΩ",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "C407",
+      "value": "100nF / 10V",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+5V_SERVO"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "接口就近高频旁路；不能替代按堵转/瞬态电流计算的储能电容",
+      "kind": "physical",
+      "area": "10  两路舵机 · TIM3 CH1 / CH2",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C407",
+        "expectedDesignValue": "100nF / 10V",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    },
+    {
+      "ref": "R408",
+      "value": "100Ω",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "SERVO2"
+        },
+        "2": {
+          "name": "2",
+          "net": "SERVO2_OUT"
+        }
+      },
+      "note": "3.3V PWM串联阻尼候选；核对舵机VIH、线长及周期/脉宽",
+      "kind": "physical",
+      "area": "10  两路舵机 · TIM3 CH1 / CH2",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R408",
+        "expectedDesignValue": "100Ω",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1000T5E",
+        "lcscCode": "C22775",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C22775.html",
+            "file": "references/package-selection-20261120/C22775.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:44.503843+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C22775.html",
+            "archiveSha256": "a863e3f8c8faff86ccb278baf9f737fc91830e5352c6e553698552f711e5edb7"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "100Ω",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Tolerance": "±1%",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "J408",
+      "value": "舵机 2",
+      "footprint": "ZH 1.50mm（板端/线端配套型号待选）",
+      "pins": {
+        "1": {
+          "name": "1 VCC",
+          "net": "+5V_SERVO"
+        },
+        "2": {
+          "name": "2 GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "3 PWM",
+          "net": "SERVO2_OUT"
+        }
+      },
+      "note": "本项目针序VCC/GND/PWM；VCC=舵机专用5V，PWM=3.3V；不承诺兼容所有舵机插头，电流/堵转/温升待定",
+      "kind": "physical",
+      "area": "10  两路舵机 · TIM3 CH1 / CH2",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "J408",
+        "expectedDesignValue": "舵机 2",
+        "manufacturer": null,
+        "mpn": null,
+        "lcscCode": null,
+        "supplierPackage": null,
+        "recommendedFootprint": "ZH 1.50mm（板端/线端配套型号待选）",
+        "evidence": [],
+        "selectionStatus": "待选型",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。",
+          "需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。",
+          "额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。"
+        ],
+        "targetPackage": "ZH 1.50 mm",
+        "targetPitchMm": 1.5
+      }
+    },
+    {
+      "ref": "R410",
+      "value": "100k",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "SERVO2_OUT"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "默认拉低候选；须验证舵机上电及失联安全行为",
+      "kind": "physical",
+      "area": "10  两路舵机 · TIM3 CH1 / CH2",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "R410",
+        "expectedDesignValue": "100k",
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "0603WAF1003T5E",
+        "lcscCode": "C25803",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C25803.html",
+            "file": "references/package-selection-20261120/C25803.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:47.618699+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C25803.html",
+            "archiveSha256": "7ad25d3964b997ec268b701e3ebe3cfc6fde032ae5a2ea9aa323d1bf21d2935d"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Power(Watts)": "100mW",
+          "Resistance": "100kΩ",
+          "Voltage Rating": "75V",
+          "Type": "Thick Film Resistor",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Operating Temperature": "-55℃~+155℃"
+        }
+      }
+    },
+    {
+      "ref": "C408",
+      "value": "100nF / 10V",
+      "footprint": "0603",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "+5V_SERVO"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "note": "接口就近高频旁路；不能替代按堵转/瞬态电流计算的储能电容",
+      "kind": "physical",
+      "area": "10  两路舵机 · TIM3 CH1 / CH2",
+      "assembly": "候选，未冻结",
+      "packageSelection": {
+        "ref": "C408",
+        "expectedDesignValue": "100nF / 10V",
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscCode": "C14663",
+        "supplierPackage": "0603",
+        "recommendedFootprint": "0603",
+        "evidence": [
+          {
+            "kind": "商城快照",
+            "url": "https://www.lcsc.com/product-detail/C14663.html",
+            "file": "references/package-selection-20261120/C14663.json",
+            "scope": "商城完整型号、品牌、封装及所列参数；未验证EDA库及实物焊盘；开源demo仅提供历史字段记录，不附原商城网页，不表示本轮重新核验商品。",
+            "checkedAt": "2026-11-20T03:37:54.238891+00:00",
+            "archivedSnapshot": "references/package-selection-20261120/C14663.html",
+            "archiveSha256": "19b1ffc1c083c55229e7153831ccceb645f180da90ce7bfae8aae36f53d35df3"
+          }
+        ],
+        "selectionStatus": "商品已核对",
+        "edaBindingStatus": "未绑定；焊盘映射待核",
+        "conditions": [
+          "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。"
+        ],
+        "supplierProperties": {
+          "Package": "0603",
+          "Capacitance": "100nF",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V"
+        }
+      }
+    }
+  ],
+  "nets": {
+    "+3V3": [
+      {
+        "ref": "PWR1",
+        "pin": "1",
+        "name": "+3V3",
+        "kind": "page-port"
+      },
+      {
+        "ref": "C101",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "C102",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "C103",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "C104",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "C105",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "C106",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "C107",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "R101",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "C112",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "R102",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "J101",
+        "pin": "1",
+        "name": "+3V3",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "6",
+        "name": "VBAT",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "11",
+        "name": "VDD",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "19",
+        "name": "VDD",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "28",
+        "name": "VDD",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "50",
+        "name": "VDD",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "75",
+        "name": "VDD",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "100",
+        "name": "VDD",
+        "kind": "physical"
+      },
+      {
+        "ref": "U2",
+        "pin": "3",
+        "name": "VCC",
+        "kind": "physical"
+      },
+      {
+        "ref": "C201",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "U3",
+        "pin": "8",
+        "name": "VCC",
+        "kind": "physical"
+      },
+      {
+        "ref": "C211",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "J501",
+        "pin": "1",
+        "name": "+3V3",
+        "kind": "physical"
+      },
+      {
+        "ref": "R501",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "R502",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "U4",
+        "pin": "8",
+        "name": "VCC",
+        "kind": "physical"
+      },
+      {
+        "ref": "C501",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "GND": [
+      {
+        "ref": "PWR1",
+        "pin": "2",
+        "name": "GND",
+        "kind": "page-port"
+      },
+      {
+        "ref": "C101",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C102",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C103",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C104",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C105",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C106",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C107",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C108",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C109",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C110",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C111",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C112",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C113",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "R103",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "R104",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J101",
+        "pin": "4",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "C114",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C115",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "P_BAT_ADC",
+        "pin": "2",
+        "name": "GND",
+        "kind": "page-port"
+      },
+      {
+        "ref": "J301",
+        "pin": "3",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "J302",
+        "pin": "3",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "10",
+        "name": "VSS",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "20",
+        "name": "VSSA",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "27",
+        "name": "VSS",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "74",
+        "name": "VSS",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "99",
+        "name": "VSS",
+        "kind": "physical"
+      },
+      {
+        "ref": "U2",
+        "pin": "2",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "C201",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "R201",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J201",
+        "pin": "3",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "U3",
+        "pin": "5",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "R211",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C211",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J211",
+        "pin": "3",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "J401",
+        "pin": "2",
+        "name": "2 GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "J406",
+        "pin": "2",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "J501",
+        "pin": "2",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "J510",
+        "pin": "3",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "J511",
+        "pin": "3",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "J512",
+        "pin": "3",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "J513",
+        "pin": "3",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "J514",
+        "pin": "3",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "U4",
+        "pin": "5",
+        "name": "GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "R513",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C501",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J407",
+        "pin": "2",
+        "name": "2 GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "R409",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C407",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J408",
+        "pin": "2",
+        "name": "2 GND",
+        "kind": "physical"
+      },
+      {
+        "ref": "R410",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C408",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      }
+    ],
+    "VCAP1": [
+      {
+        "ref": "C108",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "49",
+        "name": "VCAP_1",
+        "kind": "physical"
+      }
+    ],
+    "VCAP2": [
+      {
+        "ref": "C109",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "73",
+        "name": "VCAP_2",
+        "kind": "physical"
+      }
+    ],
+    "VDDA": [
+      {
+        "ref": "C110",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "C111",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "R101",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "21",
+        "name": "VREF+",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "22",
+        "name": "VDDA",
+        "kind": "physical"
+      }
+    ],
+    "NRST": [
+      {
+        "ref": "R102",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C113",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "J101",
+        "pin": "5",
+        "name": "NRST",
+        "kind": "physical"
+      },
+      {
+        "ref": "TP102",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "14",
+        "name": "NRST",
+        "kind": "physical"
+      }
+    ],
+    "BOOT0": [
+      {
+        "ref": "R103",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "TP101",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "94",
+        "name": "BOOT0",
+        "kind": "physical"
+      }
+    ],
+    "BOOT1": [
+      {
+        "ref": "R104",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "37",
+        "name": "PB2",
+        "kind": "physical"
+      }
+    ],
+    "SWDIO": [
+      {
+        "ref": "J101",
+        "pin": "2",
+        "name": "SWDIO",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "72",
+        "name": "PA13",
+        "kind": "physical"
+      }
+    ],
+    "SWCLK": [
+      {
+        "ref": "J101",
+        "pin": "3",
+        "name": "SWCLK",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "76",
+        "name": "PA14",
+        "kind": "physical"
+      }
+    ],
+    "HSE_IN": [
+      {
+        "ref": "Y101",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "C114",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "12",
+        "name": "PH0-OSC_IN",
+        "kind": "physical"
+      }
+    ],
+    "HSE_OUT": [
+      {
+        "ref": "Y101",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "C115",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "13",
+        "name": "PH1-OSC_OUT",
+        "kind": "physical"
+      }
+    ],
+    "BAT_ADC": [
+      {
+        "ref": "P_BAT_ADC",
+        "pin": "1",
+        "name": "ADC",
+        "kind": "page-port"
+      },
+      {
+        "ref": "U1",
+        "pin": "15",
+        "name": "PC0",
+        "kind": "physical"
+      }
+    ],
+    "GPS_TX": [
+      {
+        "ref": "J301",
+        "pin": "1",
+        "name": "GPS_TX",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "68",
+        "name": "PA9",
+        "kind": "physical"
+      }
+    ],
+    "GPS_RX": [
+      {
+        "ref": "J301",
+        "pin": "2",
+        "name": "GPS_RX",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "69",
+        "name": "PA10",
+        "kind": "physical"
+      }
+    ],
+    "SONAR_TX": [
+      {
+        "ref": "J302",
+        "pin": "1",
+        "name": "SONAR_TX",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "78",
+        "name": "PC10",
+        "kind": "physical"
+      }
+    ],
+    "SONAR_RX": [
+      {
+        "ref": "J302",
+        "pin": "2",
+        "name": "SONAR_RX",
+        "kind": "physical"
+      },
+      {
+        "ref": "U1",
+        "pin": "79",
+        "name": "PC11",
+        "kind": "physical"
+      }
+    ],
+    "AIS_TX": [
+      {
+        "ref": "P_AIS",
+        "pin": "1",
+        "name": "TX",
+        "kind": "page-port"
+      },
+      {
+        "ref": "U1",
+        "pin": "80",
+        "name": "PC12",
+        "kind": "physical"
+      }
+    ],
+    "AIS_RX": [
+      {
+        "ref": "P_AIS",
+        "pin": "2",
+        "name": "RX",
+        "kind": "page-port"
+      },
+      {
+        "ref": "U1",
+        "pin": "83",
+        "name": "PD2",
+        "kind": "physical"
+      }
+    ],
+    "LED_HEARTBEAT": [
+      {
+        "ref": "U1",
+        "pin": "2",
+        "name": "PE3",
+        "kind": "physical"
+      }
+    ],
+    "LED_IMU": [
+      {
+        "ref": "U1",
+        "pin": "3",
+        "name": "PE4",
+        "kind": "physical"
+      }
+    ],
+    "PWM5": [
+      {
+        "ref": "U1",
+        "pin": "4",
+        "name": "PE5",
+        "kind": "physical"
+      },
+      {
+        "ref": "R405",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "LED_DEPTH": [
+      {
+        "ref": "U1",
+        "pin": "5",
+        "name": "PE6",
+        "kind": "physical"
+      }
+    ],
+    "BMS_TX": [
+      {
+        "ref": "U1",
+        "pin": "25",
+        "name": "PA2",
+        "kind": "physical"
+      },
+      {
+        "ref": "U3",
+        "pin": "4",
+        "name": "DI",
+        "kind": "physical"
+      }
+    ],
+    "BMS_RX": [
+      {
+        "ref": "U1",
+        "pin": "26",
+        "name": "PA3",
+        "kind": "physical"
+      },
+      {
+        "ref": "U3",
+        "pin": "1",
+        "name": "RO",
+        "kind": "physical"
+      }
+    ],
+    "SERVO1": [
+      {
+        "ref": "U1",
+        "pin": "31",
+        "name": "PA6",
+        "kind": "physical"
+      },
+      {
+        "ref": "R407",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "SERVO2": [
+      {
+        "ref": "U1",
+        "pin": "32",
+        "name": "PA7",
+        "kind": "physical"
+      },
+      {
+        "ref": "R408",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "PWM1": [
+      {
+        "ref": "U1",
+        "pin": "40",
+        "name": "PE9",
+        "kind": "physical"
+      },
+      {
+        "ref": "R401",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "PWM2": [
+      {
+        "ref": "U1",
+        "pin": "42",
+        "name": "PE11",
+        "kind": "physical"
+      },
+      {
+        "ref": "R402",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "PWM3": [
+      {
+        "ref": "U1",
+        "pin": "44",
+        "name": "PE13",
+        "kind": "physical"
+      },
+      {
+        "ref": "R403",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "PWM4": [
+      {
+        "ref": "U1",
+        "pin": "45",
+        "name": "PE14",
+        "kind": "physical"
+      },
+      {
+        "ref": "R404",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "DEPTH_SCL": [
+      {
+        "ref": "U1",
+        "pin": "47",
+        "name": "PB10",
+        "kind": "physical"
+      },
+      {
+        "ref": "J501",
+        "pin": "3",
+        "name": "DEPTH_SCL",
+        "kind": "physical"
+      },
+      {
+        "ref": "R501",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      }
+    ],
+    "DEPTH_SDA": [
+      {
+        "ref": "U1",
+        "pin": "48",
+        "name": "PB11",
+        "kind": "physical"
+      },
+      {
+        "ref": "J501",
+        "pin": "4",
+        "name": "DEPTH_SDA",
+        "kind": "physical"
+      },
+      {
+        "ref": "R502",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      }
+    ],
+    "USONIC_TX": [
+      {
+        "ref": "U1",
+        "pin": "55",
+        "name": "PD8",
+        "kind": "physical"
+      },
+      {
+        "ref": "U4",
+        "pin": "4",
+        "name": "DI",
+        "kind": "physical"
+      }
+    ],
+    "USONIC_RX": [
+      {
+        "ref": "U1",
+        "pin": "56",
+        "name": "PD9",
+        "kind": "physical"
+      },
+      {
+        "ref": "U4",
+        "pin": "1",
+        "name": "RO",
+        "kind": "physical"
+      }
+    ],
+    "USONIC_DE": [
+      {
+        "ref": "U1",
+        "pin": "57",
+        "name": "PD10",
+        "kind": "physical"
+      },
+      {
+        "ref": "U4",
+        "pin": "2",
+        "name": "/RE",
+        "kind": "physical"
+      },
+      {
+        "ref": "U4",
+        "pin": "3",
+        "name": "DE",
+        "kind": "physical"
+      },
+      {
+        "ref": "R513",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "IMU_TX": [
+      {
+        "ref": "U1",
+        "pin": "63",
+        "name": "PC6",
+        "kind": "physical"
+      }
+    ],
+    "IMU_RX": [
+      {
+        "ref": "U1",
+        "pin": "64",
+        "name": "PC7",
+        "kind": "physical"
+      }
+    ],
+    "LED_USONIC": [
+      {
+        "ref": "U1",
+        "pin": "65",
+        "name": "PC8",
+        "kind": "physical"
+      }
+    ],
+    "IMU_CS": [
+      {
+        "ref": "U1",
+        "pin": "77",
+        "name": "PA15",
+        "kind": "physical"
+      }
+    ],
+    "CAN_RX": [
+      {
+        "ref": "U1",
+        "pin": "81",
+        "name": "PD0",
+        "kind": "physical"
+      },
+      {
+        "ref": "U2",
+        "pin": "4",
+        "name": "R",
+        "kind": "physical"
+      }
+    ],
+    "CAN_TX": [
+      {
+        "ref": "U1",
+        "pin": "82",
+        "name": "PD1",
+        "kind": "physical"
+      },
+      {
+        "ref": "U2",
+        "pin": "1",
+        "name": "D",
+        "kind": "physical"
+      }
+    ],
+    "RS485_DE": [
+      {
+        "ref": "U1",
+        "pin": "85",
+        "name": "PD4",
+        "kind": "physical"
+      },
+      {
+        "ref": "U3",
+        "pin": "2",
+        "name": "/RE",
+        "kind": "physical"
+      },
+      {
+        "ref": "U3",
+        "pin": "3",
+        "name": "DE",
+        "kind": "physical"
+      },
+      {
+        "ref": "R211",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "LED_COMMS": [
+      {
+        "ref": "U1",
+        "pin": "88",
+        "name": "PD7",
+        "kind": "physical"
+      }
+    ],
+    "IMU_SCK": [
+      {
+        "ref": "U1",
+        "pin": "89",
+        "name": "PB3",
+        "kind": "physical"
+      }
+    ],
+    "IMU_MISO": [
+      {
+        "ref": "U1",
+        "pin": "90",
+        "name": "PB4",
+        "kind": "physical"
+      }
+    ],
+    "IMU_MOSI": [
+      {
+        "ref": "U1",
+        "pin": "91",
+        "name": "PB5",
+        "kind": "physical"
+      }
+    ],
+    "IMU_SCL": [
+      {
+        "ref": "U1",
+        "pin": "92",
+        "name": "PB6",
+        "kind": "physical"
+      }
+    ],
+    "IMU_SDA": [
+      {
+        "ref": "U1",
+        "pin": "93",
+        "name": "PB7",
+        "kind": "physical"
+      }
+    ],
+    "LED_PWM": [
+      {
+        "ref": "U1",
+        "pin": "95",
+        "name": "PB8",
+        "kind": "physical"
+      },
+      {
+        "ref": "R406",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "CAN_L": [
+      {
+        "ref": "U2",
+        "pin": "6",
+        "name": "L",
+        "kind": "physical"
+      },
+      {
+        "ref": "J201",
+        "pin": "2",
+        "name": "CAN_L",
+        "kind": "physical"
+      },
+      {
+        "ref": "R202",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      }
+    ],
+    "CAN_H": [
+      {
+        "ref": "U2",
+        "pin": "7",
+        "name": "H",
+        "kind": "physical"
+      },
+      {
+        "ref": "J201",
+        "pin": "1",
+        "name": "CAN_H",
+        "kind": "physical"
+      },
+      {
+        "ref": "R202",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "CAN_RS": [
+      {
+        "ref": "U2",
+        "pin": "8",
+        "name": "Rs",
+        "kind": "physical"
+      },
+      {
+        "ref": "R201",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "BMS_A": [
+      {
+        "ref": "U3",
+        "pin": "6",
+        "name": "A",
+        "kind": "physical"
+      },
+      {
+        "ref": "J211",
+        "pin": "1",
+        "name": "BMS_A",
+        "kind": "physical"
+      },
+      {
+        "ref": "R212",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "BMS_B": [
+      {
+        "ref": "U3",
+        "pin": "7",
+        "name": "B",
+        "kind": "physical"
+      },
+      {
+        "ref": "J211",
+        "pin": "2",
+        "name": "BMS_B",
+        "kind": "physical"
+      },
+      {
+        "ref": "R212",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      }
+    ],
+    "PWM1_OUT": [
+      {
+        "ref": "R401",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J401",
+        "pin": "3",
+        "name": "3 PWM1",
+        "kind": "physical"
+      }
+    ],
+    "PWM2_OUT": [
+      {
+        "ref": "R402",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J401",
+        "pin": "4",
+        "name": "4 PWM2",
+        "kind": "physical"
+      }
+    ],
+    "PWM3_OUT": [
+      {
+        "ref": "R403",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J401",
+        "pin": "5",
+        "name": "5 PWM3",
+        "kind": "physical"
+      }
+    ],
+    "PWM4_OUT": [
+      {
+        "ref": "R404",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J401",
+        "pin": "6",
+        "name": "6 PWM4",
+        "kind": "physical"
+      }
+    ],
+    "PWM5_OUT": [
+      {
+        "ref": "R405",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J401",
+        "pin": "7",
+        "name": "7 PWM5",
+        "kind": "physical"
+      }
+    ],
+    "+5V": [
+      {
+        "ref": "J401",
+        "pin": "1",
+        "name": "1 VCC",
+        "kind": "physical"
+      }
+    ],
+    "LED_PWM_OUT": [
+      {
+        "ref": "R406",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J406",
+        "pin": "1",
+        "name": "SIG",
+        "kind": "physical"
+      }
+    ],
+    "USONIC_A": [
+      {
+        "ref": "J510",
+        "pin": "1",
+        "name": "USONIC_A",
+        "kind": "physical"
+      },
+      {
+        "ref": "J511",
+        "pin": "1",
+        "name": "USONIC_A",
+        "kind": "physical"
+      },
+      {
+        "ref": "J512",
+        "pin": "1",
+        "name": "USONIC_A",
+        "kind": "physical"
+      },
+      {
+        "ref": "J513",
+        "pin": "1",
+        "name": "USONIC_A",
+        "kind": "physical"
+      },
+      {
+        "ref": "J514",
+        "pin": "1",
+        "name": "USONIC_A",
+        "kind": "physical"
+      },
+      {
+        "ref": "U4",
+        "pin": "6",
+        "name": "A",
+        "kind": "physical"
+      },
+      {
+        "ref": "R514",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "USONIC_B": [
+      {
+        "ref": "J510",
+        "pin": "2",
+        "name": "USONIC_B",
+        "kind": "physical"
+      },
+      {
+        "ref": "J511",
+        "pin": "2",
+        "name": "USONIC_B",
+        "kind": "physical"
+      },
+      {
+        "ref": "J512",
+        "pin": "2",
+        "name": "USONIC_B",
+        "kind": "physical"
+      },
+      {
+        "ref": "J513",
+        "pin": "2",
+        "name": "USONIC_B",
+        "kind": "physical"
+      },
+      {
+        "ref": "J514",
+        "pin": "2",
+        "name": "USONIC_B",
+        "kind": "physical"
+      },
+      {
+        "ref": "U4",
+        "pin": "7",
+        "name": "B",
+        "kind": "physical"
+      },
+      {
+        "ref": "R514",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      }
+    ],
+    "SERVO1_OUT": [
+      {
+        "ref": "R407",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J407",
+        "pin": "3",
+        "name": "3 PWM",
+        "kind": "physical"
+      },
+      {
+        "ref": "R409",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "+5V_SERVO": [
+      {
+        "ref": "J407",
+        "pin": "1",
+        "name": "1 VCC",
+        "kind": "physical"
+      },
+      {
+        "ref": "C407",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      },
+      {
+        "ref": "J408",
+        "pin": "1",
+        "name": "1 VCC",
+        "kind": "physical"
+      },
+      {
+        "ref": "C408",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ],
+    "SERVO2_OUT": [
+      {
+        "ref": "R408",
+        "pin": "2",
+        "name": "2",
+        "kind": "physical"
+      },
+      {
+        "ref": "J408",
+        "pin": "3",
+        "name": "3 PWM",
+        "kind": "physical"
+      },
+      {
+        "ref": "R410",
+        "pin": "1",
+        "name": "1",
+        "kind": "physical"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": "power",
+      "x": 40,
+      "y": 160,
+      "w": 1040,
+      "h": 570,
+      "title": "01  F4 供电与去耦"
+    },
+    {
+      "id": "system",
+      "x": 40,
+      "y": 750,
+      "w": 1040,
+      "h": 580,
+      "title": "02  时钟 / 复位 / 启动 / SWD"
+    },
+    {
+      "id": "analog",
+      "x": 40,
+      "y": 1350,
+      "w": 1040,
+      "h": 550,
+      "title": "03  电池 ADC / GPS / 声纳业务口"
+    },
+    {
+      "id": "mcu",
+      "x": 1100,
+      "y": 160,
+      "w": 1380,
+      "h": 1740,
+      "title": "04  U1 · STM32F407VET6 / LQFP100"
+    },
+    {
+      "id": "can",
+      "x": 2500,
+      "y": 160,
+      "w": 1060,
+      "h": 410,
+      "title": "05  STM32 CAN1 · 双 MCU + USB-CAN"
+    },
+    {
+      "id": "bms",
+      "x": 2500,
+      "y": 590,
+      "w": 1060,
+      "h": 430,
+      "title": "06  电池 BMS · USART2 / RS485"
+    },
+    {
+      "id": "pwm",
+      "x": 2500,
+      "y": 1040,
+      "w": 1060,
+      "h": 380,
+      "title": "07  五路 PWM 七针口 + LED"
+    },
+    {
+      "id": "sensors",
+      "x": 2500,
+      "y": 1440,
+      "w": 1060,
+      "h": 980,
+      "title": "08  传感器端口 / 五个 RS485 超声波"
+    },
+    {
+      "id": "ultrasonic",
+      "x": 40,
+      "y": 1920,
+      "w": 1040,
+      "h": 500,
+      "title": "09  超声波 · USART3 / 独立 RS485"
+    },
+    {
+      "id": "servo",
+      "x": 1100,
+      "y": 1920,
+      "w": 1380,
+      "h": 500,
+      "title": "10  两路舵机 · TIM3 CH1 / CH2"
+    }
+  ],
+  "bom": {
+    "columns": [
+      "功能区域",
+      "位号",
+      "型号/数值",
+      "封装",
+      "装配状态",
+      "备注",
+      "制造商",
+      "制造商型号 MPN",
+      "嘉立创/LCSC C编号",
+      "商城封装",
+      "选型状态",
+      "EDA绑定状态",
+      "适用条件/缺失资料",
+      "证据"
+    ],
+    "rows": [
+      [
+        "f4",
+        "C101",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "分别靠近U1.11；有效电容量与耐压按数据手册",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "C102",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "分别靠近U1.19；有效电容量与耐压按数据手册",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "C103",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "分别靠近U1.28；有效电容量与耐压按数据手册",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "C104",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "分别靠近U1.50；有效电容量与耐压按数据手册",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "C105",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "分别靠近U1.75；有效电容量与耐压按数据手册",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "C106",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "分别靠近U1.100；有效电容量与耐压按数据手册",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "C107",
+        "4.7µF",
+        "0603",
+        "候选，未冻结",
+        "候选阻容；封装与耐压待BOM冻结",
+        "Samsung Electro-Mechanics",
+        "CL10A475KO8NNNC",
+        "C19666",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C19666.html references/package-selection-20261120/C19666.json"
+      ],
+      [
+        "f4",
+        "C108",
+        "2.2µF",
+        "0603",
+        "候选，未冻结",
+        "DS8626 Rev12 p84 表16：2.2µF，ESR<2Ω；料号/有效容量待定",
+        "Samsung Electro-Mechanics",
+        "CL10A225KO8NNNC",
+        "C23630",
+        "0603",
+        "条件候选",
+        "未绑定；焊盘映射待核",
+        "标称2.2µF/16V X5R；VCAP工作偏压下有效容量及ESR<2Ω仍须按ST要求确认。；额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C23630.html references/package-selection-20261120/C23630.json"
+      ],
+      [
+        "f4",
+        "C109",
+        "2.2µF",
+        "0603",
+        "候选，未冻结",
+        "DS8626 Rev12 p84 表16：2.2µF，ESR<2Ω；料号/有效容量待定",
+        "Samsung Electro-Mechanics",
+        "CL10A225KO8NNNC",
+        "C23630",
+        "0603",
+        "条件候选",
+        "未绑定；焊盘映射待核",
+        "标称2.2µF/16V X5R；VCAP工作偏压下有效容量及ESR<2Ω仍须按ST要求确认。；额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C23630.html references/package-selection-20261120/C23630.json"
+      ],
+      [
+        "f4",
+        "C110",
+        "1µF",
+        "0603",
+        "候选，未冻结",
+        "候选阻容；封装与耐压待BOM冻结",
+        "Samsung Electro-Mechanics",
+        "CL10A105KB8NNNC",
+        "C15849",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C15849.html references/package-selection-20261120/C15849.json"
+      ],
+      [
+        "f4",
+        "C111",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "候选阻容；封装与耐压待BOM冻结",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "R101",
+        "0Ω",
+        "0603",
+        "候选，未冻结",
+        "模拟电源支路；磁珠替代需结合噪声与压降设计",
+        "UNI-ROYAL",
+        "0603WAF0000T5E",
+        "C21189",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "0Ω链路：允许电流须按厂家跳线规格和实际负载核定，不能由功率额定值推算。",
+        "商城快照 https://www.lcsc.com/product-detail/C21189.html references/package-selection-20261120/C21189.json"
+      ],
+      [
+        "f4",
+        "C112",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "靠近VBAT pin6",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "R102",
+        "10k",
+        "0603",
+        "候选，未冻结",
+        "候选阻值",
+        "UNI-ROYAL",
+        "0603WAF1002T5E",
+        "C25804",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C25804.html references/package-selection-20261120/C25804.json"
+      ],
+      [
+        "f4",
+        "C113",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "候选阻容；封装与耐压待BOM冻结",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "R103",
+        "10k",
+        "0603",
+        "候选，未冻结",
+        "候选阻值",
+        "UNI-ROYAL",
+        "0603WAF1002T5E",
+        "C25804",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C25804.html references/package-selection-20261120/C25804.json"
+      ],
+      [
+        "f4",
+        "R104",
+        "10k",
+        "0603",
+        "候选，未冻结",
+        "候选阻值",
+        "UNI-ROYAL",
+        "0603WAF1002T5E",
+        "C25804",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C25804.html references/package-selection-20261120/C25804.json"
+      ],
+      [
+        "f4",
+        "J101",
+        "SWD / VTref",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "项目自定义1x5针序；+3V3是目标参考电压，不给目标板反向供电",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "Y101",
+        "8MHz 候选",
+        "2端晶体，封装待选",
+        "候选，未冻结",
+        "频率候选；晶体料号/CL/ESR及负阻验证未定",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "8MHz候选，需晶体CL、ESR、驱动等级、温漂及ST起振裕量；不能仅按频率定料。",
+        ""
+      ],
+      [
+        "f4",
+        "C114",
+        "CL待定",
+        "0603候选",
+        "候选，未冻结",
+        "候选阻容；封装与耐压待BOM冻结",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "需先确定Y101的CL及PCB寄生，再计算晶体负载电容；容量/封装/C编号待选。",
+        ""
+      ],
+      [
+        "f4",
+        "C115",
+        "CL待定",
+        "0603候选",
+        "候选，未冻结",
+        "候选阻容；封装与耐压待BOM冻结",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "需先确定Y101的CL及PCB寄生，再计算晶体负载电容；容量/封装/C编号待选。",
+        ""
+      ],
+      [
+        "f4",
+        "TP101",
+        "BOOT0测试点",
+        "PCB测试焊盘；尺寸/阻焊开窗待夹具确认",
+        "候选，未冻结",
+        "测试夹具入口；不加专用串口",
+        "",
+        "",
+        "",
+        "",
+        "不适用",
+        "PCB测试焊盘待定义",
+        "按裸PCB测试焊盘处理，不对应外购器件C编号；夹具、可达性和尺寸待定义。",
+        ""
+      ],
+      [
+        "f4",
+        "TP102",
+        "NRST测试点",
+        "PCB测试焊盘；尺寸/阻焊开窗待夹具确认",
+        "候选，未冻结",
+        "测试夹具入口；不加专用串口",
+        "",
+        "",
+        "",
+        "",
+        "不适用",
+        "PCB测试焊盘待定义",
+        "按裸PCB测试焊盘处理，不对应外购器件C编号；夹具、可达性和尺寸待定义。",
+        ""
+      ],
+      [
+        "f4",
+        "J301",
+        "GPS / 水面",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "连接器针序为本项目定义，未承诺与外部成品模块兼容",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "J302",
+        "声纳候选 TTL",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "仅3V3 UART逻辑接口，供电未接；若模块为RS232/RS485需另增收发器",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "U1",
+        "STM32F407VET6",
+        "LQFP-100(14x14)",
+        "候选，未冻结",
+        "100脚物理编号与AF已核验；未连接GPIO为本版NC，PD6仅预留",
+        "ST",
+        "STM32F407VET6",
+        "C28730",
+        "LQFP-100(14x14)",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "LQFP100本体14×14mm；1脚方向、引脚到焊盘及庭院按ST封装图核对。",
+        "商城快照 https://www.lcsc.com/product-detail/C28730.html references/package-selection-20261120/C28730.json"
+      ],
+      [
+        "f4",
+        "U2",
+        "SN65HVD230D",
+        "SOIC-8",
+        "候选，未冻结",
+        "TI pin functions；高速模式Rs通过0Ω到GND",
+        "TI",
+        "SN65HVD230DR",
+        "C12084",
+        "SOIC-8",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "",
+        "商城快照 https://www.lcsc.com/product-detail/C12084.html references/package-selection-20261120/C12084.json"
+      ],
+      [
+        "f4",
+        "C201",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "候选阻容；封装与耐压待BOM冻结",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "R201",
+        "0Ω",
+        "0603",
+        "候选，未冻结",
+        "候选阻值",
+        "UNI-ROYAL",
+        "0603WAF0000T5E",
+        "C21189",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "0Ω链路：允许电流须按厂家跳线规格和实际负载核定，不能由功率额定值推算。",
+        "商城快照 https://www.lcsc.com/product-detail/C21189.html references/package-selection-20261120/C21189.json"
+      ],
+      [
+        "f4",
+        "J201",
+        "CAN总线",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "1 CAN_H / 2 CAN_L / 3 GND；共用经典CAN总线的外部短支线口，不提供电源；P4侧另接收发器",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "R202",
+        "120Ω / DNP",
+        "0603",
+        "默认不装",
+        "只在物理总线端点装配；全总线恰好两端各一个终端",
+        "UNI-ROYAL",
+        "0603WAF1200T5E",
+        "C22787",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。；终端仅按实际电缆拓扑及远端终端配置装配，不统一补装。；保持默认DNP；给出货号不授权安装或短接。",
+        "商城快照 https://www.lcsc.com/product-detail/C22787.html references/package-selection-20261120/C22787.json"
+      ],
+      [
+        "f4",
+        "U3",
+        "MAX3485ESA+",
+        "SOIC-8",
+        "候选，未冻结",
+        "3V3半双工；PD4低接收、高发送",
+        "MAXIM",
+        "MAX3485ESA+T",
+        "C18148",
+        "SOIC-8",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "MAXIM原型号；未授权替换为其它厂家同名料。",
+        "商城快照 https://www.lcsc.com/product-detail/C18148.html references/package-selection-20261120/C18148.json"
+      ],
+      [
+        "f4",
+        "R211",
+        "10k",
+        "0603",
+        "候选，未冻结",
+        "候选阻值",
+        "UNI-ROYAL",
+        "0603WAF1002T5E",
+        "C25804",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C25804.html references/package-selection-20261120/C25804.json"
+      ],
+      [
+        "f4",
+        "C211",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "候选阻容；封装与耐压待BOM冻结",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "J211",
+        "BMS485",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "连接器针序为本项目定义，未承诺与外部成品模块兼容",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "R212",
+        "120Ω / DNP",
+        "0603",
+        "默认不装",
+        "按BMS端终端及实际线长决定，不能每节点均加",
+        "UNI-ROYAL",
+        "0603WAF1200T5E",
+        "C22787",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。；终端仅按实际电缆拓扑及远端终端配置装配，不统一补装。；保持默认DNP；给出货号不授权安装或短接。",
+        "商城快照 https://www.lcsc.com/product-detail/C22787.html references/package-selection-20261120/C22787.json"
+      ],
+      [
+        "f4",
+        "R401",
+        "100Ω",
+        "0603",
+        "候选，未冻结",
+        "串联阻尼候选；按驱动输入及线长核定",
+        "UNI-ROYAL",
+        "0603WAF1000T5E",
+        "C22775",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C22775.html references/package-selection-20261120/C22775.json"
+      ],
+      [
+        "f4",
+        "R402",
+        "100Ω",
+        "0603",
+        "候选，未冻结",
+        "串联阻尼候选；按驱动输入及线长核定",
+        "UNI-ROYAL",
+        "0603WAF1000T5E",
+        "C22775",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C22775.html references/package-selection-20261120/C22775.json"
+      ],
+      [
+        "f4",
+        "R403",
+        "100Ω",
+        "0603",
+        "候选，未冻结",
+        "串联阻尼候选；按驱动输入及线长核定",
+        "UNI-ROYAL",
+        "0603WAF1000T5E",
+        "C22775",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C22775.html references/package-selection-20261120/C22775.json"
+      ],
+      [
+        "f4",
+        "R404",
+        "100Ω",
+        "0603",
+        "候选，未冻结",
+        "串联阻尼候选；按驱动输入及线长核定",
+        "UNI-ROYAL",
+        "0603WAF1000T5E",
+        "C22775",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C22775.html references/package-selection-20261120/C22775.json"
+      ],
+      [
+        "f4",
+        "R405",
+        "100Ω",
+        "0603",
+        "候选，未冻结",
+        "串联阻尼候选；按驱动输入及线长核定",
+        "UNI-ROYAL",
+        "0603WAF1000T5E",
+        "C22775",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C22775.html references/package-selection-20261120/C22775.json"
+      ],
+      [
+        "f4",
+        "J401",
+        "五路驱动 · 1×7",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "本项目针序1=逻辑+5V输出/参考，2=GND，3～7=PWM1～5；信号为3.3V。禁止外部5V反灌；连接器配额待预算，不承载电机功率。",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "R406",
+        "100Ω",
+        "0603",
+        "候选，未冻结",
+        "LED外部驱动控制，非灯功率",
+        "UNI-ROYAL",
+        "0603WAF1000T5E",
+        "C22775",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C22775.html references/package-selection-20261120/C22775.json"
+      ],
+      [
+        "f4",
+        "J406",
+        "LED调光",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "控制信号3V3；非功率输出",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "J501",
+        "深度 I²C",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "连接器针序为本项目定义，未承诺与外部成品模块兼容",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "R501",
+        "4.7k*",
+        "0603",
+        "候选，未冻结",
+        "可选上拉；存在模块上拉时按并联总值决定DNP",
+        "UNI-ROYAL",
+        "0603WAF4701T5E",
+        "C23162",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C23162.html references/package-selection-20261120/C23162.json"
+      ],
+      [
+        "f4",
+        "R502",
+        "4.7k*",
+        "0603",
+        "候选，未冻结",
+        "可选上拉；根据电容与速率校核上升时间",
+        "UNI-ROYAL",
+        "0603WAF4701T5E",
+        "C23162",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C23162.html references/package-selection-20261120/C23162.json"
+      ],
+      [
+        "f4",
+        "J510",
+        "超声波1",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "五口并接同一总线，不是五路UART；仅A/B/参考地，模块另供电且电压未定；针序需匹配模块",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "J511",
+        "超声波2",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "五口并接同一总线，不是五路UART；仅A/B/参考地，模块另供电且电压未定；针序需匹配模块",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "J512",
+        "超声波3",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "五口并接同一总线，不是五路UART；仅A/B/参考地，模块另供电且电压未定；针序需匹配模块",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "J513",
+        "超声波4",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "五口并接同一总线，不是五路UART；仅A/B/参考地，模块另供电且电压未定；针序需匹配模块",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "J514",
+        "超声波5",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "五口并接同一总线，不是五路UART；仅A/B/参考地，模块另供电且电压未定；针序需匹配模块",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "U4",
+        "MAX3485ESA+",
+        "SOIC-8",
+        "候选，未冻结",
+        "ADI候选，不代替UMW验证；PD10低接收、高发送，等待USART TC后释放总线",
+        "MAXIM",
+        "MAX3485ESA+T",
+        "C18148",
+        "SOIC-8",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "MAXIM原型号；未授权替换为其它厂家同名料。",
+        "商城快照 https://www.lcsc.com/product-detail/C18148.html references/package-selection-20261120/C18148.json"
+      ],
+      [
+        "f4",
+        "R513",
+        "10k",
+        "0603",
+        "候选，未冻结",
+        "默认关闭驱动、使能接收；不能替代总线偏置",
+        "UNI-ROYAL",
+        "0603WAF1002T5E",
+        "C25804",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C25804.html references/package-selection-20261120/C25804.json"
+      ],
+      [
+        "f4",
+        "C501",
+        "100nF",
+        "0603",
+        "候选，未冻结",
+        "靠近U4 pin8；此3V3仅供收发器，不代表模块供电",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "R514",
+        "120Ω / DNP",
+        "0603",
+        "默认不装",
+        "仅主板处于物理总线端点且无重复终端时装；检查模块内置终端",
+        "UNI-ROYAL",
+        "0603WAF1200T5E",
+        "C22787",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。；终端仅按实际电缆拓扑及远端终端配置装配，不统一补装。；保持默认DNP；给出货号不授权安装或短接。",
+        "商城快照 https://www.lcsc.com/product-detail/C22787.html references/package-selection-20261120/C22787.json"
+      ],
+      [
+        "f4",
+        "R407",
+        "100Ω",
+        "0603",
+        "候选，未冻结",
+        "3.3V PWM串联阻尼候选；核对舵机VIH、线长及周期/脉宽",
+        "UNI-ROYAL",
+        "0603WAF1000T5E",
+        "C22775",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C22775.html references/package-selection-20261120/C22775.json"
+      ],
+      [
+        "f4",
+        "J407",
+        "舵机 1",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "本项目针序VCC/GND/PWM；VCC=舵机专用5V，PWM=3.3V；不承诺兼容所有舵机插头，电流/堵转/温升待定",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "R409",
+        "100k",
+        "0603",
+        "候选，未冻结",
+        "默认拉低候选；须验证舵机上电及失联安全行为",
+        "UNI-ROYAL",
+        "0603WAF1003T5E",
+        "C25803",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C25803.html references/package-selection-20261120/C25803.json"
+      ],
+      [
+        "f4",
+        "C407",
+        "100nF / 10V",
+        "0603",
+        "候选，未冻结",
+        "接口就近高频旁路；不能替代按堵转/瞬态电流计算的储能电容",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ],
+      [
+        "f4",
+        "R408",
+        "100Ω",
+        "0603",
+        "候选，未冻结",
+        "3.3V PWM串联阻尼候选；核对舵机VIH、线长及周期/脉宽",
+        "UNI-ROYAL",
+        "0603WAF1000T5E",
+        "C22775",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C22775.html references/package-selection-20261120/C22775.json"
+      ],
+      [
+        "f4",
+        "J408",
+        "舵机 2",
+        "ZH 1.50mm（板端/线端配套型号待选）",
+        "候选，未冻结",
+        "本项目针序VCC/GND/PWM；VCC=舵机专用5V，PWM=3.3V；不承诺兼容所有舵机插头，电流/堵转/温升待定",
+        "",
+        "",
+        "",
+        "",
+        "待选型",
+        "未绑定；焊盘映射待核",
+        "统一ZH 1.50mm间距；保持原针数、针序与网络；板端直/弯、安装方式、线端胶壳/端子及1脚定位待选型确认。；需要配套设备/线束规格、连接器公母/针距/出线方向、防水等级、电流及1脚定位，按实物对接确定，不能只凭针数选排针。；额定电流、接触电阻、线径、机械外形与防水要求须按具体型号/线束验证，PCB包络仅为预留空间假设。",
+        ""
+      ],
+      [
+        "f4",
+        "R410",
+        "100k",
+        "0603",
+        "候选，未冻结",
+        "默认拉低候选；须验证舵机上电及失联安全行为",
+        "UNI-ROYAL",
+        "0603WAF1003T5E",
+        "C25803",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "按电阻额定功率/工作电压、容差和工作温度降额校核；本表不代表热设计完成。",
+        "商城快照 https://www.lcsc.com/product-detail/C25803.html references/package-selection-20261120/C25803.json"
+      ],
+      [
+        "f4",
+        "C408",
+        "100nF / 10V",
+        "0603",
+        "候选，未冻结",
+        "接口就近高频旁路；不能替代按堵转/瞬态电流计算的储能电容",
+        "YAGEO",
+        "CC0603KRX7R9BB104",
+        "C14663",
+        "0603",
+        "商品已核对",
+        "未绑定；焊盘映射待核",
+        "额定容量/耐压为商品标称参数；需按实际偏压、温度、容差和布局评估有效容量。",
+        "商城快照 https://www.lcsc.com/product-detail/C14663.html references/package-selection-20261120/C14663.json"
+      ]
+    ]
+  },
+  "pinSource": {
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/mcu/STM32F407V(E-G)Tx.xml",
+    "revision": "STM32_open_pin_data master; DBVersion V3.0",
+    "retrieved_date": "2026-11-16",
+    "package": "LQFP100",
+    "refname": "STM32F407V(E-G)Tx",
+    "gpio_count": "82"
+  },
+  "afSource": "https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/mcu/IP/GPIO-STM32F417_gpio_v1_0_Modes.xml",
+  "supplementalSources": [
+    {
+      "url": "https://www.st.com/resource/en/datasheet/stm32f407vg.pdf",
+      "local_file": "../docs/source-register.html#source-34c00e5134f6",
+      "revision": "DS8626 Rev12",
+      "location": "p55 table7, p67 table9",
+      "scope": "PD8 pin55 USART3_TX AF7; PD9 pin56 USART3_RX AF7; PD10 pin57 GPIO",
+      "checked_date": "2026-11-16"
+    },
+    {
+      "url": "https://www.st.com/resource/en/datasheet/stm32f407vg.pdf",
+      "local_file": "../docs/source-register.html#source-34c00e5134f6",
+      "revision": "DS8626 Rev12",
+      "location": "p66–67 table9",
+      "scope": "PC12 UART5_TX AF8; PD2 UART5_RX AF8. Physical pins 80/83 from official STM32F407V(E-G)Tx XML.",
+      "checked_date": "2026-11-16"
+    }
+  ]
+}
