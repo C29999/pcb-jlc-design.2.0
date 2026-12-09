@@ -14,7 +14,7 @@
 | 原生符号/封装/器件库文件 | 离线复现或自定义库需要时，用客户端正式导出，保留库关联及可分发来源；索引JSON不能改后缀当原生库 |
 | 3D模型及机械尺寸 | 装配/高度检查按实际需要保存；仅有模型名称或预览不证明机械匹配 |
 
-嘉立创专业版器件包含符号、封装和供应商等绑定；官方说明支持将库导出为`.elib`，也支持`.esym`/`.efoo`。查当前客户端格式后再导出或导入，完整离线库须实际重开核对。官方说明：[器件概念](https://prodocs.lceda.cn/cn/quick-start/device-concept/)、[导出库](https://prodocs.lceda.cn/cn/library/export-library/)、[封装管理器](https://prodocs.lceda.cn/cn/schematic/tools-footprint-manager/)。
+库记录要保留符号、封装与供应商料号的绑定。使用官方 [封装管理器](https://prodocs.lceda.cn/cn/schematic/tools-footprint-manager/) 核对符号引脚与同编号焊盘、尺寸和缺失绑定。原生库的导出/导入格式以当前客户端查询结果为准，完整离线库须实际重开核对，不能将候选索引改后缀当成原生库。
 
 ## 快速选取流程
 
