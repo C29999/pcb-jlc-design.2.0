@@ -110,6 +110,16 @@ skills/
 
 文档整理、HTML 生成和网表比较可以离线进行。编辑原生工程需要本机安装嘉立创EDA专业版，并具备可用的 CLI/MCP 连接；本仓库不分发 EDA 软件或连接桥。接入与保存读回流程见 [嘉立创操作](references/lceda-operations.md)。
 
+### 一句话制作一块板，会交付什么？
+
+输入“制作一块51单片机流水灯”可启动新板流程，默认目标为**原理图完成、PCB布局完成、待布线**。未指定的MCU具体型号由Agent依据本板条件查证选型；影响供电、接口和下载的关键歧义需澄清，不能从“51”猜封装和脚序。阻容仍优先0603。
+
+交付包含：可编辑的嘉立创原生完整工程（原理图+已布局PCB及库依赖）、HTML方案与单张交互原理图、独立SVG/连接数据、BOM、引脚到焊盘映射、原生网表、布局截图、检查报告、操作源码与中文打开说明。板框、规则、真实封装/网络和布局落实并独立重开核对后，才报告“待布线完成”；未布线网络保留为预期项。之后仍需布线/覆铜、最终DRC与制造审核，不能直接投板。
+
+新增CLI模板支持空PCB首次导入、带旧值校验的坐标布局、PCB及焊盘/分页飞线/完整DRC读回，以及逐页保存原理图和PCB后导出整工程。具体交付树、参数与阶段判据见 [待布线交付](references/ready-for-routing.md)。模板是流程工具，布局方案和电气判断仍由Agent依据真实资料完成。
+
+本轮仅完成技能维护和离线软件检查，未测试流水灯板；历史导出权限与独立重开问题仍待实际环境复测，尚不承诺“一句话稳定完成原生板卡交付”。
+
 ### 由用户测试，按反馈改进 Skill
 
 可以直接指定“只修改 Skill，我来测试并反馈”。Agent 根据问题修改技能、模板或脚本，完成约定范围内的离线检查并交付更新版本；原生 EDA、浏览器或实板测试按分工由用户执行，结果标为待用户复测。反馈时说明做了什么、预期结果和实际现象即可，已有报错、截图或日志可一起提供，无需先填完整材料。
@@ -379,6 +389,16 @@ parameters as open questions.
 For an existing project, specify a scope such as reviewing schematics and footprint mappings, completing placement only, or comparing netlists after a particular change. Create a [project record](assets/project-record.md) for each board to track scope, input revisions, constraints, decisions, evidence, and open items.
 
 Documentation, HTML generation, and netlist comparison can run offline. Editing native projects requires a local JLCEDA Pro installation and a working CLI/MCP connection. This repository does not distribute the EDA application or connection bridge. See [JLCEDA operations](references/lceda-operations.md) for connection, saving, and readback procedures.
+
+### What does a one-sentence board request deliver?
+
+A request such as "Make an 8051 LED chaser board" starts a workflow whose default endpoint is **a completed schematic and placed PCB, ready for routing**. The agent selects a documented MCU variant for the actual requirements and resolves critical power, interface and programming ambiguities. Resistors and capacitors still prefer 0603; the 8051 family name does not establish a package or pinout.
+
+The handoff includes an editable native project with schematic, placed PCB and library dependencies; HTML architecture and interactive schematic pages; SVG and connection data; BOM and pin-to-pad mapping; native netlists, placement screenshots, reports, source and operation logs. Board outline, rules, footprints, networks and placement must be implemented and independently reopened before declaring this stage complete. Expected unrouted nets remain; routing, copper pours, final DRC and manufacturing review are still required.
+
+New CLI templates support first import into an empty PCB, placement with baseline checks, native pad/ratline/DRC readback, and saving every schematic page plus the PCB before whole-project export. See the [routing-stage handoff guide](references/ready-for-routing.md) for parameters and acceptance criteria. Circuit decisions and placement planning still require actual engineering work.
+
+This update has offline software checks only. No LED chaser board was tested; previously observed export-permission and independent-reopen failures remain pending validation. Reliable end-to-end native delivery has not yet been demonstrated.
 
 ### Improve the Skill through user testing
 

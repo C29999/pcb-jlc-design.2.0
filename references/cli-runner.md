@@ -62,6 +62,12 @@ Source 导线不自动吸附；引脚必须位于线段端点，T 接先拆分�
 | [read-schematic.js](../assets/cli/read-schematic.js) | 画布目标模式；返回 `netlist` 与完整 DRC，空器件列表拒绝当成功 |
 | [save-schematic.js](../assets/cli/save-schematic.js) | 画布目标模式；`exportPath` 是新绝对路径，父目录已存在，可选 `format:epro/epro2`；逐阶段记录保存、持久化、导出和写文件 |
 | [resolve-preferred-parts.js](../assets/cli/resolve-preferred-parts.js) | `parts`为[优选索引](preferred-parts.md)中选出的条目；只读批量核对C编号、料号、库绑定及列明属性，同料号去重，不放置器件 |
+| [sync-pcb.js](../assets/cli/sync-pcb.js) | 配对的新空PCB首次导入；显式 `schematicUuid` 和 `expectedComponents`，核对Board及实例身份，不用于已有PCB局部ECO |
+| [place-pcb.js](../assets/cli/place-pcb.js) | `coordinateSystem:data-mil`、`apply`、`moves`；按读回的完整旧值应用位置/面/角度，拒绝解锁、旧值变化和网络变化，不自动布线 |
+| [read-pcb.js](../assets/cli/read-pcb.js) | PCB画布目标；读取源码、器件/真实焊盘、网表、规则、全部分页飞线、完整DRC；缺项/不完整结果保留失败状态 |
+| [save-board-project.js](../assets/cli/save-board-project.js) | 单板工程的 `schematicUuid`、`pcbUuid`；保存所有原理图页和PCB，再可选导出到新绝对 `exportPath`，`format` 默认 `epro2`；文件与重开仍须另验 |
+
+上述PCB模板配合 `--expect-project` **和** `--expect-document` 使用；新板从已配对空PCB导入后继续完成板框、规则与布局，不能停在导入状态。参数示例和整包验收见 [待布线交付](ready-for-routing.md)。`getProjectFileByProjectUuid` 第二参数只是文件名，原 `save-schematic.js` 也导出整工程，但它只主动保存当前原理图，不能代替整板保存流程。
 
 使用前查本机方法/options，不自动切换全局模式。`save:true` 仍须查磁盘并重开；工程导出需要“工程管理 → 下载工程”权限，遇到拒绝保留错误，不改扩展身份绕过。2026-12-09 本机导出权限错误、独立云会话重开失败，见[实测记录](../competition/evidence/cli-smoke-20261209/README.md)。
 
