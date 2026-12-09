@@ -12,7 +12,7 @@ python -X utf8 scripts/agent_evidence.py probe --out ../eda-probe
 
 找不到可执行文件时通过`--cli "实际的lceda-pro可执行文件绝对路径"`指定已安装程序。本工具只调用`doctor`与`session list`，不会启动、关闭、切换或修改工程。原始标准输出、错误输出与`probe.json`保存在结果目录。每个命令最多等15秒。
 
-- `ready_for_selection`：桥连接、版本匹配、结果通道均为true，且有可识别会话；按工程身份再选择目标。多个会话不自动选择第一个。
+- `ready_for_selection`：桥连接、版本匹配为true，结果通道未显式失败，且有可识别会话；`resultChannel`缺失/null不是断开。按工程身份再选择目标，多个会话不自动选择第一个。
 - `blocked`：查看`issues`和原始输出。没有会话与桥断开分开处理；外层`ok:true`不覆盖内层失败。
 - 会话列表可能含工程名和个人路径，默认留在本地。公开时整理需要的证据，不能直接推送原始目录。
 

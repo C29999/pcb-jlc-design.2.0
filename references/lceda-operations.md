@@ -1,10 +1,12 @@
 # 嘉立创EDA专业版操作
 
-适用于嘉立创EDA专业版。命令发现入口于2026-12-08按本地帮助复核，并参照[官方CLI文档](https://prodocs.lceda.cn/cn/api/guide/cli.html)。使用时仍查询当前版本，不照抄历史会话。
+适用于嘉立创EDA专业版。2026-12-09 使用本机 4.1.123.e61f456f 复核，并参考官方 CLI 示例；使用时仍查询当前版本，不照抄历史会话。
+
+用户要求 CLI 开发时，优先使用本技能的 [CLI入口与模板](cli-runner.md)：检测 → 诊断/模式/会话 → 查询签名 → 明确目标 → 执行 → 保存读回。它可直接调用客户端，不依赖 MCP。已有可用 MCP 也可按以下流程操作同一客户端。
 
 ## 连接与只读定位
 
-1. 优先 `mcp__lceda_pro__lceda_pro_help`，先无参数看总览，再读具体命令帮助，必要时用`lceda_pro_discover`查找。
+1. 使用 MCP 时先 `mcp__lceda_pro__lceda_pro_help` 无参数看总览，再读具体命令帮助，必要时用`lceda_pro_discover`查找。
 2. 已核对路径：`doctor`、`session.list`、`open`、`doc.api`、`doc.format`、`format.validate`、`invoke`。通过`lceda_pro_call`执行；前两者无需输入参数，其他先读取具体帮助。
 3. 分开检查桥连接、版本匹配、结果通道和会话清单。当前CLI输出为`{ok,value,logs,...}`，连接字段在`value.connected/versionMatch/resultChannel`；MCP可能另有包装，按实际结果读取，不硬编码`doctor.data.connected`。空会话表示还没有可操作文档，不能据此把已连接的桥判为断开。创建技能或离线检查不需要因此启动EDA。
 4. 按用户工程名/路径选会话，再读取工程、板、原理图页或PCB。歧义时不猜第一个，也不沿用旧sessionId。
@@ -18,7 +20,7 @@
 
 先获取签名再构造调用。`SCH_Document`入口为`sch_Document`，`PCB_Document`为`pcb_Document`，当前文档上下文须符合方法要求。
 
-MCP不可用且CLI存在时，Windows先用`Get-Command lceda-pro`，其他环境使用相应命令查询，或读取用户提供的安装路径，再执行`--help`并按当前帮助查连接和会话。无可用入口时继续离线工作，说明原生修改未完成。
+`resultChannel`缺失/null属于未报告，不能当断开；会话`status`也不是所有版本都提供。CLI使用 `lceda_cli.py detect` 查安装；指定路径也要通过本机 `--help` 核对产品/版本。无入口时继续离线工作，说明原生修改未完成。
 
 需要可保存的连接诊断时，可运行`python -X utf8 scripts/agent_evidence.py probe --out ../eda-probe`（目录须未存在）。它只执行`doctor`和`session list`，保留原始输出；`ready_for_selection`只表示可以选择目标会话，未执行模型任务或原生编辑。结果可能含工程路径及窗口标题，默认留在本地，公开前检查隐私。Windows图形子系统的可执行文件在PowerShell中需要等待并捕获输出；此脚本通过`subprocess.run`处理，不能把空控制台直接当成功。
 
@@ -59,7 +61,7 @@ MCP不可用且CLI存在时，Windows先用`Get-Command lceda-pro`，其他环�
 
 “读当前对象 → 小批修改计划 → 检查旧值/身份仍匹配 → 写入 → 保存 → 读回/网络比较 → 可视检查”。用户可能同步编辑，发现变化就重取差异，仅应用目标字段。
 
-- 优先原生API。批量改源码仅在阅读当前`doc.format`且可验证身份、关联、语法和网络时采用；不猜JSONL、坐标单位、Y方向、旋转或镜像。
+- 原理图数据优先使用本机公开的 Source API，以工程/原理图/页三段身份定位；网表/DRC等待画布一致性，落盘等待持久化队列，二者不能互代。PCB Source 须另查当前接口。批量改源码仅在阅读当前`doc.format`且可验证身份、关联、语法和网络时采用；不猜JSONL、坐标单位、Y方向、旋转或镜像。
 - 先用少量代表器件验证放置、导线、文字和库绑定，再扩批。
 - 迁移/重建保留必要身份。向PCB更新前核对新增、删除、替换与保留对象，避免意外重新编号或丢失关联。
 - 整理图纸不自动包含整板布线；“只布局”不调用自动布线。“保留飞线”比较网络和无向端点，不能只比总数。

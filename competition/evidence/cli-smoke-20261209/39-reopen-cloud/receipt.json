@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "record_kind": "lceda_cli_operation",
+  "command": "invoke",
+  "started_at": "2026-12-09T01:40:25.379550+00:00",
+  "finished_at": "2026-12-09T01:40:28.688214+00:00",
+  "status": "operation_failed",
+  "steps": [
+    {
+      "argv": [
+        "D:\\Program Files\\lceda-pro\\lceda-pro.exe",
+        "session",
+        "list"
+      ],
+      "started_at": "2026-12-09T01:40:25.403592+00:00",
+      "finished_at": "2026-12-09T01:40:26.859140+00:00",
+      "exit_code": 0,
+      "status": "returned",
+      "stdout": {
+        "path": "01-sessions.stdout.txt",
+        "sha256": "f015ba51935b2639cf66d1b02bc45ce8755957a170c113de486eab82b72696a4"
+      },
+      "stderr": {
+        "path": "01-sessions.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "D:\\Program Files\\lceda-pro\\lceda-pro.exe",
+        "invoke",
+        "--session",
+        "26f83eda-57a5-43d5-abc2-acf84b74df20",
+        "--ext-uuid",
+        "eda",
+        "--timeout",
+        "60000",
+        "--code-file",
+        "D:\\pcb-jlc-validation-20261208\\cli-smoke\\39-reopen-cloud\\executed.js"
+      ],
+      "started_at": "2026-12-09T01:40:26.880903+00:00",
+      "finished_at": "2026-12-09T01:40:28.687040+00:00",
+      "exit_code": 0,
+      "status": "operation_failed",
+      "stdout": {
+        "path": "02-invoke.stdout.txt",
+        "sha256": "a2a88ad6d1faf839a5da27ffdb6c5eaf5e6f79db6022e807cbf890f6c4d9b864"
+      },
+      "stderr": {
+        "path": "02-invoke.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "detail": "CLI ran, but the returned business result is false/ok:false"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "input.js",
+      "sha256": "f200e15e43b810964254bec076c60766ad1e227891ebd42c09450e8ed20babe8"
+    },
+    {
+      "path": "args.json",
+      "sha256": "836fa3c089d3df44b2c16333af0400d41ea0b052f43e4a403654a4def3a1a199"
+    },
+    {
+      "path": "executed.js",
+      "sha256": "8f0c01f8b454024686dd7502b9d28700d74ed737cf3b491300f8537c06e0567e"
+    }
+  ],
+  "scope": "Execution log only; inspect business results, saved files and electrical checks separately.",
+  "target": {
+    "project": null,
+    "document": null,
+    "source": null,
+    "allow_project_change": true
+  },
+  "selected_session": {
+    "sessionId": "26f83eda-57a5-43d5-abc2-acf84b74df20",
+    "renderId": 6,
+    "status": "alive",
+    "headless": true,
+    "origin": "cli",
+    "path": null,
+    "title": "嘉立创EDA(专业版) - V4.1.123"
+  },
+  "result": {
+    "path": "result.json",
+    "sha256": "2f127e01bdbf6c75595b6c8f60fef86d0787ff375854b7e114284427d2474916"
+  }
+}

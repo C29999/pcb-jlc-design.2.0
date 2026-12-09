@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"ok":true,"target":{"pageName":"P1","schematicName":"Schematic1","projectId":"2e672d36159c47e49aebd9a875062e8f"},"pins":{"ok":true,"value":[{"pinId":"89cf75d1c25f1150-e3","pinNumber":"2","pinName":"2","x":520,"y":500,"side":"right","length":10,"direction":"IN","bodyBBox":{"minX":490,"minY":496,"maxX":510,"maxY":504}},{"pinId":"89cf75d1c25f1150-e7","pinNumber":"1","pinName":"1","x":480,"y":500,"side":"left","length":10,"direction":"IN","bodyBBox":{"minX":490,"minY":496,"maxX":510,"maxY":504}}]}},"logs":[],"durationMs":82}

@@ -108,6 +108,20 @@ Documentation, HTML generation, and netlist comparison can run offline. Editing 
 
 Run the following commands from the repository root. Replace `../my-board/`, `before.json`, and `after.json` with actual project paths. The linked guides define the input formats and check coverage.
 
+### Drive the native CLI directly
+
+The Python entry point calls the installed desktop CLI without an MCP server:
+
+```sh
+python -X utf8 scripts/lceda_cli.py detect --out ../eda-log/01-detect
+python -X utf8 scripts/lceda_cli.py doctor --out ../eda-log/02-doctor
+python -X utf8 scripts/lceda_cli.py sessions --out ../eda-log/03-sessions
+```
+
+Use `--cli` with the detected executable when it is not on PATH or when multiple editions exist. The runner records commands, frozen JavaScript/arguments, raw output and hashes; it checks explicit canvas or Source targets and never automatically retries writes. See the [CLI guide](references/cli-runner.md).
+
+The [December 9, 2026 native smoke test](competition/evidence/cli-smoke-20261209/README.md) verified resistor placement, Source wires, two expected pin/net changes and native region rendering. Project export failed with a permission error, independent reopening failed, and two dangling-wire warnings remain. This is not a completed board or an A/B/C model acceptance run.
+
 ### Generate an interactive schematic
 
 Prepare a single full-board SVG and connection JSON that follow the input contract, then check and package them:
@@ -226,6 +240,6 @@ Each delivery records actual check coverage, input revisions, and unfinished wor
 
 ## License
 
-Original code and documentation are provided under the [MIT License](LICENSE). See the demo's [third-party notices](demos/boat-controller/THIRD_PARTY_NOTICES.md) and [provenance record](demos/boat-controller/docs/provenance.json) for third-party materials and sources.
+Original code and documentation are provided under the [MIT License](LICENSE). Bundled official CLI detectors retain their [Apache-2.0 license and provenance](third_party/easyeda-cli/UPSTREAM.md). See the demo's [third-party notices](demos/boat-controller/THIRD_PARTY_NOTICES.md) and [provenance record](demos/boat-controller/docs/provenance.json) for third-party materials and sources.
 
 Copyright (c) 2026 春之雪 (C29999)

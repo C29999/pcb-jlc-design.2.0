@@ -168,6 +168,8 @@ class AgentEvidenceTests(unittest.TestCase):
     def test_cli_json_ok_does_not_hide_connection_or_session_failures(self):
         good = {"connected": True, "versionMatch": True, "resultChannel": True}
         cases = [(good, [{"sessionId": "test"}], "ready_for_selection"),
+                 ({"connected": True, "versionMatch": True}, [{"sessionId": "test"}], "ready_for_selection"),
+                 ({**good, "resultChannel": None}, [{"sessionId": "test"}], "ready_for_selection"),
                  ({**good, "connected": False}, [{"sessionId": "test"}], "blocked"),
                  ({**good, "versionMatch": False}, [{"sessionId": "test"}], "blocked"),
                  ({**good, "resultChannel": False}, [{"sessionId": "test"}], "blocked"),
@@ -189,6 +191,14 @@ class AgentEvidenceTests(unittest.TestCase):
             self.assertEqual(evidence.probe(self.base / "timeout", "fake")["status"], "blocked")
         with patch.object(evidence.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")):
             self.assertEqual(evidence.probe(self.base / "empty", "fake")["status"], "blocked")
+
+    def test_probe_timeout_preserves_partial_output(self):
+        failure = subprocess.TimeoutExpired("fake", 15, output=b"partial", stderr=b"warning")
+        with patch.object(evidence.subprocess, "run", side_effect=failure):
+            result = evidence.probe(self.base / "partial", "fake")
+        self.assertEqual(len(result["commands"]), 2)
+        self.assertIsNone(result["commands"][0]["exit_code"])
+        self.assertEqual((self.base / "partial/doctor.stdout.txt").read_text(), "partial")
 
 
 if __name__ == "__main__":

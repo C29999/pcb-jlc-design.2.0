@@ -1,13 +1,13 @@
 # 目标验收表
 
-状态日期：2026-12-08。`已实现`描述代码或流程能力，`已实测`必须关联本次运行证据；当前不声明赛事完赛。
+状态日期：2026-12-09。`已实现`描述代码或流程能力，`已实测`必须关联本次运行证据；当前不声明赛事完赛。
 
 | ID | 目标与判据 | 现有实现/方法 | 当前状态及待补证据 |
 | --- | --- | --- | --- |
 | G01 | 新板需求、SVG方案、MCU与电源预算相互对应，未知项可追踪 | [方案流程](../references/architecture.md)、[HTML模板](../assets/html-reader/scheme.html) | 流程与模板已有；新板模型生成案例待实测 |
 | G02 | 单张整板图、模块、MCU引脚和真实连线；左侧导航、高亮和复制 | [生成器](../scripts/build_html_schematic.py)、[浏览器检查](../tests/check_reader_browser.py) | 通用实现已有；离线案例01可复现，真实板和本次浏览器结果另记 |
-| G03 | 原生工程可打开，器件/封装映射可读；修改后保存、读回并重开 | [CLI/.eprj3流程](../references/lceda-operations.md) | 当前接口帮助已查询；三个真实案例的原生持久化证据待补 |
-| G04 | 指定改动被准确识别，无关器件和网络不变 | [网表比较](../scripts/compare_netlists.py) | 离线案例02可复现；原生导出到统一数据的映射及案例待补 |
+| G03 | 原生工程可打开，器件/封装映射可读；修改后保存、读回并重开 | [CLI入口](../references/cli-runner.md)、[原生流程](../references/lceda-operations.md) | 单电阻实测已完成放置、Source连线、网表读回和区域渲染；导出权限错误、独立重开失败、完整实例映射未验收，详见[证据](evidence/cli-smoke-20261209/README.md)；三个真实案例持久化仍待完成 |
+| G04 | 指定改动被准确识别，无关器件和网络不变 | [网表比较](../scripts/compare_netlists.py) | 离线案例02可复现；[单电阻原生网表](evidence/cli-smoke-20261209/netlist-diff.json)准确检出两脚网络变化、受支持属性不变；完整小板B及几何核对待完成 |
 | G05 | 错网/断线能检测，错误图纸不被交付为通过 | [图形检查](../scripts/check_schematic_delivery.py) | 离线案例03可复现；真实原生故障与修复复验待补 |
 | G06 | 至少三个案例有输入、命令、预期结果及真实记录 | [案例说明](README.md)、[运行器](../scripts/run_contest_cases.py) | 三个离线功能案例可执行；三个Agent/EDA任务待冻结输入和运行 |
 | G07 | 至少一家厂商的实际模型名称/版本及运行证据齐全 | [记录模板](../assets/competition-run.json)、[Agent任务](agent-cases.md)、[材料准备与检查工具](../scripts/agent_evidence.py) | 计划OpenAI；可自动冻结输入和查证据缺项，真实模型全套通过仍待实测 |

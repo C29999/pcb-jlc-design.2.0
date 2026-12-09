@@ -4,3 +4,6 @@
 *.epro binary
 *.png binary
 *.jpg binary
+# Preserve recorded evidence digests and exact upstream detector bytes on clone.
+competition/evidence/** -text -whitespace
+third_party/easyeda-cli/* -text -whitespace

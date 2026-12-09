@@ -114,6 +114,22 @@ skills/
 
 以下命令均从仓库根目录执行；`../my-board/`、`before.json` 和 `after.json` 需替换为实际项目路径。输入格式和检查范围见对应说明。
 
+### 直接调用嘉立创 CLI
+
+无需 MCP 服务器即可通过 Python 入口驱动已安装客户端。先运行只读检测，再查连接和会话：
+
+```powershell
+python -X utf8 scripts/lceda_cli.py detect --out ../eda-log/01-detect
+python -X utf8 scripts/lceda_cli.py doctor --out ../eda-log/02-doctor
+python -X utf8 scripts/lceda_cli.py sessions --out ../eda-log/03-sessions
+```
+
+不在 PATH 时，后续命令添加 `--cli "检测返回的executable路径"`。同时安装国内/国际版时按任务选择，不能混用会话。支持 API/格式查询、独立打开副本、明确目标执行 JS、参数与日志冻结、业务失败和超时识别。Source API 可用工程/原理图/页三段身份定位；画布 API 可检查活动工程及页面。
+
+调用方式、三个 JS 模板和错误处理见 [CLI入口](references/cli-runner.md)。检测器取自官方 `easyeda/easyeda-cli-skill` 固定提交，保留 [Apache-2.0与来源](third_party/easyeda-cli/UPSTREAM.md)，不替换本技能的设计和验收流程。
+
+2026-12-09 已通过真实客户端完成 R1 放置、Source 连线、逐脚网表读回和原生区域渲染，准确检出两处预期改动。工程导出遇到权限错误，独立会话重开失败，DRC保留两条悬空端告警。见 [CLI实测记录](competition/evidence/cli-smoke-20261209/README.md)，这项小测试不计作真实小板 A/B/C 通过。
+
 ### 生成交互原理图
 
 先准备符合输入约定的单张整板 SVG 和连接 JSON，再检查并生成 HTML：
@@ -175,6 +191,7 @@ python -X utf8 scripts/check_native_archive.py
 | [references/schematic.md](references/schematic.md) | 器件证据、封装与原理图 |
 | [references/html-delivery.md](references/html-delivery.md) | HTML/SVG 模板、数据约定和验收 |
 | [references/lceda-operations.md](references/lceda-operations.md) | 原生 EDA 接入、编辑、保存与读回 |
+| [references/cli-runner.md](references/cli-runner.md) | 直接调用CLI、Source目标核对、JS模板和执行日志 |
 | [references/pcb.md](references/pcb.md) | 布局、叠层、规则、布线与丝印 |
 | [references/verification.md](references/verification.md) | 静态检查、仿真、实板验证与交付 |
 | [references/netlist-audit.md](references/netlist-audit.md) | JSON 网表比较工具 |
@@ -232,7 +249,7 @@ HTML/SVG 表达设计，JSON/TEL 描述逻辑连接，SPICE 验证给定模型�
 
 ## 许可证
 
-原创代码与文档采用 [MIT 许可证](LICENSE)。示例中的第三方内容与来源见 [第三方说明](demos/boat-controller/THIRD_PARTY_NOTICES.md) 和 [来源记录](demos/boat-controller/docs/provenance.json)。
+原创代码与文档采用 [MIT 许可证](LICENSE)。官方CLI检测脚本保留 [Apache-2.0许可证及来源](third_party/easyeda-cli/UPSTREAM.md)。示例中的第三方内容与来源见 [第三方说明](demos/boat-controller/THIRD_PARTY_NOTICES.md) 和 [来源记录](demos/boat-controller/docs/provenance.json)。
 
 Copyright (c) 2026 春之雪 (C29999)
 
@@ -342,6 +359,20 @@ Documentation, HTML generation, and netlist comparison can run offline. Editing 
 ## Tools
 
 Run the following commands from the repository root. Replace `../my-board/`, `before.json`, and `after.json` with actual project paths. The linked guides define the input formats and check coverage.
+
+### Drive the native CLI directly
+
+The Python entry point calls the installed desktop CLI without an MCP server:
+
+```sh
+python -X utf8 scripts/lceda_cli.py detect --out ../eda-log/01-detect
+python -X utf8 scripts/lceda_cli.py doctor --out ../eda-log/02-doctor
+python -X utf8 scripts/lceda_cli.py sessions --out ../eda-log/03-sessions
+```
+
+Use `--cli` with the detected executable when it is not on PATH or when multiple editions exist. The runner records commands, frozen JavaScript/arguments, raw output and hashes; it checks explicit canvas or Source targets and never automatically retries writes. See the [CLI guide](references/cli-runner.md).
+
+The [December 9, 2026 native smoke test](competition/evidence/cli-smoke-20261209/README.md) verified resistor placement, Source wires, two expected pin/net changes and native region rendering. Project export failed with a permission error, independent reopening failed, and two dangling-wire warnings remain. This is not a completed board or an A/B/C model acceptance run.
 
 ### Generate an interactive schematic
 
@@ -461,7 +492,7 @@ Each delivery records actual check coverage, input revisions, and unfinished wor
 
 ## License
 
-Original code and documentation are provided under the [MIT License](LICENSE). See the demo's [third-party notices](demos/boat-controller/THIRD_PARTY_NOTICES.md) and [provenance record](demos/boat-controller/docs/provenance.json) for third-party materials and sources.
+Original code and documentation are provided under the [MIT License](LICENSE). Bundled official CLI detectors retain their [Apache-2.0 license and provenance](third_party/easyeda-cli/UPSTREAM.md). See the demo's [third-party notices](demos/boat-controller/THIRD_PARTY_NOTICES.md) and [provenance record](demos/boat-controller/docs/provenance.json) for third-party materials and sources.
 
 Copyright (c) 2026 春之雪 (C29999)
 

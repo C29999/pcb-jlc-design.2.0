@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "record_kind": "lceda_cli_operation",
+  "command": "invoke",
+  "started_at": "2026-12-09T01:33:55.210603+00:00",
+  "finished_at": "2026-12-09T01:33:58.700857+00:00",
+  "status": "failed",
+  "steps": [
+    {
+      "argv": [
+        "D:\\Program Files\\lceda-pro\\lceda-pro.exe",
+        "session",
+        "list"
+      ],
+      "started_at": "2026-12-09T01:33:55.237515+00:00",
+      "finished_at": "2026-12-09T01:33:56.930956+00:00",
+      "exit_code": 0,
+      "status": "returned",
+      "stdout": {
+        "path": "01-sessions.stdout.txt",
+        "sha256": "75d10900c3d07d961631aeec15c24f2bd962e8dae6094587b1e54fafd7be839e"
+      },
+      "stderr": {
+        "path": "01-sessions.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "D:\\Program Files\\lceda-pro\\lceda-pro.exe",
+        "invoke",
+        "--session",
+        "a397e210-db11-40cd-b6f9-d0d8a550b6f7",
+        "--ext-uuid",
+        "eda",
+        "--timeout",
+        "60000",
+        "--code-file",
+        "D:\\pcb-jlc-validation-20261208\\cli-smoke\\27-save-before\\executed.js"
+      ],
+      "started_at": "2026-12-09T01:33:56.958813+00:00",
+      "finished_at": "2026-12-09T01:33:58.699696+00:00",
+      "exit_code": 1,
+      "status": "failed",
+      "stdout": {
+        "path": "02-invoke.stdout.txt",
+        "sha256": "8f74dde89c8fb80cece257eb9448ffd280c35ec844358fe3b0cffc7338862d13"
+      },
+      "stderr": {
+        "path": "02-invoke.stderr.txt",
+        "sha256": "bf54f09470b427722e12d1c2d3dabcb5732a47d9b31f1ce3386514c173993c61"
+      },
+      "detail": {
+        "code": "EXECUTION_ERROR",
+        "message": "Error: 没有权限",
+        "cause": {
+          "name": "Error"
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "path": "input.js",
+      "sha256": "71c80dc2435a2fb470a571a1625004c194e0acc61a1357a443a527f7bb4bf0ba"
+    },
+    {
+      "path": "args.json",
+      "sha256": "a00fdd980d07cbb2438aaf2789f6281fb8502bfb4bcb69789e2d8503a4e18259"
+    },
+    {
+      "path": "executed.js",
+      "sha256": "0b77a471b4bf737962ad30825e7bbbf03b902e58b8c857a5df1c8de1a1839540"
+    }
+  ],
+  "scope": "Execution log only; inspect business results, saved files and electrical checks separately.",
+  "target": {
+    "project": "2e672d36159c47e49aebd9a875062e8f",
+    "document": "d02d297df587089c",
+    "source": null,
+    "allow_project_change": false
+  },
+  "selected_session": {
+    "sessionId": "a397e210-db11-40cd-b6f9-d0d8a550b6f7",
+    "renderId": 4,
+    "status": "alive",
+    "headless": true,
+    "origin": "cli",
+    "path": null,
+    "title": "pcb-jlc-design-cli-smoke-20261208 | 嘉立创EDA(专业版) - V4.1.123"
+  }
+}

@@ -1,0 +1,2 @@
+
+{"ok":true,"value":[{"sessionId":"cadffb66-31c4-43ca-91cc-038dc3c0bb1c","renderId":2,"status":"alive","headless":false,"origin":"user","path":null,"title":"嘉立创EDA(专业版) - V4.1.123"},{"sessionId":"a397e210-db11-40cd-b6f9-d0d8a550b6f7","renderId":4,"status":"alive","headless":true,"origin":"cli","path":null,"title":"pcb-jlc-design-cli-smoke-20261208 | 嘉立创EDA(专业版) - V4.1.123"}],"logs":[],"durationMs":0}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "record_kind": "lceda_cli_operation",
+  "command": "detect",
+  "started_at": "2026-12-09T01:31:47.306733+00:00",
+  "finished_at": "2026-12-09T01:31:50.927189+00:00",
+  "status": "returned",
+  "steps": [
+    {
+      "argv": [
+        "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "D:\\MY-SKILL\\third_party\\easyeda-cli\\detect-easyeda-cli.ps1",
+        "-TimeoutSec",
+        "5"
+      ],
+      "started_at": "2026-12-09T01:31:47.307399+00:00",
+      "finished_at": "2026-12-09T01:31:50.924347+00:00",
+      "exit_code": 0,
+      "status": "returned",
+      "stdout": {
+        "path": "01-detect.stdout.txt",
+        "sha256": "897c5ecdd80e6179f78c1ee37d4bcd8b95c980ab94145c71e753b89f78ddd246"
+      },
+      "stderr": {
+        "path": "01-detect.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "inputs": [],
+  "scope": "Execution log only; inspect business results, saved files and electrical checks separately.",
+  "result": {
+    "path": "result.json",
+    "sha256": "53f41ca388c53759e7c2376c1183289b769d2384146927c29f1279f34356f441"
+  }
+}

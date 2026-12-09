@@ -71,7 +71,7 @@ def source_snapshot():
     is_repo = top is not None and Path(top).resolve() == ROOT.resolve()
     status = git("status", "--porcelain") if is_repo else None
     files = [ROOT / "SKILL.md"]
-    for name in ("scripts", "references", "assets", "agents", "competition"):
+    for name in ("scripts", "references", "assets", "agents", "competition", "third_party"):
         files.extend(p for p in tree_files(ROOT / name)
                      if "__pycache__" not in p.parts and p.suffix not in {".pyc", ".pyo"})
     return {"commit": git("rev-parse", "HEAD") if is_repo else None,
@@ -140,12 +140,20 @@ def probe(output, cli=None):
                 completed = subprocess.run([executable, *args], capture_output=True,
                                            encoding="utf-8", errors="replace", timeout=15)
             except (OSError, subprocess.TimeoutExpired) as exc:
+                # Preserve partial output even when the client wait expires.
+                def decode(raw):
+                    return raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else raw or ""
+                stdout, stderr = output / f"{name}.stdout.txt", output / f"{name}.stderr.txt"
+                stdout.write_text(decode(getattr(exc, "stdout", None)), encoding="utf-8")
+                stderr.write_text(decode(getattr(exc, "stderr", None)), encoding="utf-8")
+                result["commands"].append({"argv": [executable, *args], "exit_code": None,
+                                           "stdout": ref(stdout, output), "stderr": ref(stderr, output)})
                 result["issues"].append(f"{name}: {exc}")
                 continue
             stdout, stderr = output / f"{name}.stdout.txt", output / f"{name}.stderr.txt"
             stdout.write_text(completed.stdout, encoding="utf-8")
             stderr.write_text(completed.stderr, encoding="utf-8")
-            result["commands"].append({"argv": ["lceda-pro", *args], "exit_code": completed.returncode,
+            result["commands"].append({"argv": [executable, *args], "exit_code": completed.returncode,
                                        "stdout": ref(stdout, output), "stderr": ref(stderr, output)})
             try:
                 envelope = json.loads(completed.stdout.strip().lstrip("\ufeff"))
@@ -158,9 +166,11 @@ def probe(output, cli=None):
     if not isinstance(doctor, dict):
         result["issues"].append("missing doctor.value object")
     else:
-        for name in ("connected", "versionMatch", "resultChannel"):
+        for name in ("connected", "versionMatch"):
             if doctor.get(name) is not True:
                 result["issues"].append(f"doctor.value.{name} is not true")
+        if doctor.get("resultChannel") is False:
+            result["issues"].append("doctor.value.resultChannel is explicitly false")
     sessions = payloads.get("sessions")
     if not isinstance(sessions, list) or not sessions:
         result["issues"].append("no sessions available; open the intended project before selecting a session")

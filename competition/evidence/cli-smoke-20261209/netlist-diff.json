@@ -1,0 +1,59 @@
+{
+  "before_component_count": 1,
+  "after_component_count": 1,
+  "added": [],
+  "removed": [],
+  "identity_changes": [],
+  "pin_changes": [
+    {
+      "ref": "R1",
+      "pin": "1",
+      "kind": "changed",
+      "before": {
+        "net": "",
+        "name": "1"
+      },
+      "after": {
+        "net": "CLI_A",
+        "name": "1"
+      }
+    },
+    {
+      "ref": "R1",
+      "pin": "2",
+      "kind": "changed",
+      "before": {
+        "net": "",
+        "name": "2"
+      },
+      "after": {
+        "net": "CLI_B",
+        "name": "2"
+      }
+    }
+  ],
+  "net_changes": [
+    {
+      "net": "CLI_A",
+      "before": [],
+      "after": [
+        "R1.1"
+      ]
+    },
+    {
+      "net": "CLI_B",
+      "before": [],
+      "after": [
+        "R1.2"
+      ]
+    }
+  ],
+  "empty_pin_components": {
+    "before": [],
+    "after": []
+  },
+  "warnings": [
+    "logical connections changed; run native ERC/DRC and review the intended diff"
+  ],
+  "changed": true
+}
