@@ -19,7 +19,7 @@ Choose a language below to read the full guide on this page. Opening one languag
 
 `pcb-jlc-design` 是一个面向开发板、控制板、接口板和传感器板的 Codex Skill。它将需求分析、MCU 与器件选型、引脚和电源预算、原理图、PCB、验证与交付组织为可复用流程，并提供 Python 工具、HTML/SVG 模板和完整工程示例。
 
-当前开发仓库为 [C29999/pcb-jlc-design.2.0](https://github.com/C29999/pcb-jlc-design.2.0)，承接[原仓库](https://github.com/C29999/pcb-jlc-design)的完整提交历史；技能调用名称仍为 `pcb-jlc-design`。
+当前开发仓库为 [C29999/pcb-jlc-design.2.0](https://github.com/C29999/pcb-jlc-design.2.0)，技能调用名称为 `pcb-jlc-design`。
 
 ## 能做什么
 
@@ -262,7 +262,7 @@ Copyright (c) 2026 春之雪 (C29999)
 
 `pcb-jlc-design` is a Codex Skill for development boards, controllers, interface boards, and sensor boards. It organizes requirements analysis, MCU and component selection, pin and power budgeting, schematic design, PCB implementation, verification, and handoff into a reusable workflow, with Python tools, HTML/SVG templates, and a complete example project.
 
-The current development repository is [C29999/pcb-jlc-design.2.0](https://github.com/C29999/pcb-jlc-design.2.0). It retains the full commit history of the [original repository](https://github.com/C29999/pcb-jlc-design); the skill invocation name remains `pcb-jlc-design`.
+The current development repository is [C29999/pcb-jlc-design.2.0](https://github.com/C29999/pcb-jlc-design.2.0). The skill invocation name is `pcb-jlc-design`.
 
 Most detailed guides and demo pages are currently in Chinese. This README provides the English overview and usage instructions; existing file names are preserved in links and commands.
 

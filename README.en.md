@@ -10,7 +10,7 @@ Author: 春之雪 (C29999) · [MIT License](LICENSE)
 
 `pcb-jlc-design` is a Codex Skill for development boards, controllers, interface boards, and sensor boards. It organizes requirements analysis, MCU and component selection, pin and power budgeting, schematic design, PCB implementation, verification, and handoff into a reusable workflow, with Python tools, HTML/SVG templates, and a complete example project.
 
-The current development repository is [C29999/pcb-jlc-design.2.0](https://github.com/C29999/pcb-jlc-design.2.0). It retains the full commit history of the [original repository](https://github.com/C29999/pcb-jlc-design); the skill invocation name remains `pcb-jlc-design`.
+The current development repository is [C29999/pcb-jlc-design.2.0](https://github.com/C29999/pcb-jlc-design.2.0). The skill invocation name is `pcb-jlc-design`.
 
 Most detailed guides and demo pages are currently in Chinese. This README provides the English overview and usage instructions; existing file names are preserved in links and commands.
 
