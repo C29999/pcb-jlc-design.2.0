@@ -130,6 +130,19 @@ Resistors and capacitors prefer **0603 imperial (1608 metric)** unless an existi
 
 The [December 9, 2026 native smoke test](competition/evidence/cli-smoke-20261209/README.md) verified resistor placement, Source wires, two expected pin/net changes and native region rendering. Project export failed with a permission error, independent reopening failed, and two dangling-wire warnings remain. This is not a completed board or an A/B/C model acceptance run.
 
+### Connect JLC Open Platform (business queries)
+
+The Python read-only adapter implements official JOP signing, Windows user-bound encrypted credentials, explicit business-result checks, and redacted receipts. This is separate from EDA CLI footprint selection and drawing. Only two observed PCB order-query paths are currently allowed; product, inventory, and SMT endpoints are not included.
+
+Enter the AppID, AccessKey, and matching SecretKey in your own terminal. Input is hidden and credentials are stored outside the repository:
+
+```sh
+python -X utf8 scripts/jlc_open.py configure
+python -X utf8 scripts/jlc_open.py doctor
+```
+
+`doctor` checks configuration only and does not claim a connection. Obtain request fields and the success code from the authorized API's current documentation before the first call; see [Open Platform integration](references/jlc-open-platform.md). Thirteen offline checks passed on December 9, 2026, including the official signing vector and Windows encrypted storage. Live authentication and business calls remain pending local configuration.
+
 ### Generate an interactive schematic
 
 Prepare a single full-board SVG and connection JSON that follow the input contract, then check and package them:

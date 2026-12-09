@@ -25,6 +25,7 @@ license: MIT
 | 新板、方案比较、资源不足 | [方案与预算](references/architecture.md) | HTML方案页、可编辑SVG系统框图、外设清单、MCU选型依据、引脚与电源预算 |
 | 器件选择、原理图绘制或检查 | [选型与原理图](references/schematic.md) | HTML原理图页、SVG及连接数据、器件证据、原生连接、ERC/DRC及问题清单 |
 | 阻容默认封装、常用器件快速查库 | [优选器件索引](references/preferred-parts.md) | 0603优先、按实际值选料、批量核对真实库绑定及缺项 |
+| 接入嘉立创开放平台、配置业务API或查询订单 | [开放平台接入](references/jlc-open-platform.md) | 本机加密凭据、只读签名请求、业务回执；与EDA选封装分开 |
 | 生成或修改方案/原理图 HTML | **必读 [统一HTML交付](references/html-delivery.md)**，使用随包模板 | 与示例相同的左侧导航、单张整板图、模块黑框、同网高亮与复制 |
 | 接入或操作嘉立创专业版 | [嘉立创操作](references/lceda-operations.md) | 新查询的会话和对象、受控编辑、保存及读回证据 |
 | 直接用命令行开发、执行JS或排查CLI失败 | [CLI入口与模板](references/cli-runner.md) | 检测客户端、明确会话/Source目标、执行回执及失败状态 |

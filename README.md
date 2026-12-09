@@ -138,6 +138,19 @@ python -X utf8 scripts/lceda_cli.py sessions --out ../eda-log/03-sessions
 
 2026-12-09 已通过真实客户端完成 R1 放置、Source 连线、逐脚网表读回和原生区域渲染，准确检出两处预期改动。工程导出遇到权限错误，独立会话重开失败，DRC保留两条悬空端告警。见 [CLI实测记录](competition/evidence/cli-smoke-20261209/README.md)，这项小测试不计作真实小板 A/B/C 通过。
 
+### 接入嘉立创开放平台（业务查询）
+
+新增Python只读API入口，按官方JOP协议签名，提供Windows当前用户加密凭据、明确业务结果检查和脱敏回执。它与EDA CLI选封装、绘板分开；当前仅支持两条已观察到的PCB订单查询路径，不包含商品、库存或SMT接口。
+
+用户在本机终端配置同一应用的AppID、AccessKey和SecretKey，输入不回显，凭据保存在仓库外：
+
+```powershell
+python -X utf8 scripts/jlc_open.py configure
+python -X utf8 scripts/jlc_open.py doctor
+```
+
+`doctor`只检查配置，不宣称已连接。首次请求还需按已授权接口文档确认请求字段与成功码；详见 [开放平台接入](references/jlc-open-platform.md)。2026-12-09完成13项离线检查，包含官方签名向量与Windows加密存取；真实鉴权和业务调用待本机配置后验证。
+
 ### 生成交互原理图
 
 先准备符合输入约定的单张整板 SVG 和连接 JSON，再检查并生成 HTML：
@@ -389,6 +402,19 @@ Use `--cli` with the detected executable when it is not on PATH or when multiple
 Resistors and capacitors prefer **0603 imperial (1608 metric)** unless an existing design, an explicit choice, or electrical/thermal requirements dictate otherwise. The [preferred-parts index](references/preferred-parts.md) contains three historically queried passives and a read-only JavaScript template that deduplicates C codes and checks library identities and listed properties in batches. Reuse results for repeated parts within a task; this index is not an importable offline library or proof of electrical suitability or pin-to-pad mapping.
 
 The [December 9, 2026 native smoke test](competition/evidence/cli-smoke-20261209/README.md) verified resistor placement, Source wires, two expected pin/net changes and native region rendering. Project export failed with a permission error, independent reopening failed, and two dangling-wire warnings remain. This is not a completed board or an A/B/C model acceptance run.
+
+### Connect JLC Open Platform (business queries)
+
+The Python read-only adapter implements official JOP signing, Windows user-bound encrypted credentials, explicit business-result checks, and redacted receipts. This is separate from EDA CLI footprint selection and drawing. Only two observed PCB order-query paths are currently allowed; product, inventory, and SMT endpoints are not included.
+
+Enter the AppID, AccessKey, and matching SecretKey in your own terminal. Input is hidden and credentials are stored outside the repository:
+
+```sh
+python -X utf8 scripts/jlc_open.py configure
+python -X utf8 scripts/jlc_open.py doctor
+```
+
+`doctor` checks configuration only and does not claim a connection. Obtain request fields and the success code from the authorized API's current documentation before the first call; see [Open Platform integration](references/jlc-open-platform.md). Thirteen offline checks passed on December 9, 2026, including the official signing vector and Windows encrypted storage. Live authentication and business calls remain pending local configuration.
 
 ### Generate an interactive schematic
 

@@ -4,6 +4,12 @@ __pycache__/
 .DS_Store
 Thumbs.db
 node_modules/
+.env
+.env.*
+!.env.example
+jlc-open.credentials.dpapi
+jlc-open.credentials.dpapi.*.tmp
+jlc-open-logs/
 demos/boat-controller/reports/
 demos/boat-controller/仿真/runs/
 demos/boat-controller/仿真/communications-runs/
