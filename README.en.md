@@ -166,6 +166,8 @@ python -X utf8 scripts/compare_netlists.py before.json after.json --out audit.js
 
 The tool leaves its inputs unchanged and compares added/removed components, supported identity/property fields, pin names and nets, and net endpoint sets. Exit code `0` means no differences in the compared fields, `1` means differences were found, and `2` means an input or output error.
 
+Matching uses references by default. Add `--match-by stable-id` when both inputs share an identity system and every component has an explicit stable ID. Renames are then reported separately without false component or network changes; missing, duplicate, or conflicting IDs are errors.
+
 It accepts JSON netlists using the documented schema. Other EDA formats require an explicit field mapping first. See [netlist auditing](references/netlist-audit.md) for input examples, field coverage, and report structure.
 
 ## Complete example project
@@ -206,6 +208,7 @@ The build uses the lockfile's `jsdom` development dependency. Simulations additi
 | [references/lceda-operations.md](references/lceda-operations.md) | Native EDA connection, editing, saving, and readback |
 | [references/pcb.md](references/pcb.md) | Placement, stackup, rules, routing, and silkscreen |
 | [references/verification.md](references/verification.md) | Static checks, simulations, hardware tests, and handoff |
+| [references/prototype-validation.md](references/prototype-validation.md) | Manufacturing revisions, checks on both assembly sides, first-board tests, and issue closure; includes a [record template](assets/prototype-test-record.md) and [maintenance/review prompts](assets/prototype-review-prompts.md) |
 | [references/netlist-audit.md](references/netlist-audit.md) | JSON netlist comparison tool |
 | [references/agent-evidence.md](references/agent-evidence.md) | Input preparation and evidence checks for real model runs |
 | [assets/](assets/) | HTML reader, project records, pin tables, BOM, and handoff templates |

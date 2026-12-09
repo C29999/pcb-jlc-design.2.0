@@ -21,6 +21,7 @@ IDENTITY_KEYS = (
     "Designator",
     "DesignRef",
     "uniqueId",
+    "UniqueId",
     "Unique ID",
     "device",
     "Device",
@@ -45,7 +46,7 @@ IDENTITY_KEYS = (
 )
 
 REF_KEYS = ("ref", "designator", "Designator", "DesignRef")
-UNIQUE_KEYS = ("uniqueId", "Unique ID")
+UNIQUE_KEYS = ("uniqueId", "UniqueId", "Unique ID")
 PIN_NUMBER_KEYS = ("number", "pin", "pinNumber", "Pin Number")
 NET_KEYS = ("net", "network", "Net", "Network")
 
@@ -86,6 +87,16 @@ def component_ref(component: dict[str, Any], fallback: str | None) -> str:
     if fallback is not None:
         return identifier(fallback, "component map key")
     raise ValueError("component list entries need a ref/designator or unique ID")
+
+
+def stable_identity(component: dict[str, Any]) -> str:
+    props = properties(component)
+    values = [identifier(props[k], "stable component ID") for k in UNIQUE_KEYS if props.get(k) not in (None, "")]
+    if not values:
+        raise ValueError("stable-id matching requires an explicit uniqueId/UniqueId/Unique ID on every component")
+    if len(set(values)) != 1:
+        raise ValueError("conflicting stable component IDs")
+    return values[0]
 
 
 def pin_map(component: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -132,7 +143,9 @@ def net_name(pin: dict[str, Any]) -> Any:
     return value
 
 
-def normalize(data: Any) -> dict[str, dict[str, Any]]:
+def normalize(data: Any, match_by: str = "reference") -> dict[str, dict[str, Any]]:
+    if match_by not in ("reference", "stable-id"):
+        raise ValueError("match_by must be reference or stable-id")
     if isinstance(data, dict) and isinstance(data.get("components"), dict):
         raw = data["components"]
         items = raw.items()
@@ -144,12 +157,17 @@ def normalize(data: Any) -> dict[str, dict[str, Any]]:
         raise ValueError("JSON must contain a components object/list or be a component list")
 
     result: dict[str, dict[str, Any]] = {}
+    seen_references: set[str] = set()
     for fallback, item in items:
         if not isinstance(item, dict):
             raise ValueError("each component must be an object")
-        ref = component_ref(item, fallback)
+        display_ref = component_ref(item, fallback)
+        ref = stable_identity(item) if match_by == "stable-id" else display_ref
         if ref in result:
             raise ValueError(f"duplicate component identity: {ref}")
+        if display_ref in seen_references:
+            raise ValueError(f"duplicate component reference: {display_ref}")
+        seen_references.add(display_ref)
         props = properties(item)
         identity = {key: props.get(key) for key in IDENTITY_KEYS if key in props}
         pins = {
@@ -157,6 +175,8 @@ def normalize(data: Any) -> dict[str, dict[str, Any]]:
             for pin, value in pin_map(item).items()
         }
         result[ref] = {"identity": identity, "pins": pins}
+        if match_by == "stable-id":
+            result[ref]["matching"] = {"basis": match_by, "display_ref": display_ref}
     if not result:
         raise ValueError("no components found")
     return result
@@ -174,11 +194,19 @@ def reverse_nets(components: dict[str, dict[str, Any]]) -> dict[str, list[str]]:
 
 
 def compare(before: dict[str, dict[str, Any]], after: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    modes = {item.get("matching", {}).get("basis", "reference") for side in (before, after) for item in side.values()}
+    if len(modes) != 1:
+        raise ValueError("both netlists must use the same matching mode")
     added = sorted(set(after) - set(before))
     removed = sorted(set(before) - set(after))
     identity_changes = []
     pin_changes = []
+    renamed = []
     for ref in sorted(set(before) & set(after)):
+        old_ref = before[ref].get("matching", {}).get("display_ref", ref)
+        new_ref = after[ref].get("matching", {}).get("display_ref", ref)
+        if old_ref != new_ref:
+            renamed.append({"stable_id": ref, "before_ref": old_ref, "after_ref": new_ref})
         if before[ref]["identity"] != after[ref]["identity"]:
             identity_changes.append({"ref": ref, "before": before[ref]["identity"], "after": after[ref]["identity"]})
         pins_before, pins_after = before[ref]["pins"], after[ref]["pins"]
@@ -207,17 +235,25 @@ def compare(before: dict[str, dict[str, Any]], after: dict[str, dict[str, Any]])
         warnings.append("component properties changed; compare real library bindings in the native EDA project")
     if pin_changes:
         warnings.append("logical connections changed; run native ERC/DRC and review the intended diff")
+    if renamed:
+        warnings.append("same stable IDs have renamed references; update design/BOM/placement associations separately")
     return {
+        "match_by": next(iter(modes)),
         "before_component_count": len(before),
         "after_component_count": len(after),
         "added": added,
         "removed": removed,
+        "renamed": renamed,
+        "reference_map": {
+            "before": {key: item.get("matching", {}).get("display_ref", key) for key, item in before.items()},
+            "after": {key: item.get("matching", {}).get("display_ref", key) for key, item in after.items()},
+        },
         "identity_changes": identity_changes,
         "pin_changes": pin_changes,
         "net_changes": net_changes,
         "empty_pin_components": {"before": empty_before, "after": empty_after},
         "warnings": warnings,
-        "changed": bool(added or removed or identity_changes or pin_changes or net_changes),
+        "changed": bool(added or removed or renamed or identity_changes or pin_changes or net_changes),
     }
 
 
@@ -226,6 +262,8 @@ def main() -> int:
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("--out", type=Path, help="write the JSON report to this path")
+    parser.add_argument("--match-by", choices=("reference", "stable-id"), default="reference",
+                        help="stable-id preserves correspondence across ref renames; requires explicit IDs in both inputs")
     args = parser.parse_args()
     try:
         if args.out:
@@ -234,7 +272,7 @@ def main() -> int:
                     args.out.exists() and input_path.exists() and args.out.samefile(input_path)
                 ):
                     raise ValueError("report output must not overwrite either input netlist")
-        report = compare(normalize(load_json(args.before)), normalize(load_json(args.after)))
+        report = compare(normalize(load_json(args.before), args.match_by), normalize(load_json(args.after), args.match_by))
         rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
         if args.out:
             args.out.parent.mkdir(parents=True, exist_ok=True)

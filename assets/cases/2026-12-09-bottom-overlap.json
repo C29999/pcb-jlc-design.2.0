@@ -1,0 +1,80 @@
+{
+  "case": "2026-12-09-bottom-overlap",
+  "board_label": "无人船ROV（当时读取版本）",
+  "date": "2026-12-09",
+  "evidence_kind": "Current native PCB geometry analysis; not a physical measurement",
+  "total_components": 239,
+  "bottom_components": 86,
+  "body_shapes_checked": 85,
+  "native_body_shape_count": 84,
+  "nominal_outline_approximations": [
+    {
+      "ref": "L2",
+      "body_mm": [
+        10.5,
+        10.2
+      ]
+    }
+  ],
+  "missing_body_shape": [
+    "H1"
+  ],
+  "max_pin_transform_error_mil": 0.053180635573190374,
+  "body_overlap_pairs": [
+    {
+      "a": "C15",
+      "b": "C884",
+      "overlap_mm2": 1.28
+    },
+    {
+      "a": "C15",
+      "b": "C885",
+      "overlap_mm2": 0.9663
+    },
+    {
+      "a": "C15",
+      "b": "U881",
+      "overlap_mm2": 3.6601
+    },
+    {
+      "a": "C16",
+      "b": "C881",
+      "overlap_mm2": 1.28
+    },
+    {
+      "a": "C16",
+      "b": "C882",
+      "overlap_mm2": 0.7697
+    },
+    {
+      "a": "C16",
+      "b": "C886",
+      "overlap_mm2": 1.28
+    },
+    {
+      "a": "C16",
+      "b": "C887",
+      "overlap_mm2": 1.1925
+    }
+  ],
+  "all_reported_pairs_have_assembly_enabled": true,
+  "C17": "No body intersection found among covered bottom-side objects",
+  "scope": "Same-side body footprints only; no complete height, underside protrusion or tolerance audit. Current editor data; printed board version not independently verified.",
+  "limitations": [
+    "Result excerpt, not a complete native project or full-board reproducible audit package.",
+    "Full height/tolerance and cross-side protrusion checks were not completed.",
+    "H1 was not checked for body collision because its body outline was unavailable.",
+    "BOM exclusions in the original audit are not a general definition of DNP; future audits must resolve actual assembly configuration.",
+    "No native-layout repair, permanent capacitor omission approval, or physical functional pass is recorded."
+  ],
+  "source_sha256": {
+    "live-components.json": "31f28d5894b6e7c8a884a2c569416a6a3e83e039ddbb7a144116f78a4f486327",
+    "bottom-footprints.json": "9fc1b96599080b86ef565c105206574e2527c41d38ef0f1d4560dca5813a8917",
+    "local-geometry.json": "3fc480da8ac54b363868b755a2edef4515485545f6f648e7b99f341c2e85d25d",
+    "current-netlist-props.json": "8be06028cf49e2c7e337a840e55820eaddd657d57722fe7d5c824949170f81c8",
+    "overlap-results.json": "fa0fbdde19f3de8cbc57649bc1ee66843f4018f0145213fbe2edfbc8ebeb47ec",
+    "check_overlap.py": "9ee5e26a9f3b5bd22a9b52f9e16701637b80863566aecf3daeb9da9827f05456",
+    "bottom-overlap-annotated.png": "b92679d8627946e9e0ce41662a1d59e8a4cf64beae6b5abd4e94608d4dc7bd46"
+  },
+  "annotation_image": "2026-12-09-bottom-overlap.png"
+}

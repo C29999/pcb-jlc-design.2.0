@@ -174,6 +174,8 @@ python -X utf8 scripts/compare_netlists.py before.json after.json --out audit.js
 
 工具只读输入，比较器件增删、支持的身份/属性字段、引脚名称和网络，以及网络端点集合。退出码 `0` 表示所比较字段无差异，`1` 表示存在差异，`2` 表示输入或输出错误。
 
+默认按位号匹配。确认两份输入来自同一身份体系且每个器件有显式稳定ID时，添加 `--match-by stable-id`：位号改名单列，不制造虚假的器件增删或网络变化；缺失/重复/冲突ID会报错。
+
 它接受约定结构的 JSON 网表；其他 EDA 格式须先进行明确的字段映射。输入示例、字段覆盖和输出格式见 [网表审计说明](references/netlist-audit.md)。
 
 ## 完整工程示例
@@ -215,6 +217,7 @@ python -X utf8 scripts/check_native_archive.py
 | [references/cli-runner.md](references/cli-runner.md) | 直接调用CLI、Source目标核对、JS模板和执行日志 |
 | [references/pcb.md](references/pcb.md) | 布局、叠层、规则、布线与丝印 |
 | [references/verification.md](references/verification.md) | 静态检查、仿真、实板验证与交付 |
+| [references/prototype-validation.md](references/prototype-validation.md) | 同版制造资料、双面装配、首板测试与问题关闭流程；附 [记录模板](assets/prototype-test-record.md) 与 [维护/审查提示词](assets/prototype-review-prompts.md) |
 | [references/netlist-audit.md](references/netlist-audit.md) | JSON 网表比较工具 |
 | [references/agent-evidence.md](references/agent-evidence.md) | 真实模型运行的输入准备与证据检查 |
 | [assets/](assets/) | HTML 阅读器、项目记录、引脚表、BOM 和交接模板 |
@@ -439,6 +442,8 @@ python -X utf8 scripts/compare_netlists.py before.json after.json --out audit.js
 
 The tool leaves its inputs unchanged and compares added/removed components, supported identity/property fields, pin names and nets, and net endpoint sets. Exit code `0` means no differences in the compared fields, `1` means differences were found, and `2` means an input or output error.
 
+Matching uses references by default. Add `--match-by stable-id` when both inputs share an identity system and every component has an explicit stable ID. Renames are then reported separately without false component or network changes; missing, duplicate, or conflicting IDs are errors.
+
 It accepts JSON netlists using the documented schema. Other EDA formats require an explicit field mapping first. See [netlist auditing](references/netlist-audit.md) for input examples, field coverage, and report structure.
 
 ## Complete example project
@@ -479,6 +484,7 @@ The build uses the lockfile's `jsdom` development dependency. Simulations additi
 | [references/lceda-operations.md](references/lceda-operations.md) | Native EDA connection, editing, saving, and readback |
 | [references/pcb.md](references/pcb.md) | Placement, stackup, rules, routing, and silkscreen |
 | [references/verification.md](references/verification.md) | Static checks, simulations, hardware tests, and handoff |
+| [references/prototype-validation.md](references/prototype-validation.md) | Manufacturing revisions, checks on both assembly sides, first-board tests, and issue closure; includes a [record template](assets/prototype-test-record.md) and [maintenance/review prompts](assets/prototype-review-prompts.md) |
 | [references/netlist-audit.md](references/netlist-audit.md) | JSON netlist comparison tool |
 | [references/agent-evidence.md](references/agent-evidence.md) | Input preparation and evidence checks for real model runs |
 | [assets/](assets/) | HTML reader, project records, pin tables, BOM, and handoff templates |
