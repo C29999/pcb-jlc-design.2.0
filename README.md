@@ -1,12 +1,21 @@
-# PCB-JLC-Design · PCB 设计与嘉立创全流程
+# PCB-JLC-Design
 
-**简体中文** | [English](README.en.md)
+**PCB 设计与嘉立创全流程 · PCB Design with JLCEDA Pro**
 
 从板卡需求、交互原理图到嘉立创EDA专业版原生工程的可复用 AI 辅助设计工作流。
 
-作者：春之雪（C29999） · [MIT 许可证](LICENSE)
+A reusable AI-assisted workflow from board requirements and interactive schematics to native JLCEDA Pro projects.
+
+作者 / Author：春之雪（C29999） · [MIT License](LICENSE)
 
 #嘉立创EDA AI生态热身赛
+
+点击下方语言标题，在本页展开完整说明；展开另一种语言时会自动收起当前版本。
+
+Choose a language below to read the full guide on this page. Opening one language collapses the other.
+
+<details name="readme-language">
+<summary><strong>简体中文 · 点击展开 / 收起</strong></summary>
 
 `pcb-jlc-design` 是一个面向开发板、控制板、接口板和传感器板的 Codex Skill。它将需求分析、MCU 与器件选型、引脚和电源预算、原理图、PCB、验证与交付组织为可复用流程，并提供 Python 工具、HTML/SVG 模板和完整工程示例。
 
@@ -226,3 +235,234 @@ HTML/SVG 表达设计，JSON/TEL 描述逻辑连接，SPICE 验证给定模型�
 原创代码与文档采用 [MIT 许可证](LICENSE)。示例中的第三方内容与来源见 [第三方说明](demos/boat-controller/THIRD_PARTY_NOTICES.md) 和 [来源记录](demos/boat-controller/docs/provenance.json)。
 
 Copyright (c) 2026 春之雪 (C29999)
+
+</details>
+
+<details name="readme-language">
+<summary><strong>English · Click to expand / collapse</strong></summary>
+
+<!-- Keep this English section synchronized with README.en.md. -->
+
+`pcb-jlc-design` is a Codex Skill for development boards, controllers, interface boards, and sensor boards. It organizes requirements analysis, MCU and component selection, pin and power budgeting, schematic design, PCB implementation, verification, and handoff into a reusable workflow, with Python tools, HTML/SVG templates, and a complete example project.
+
+The current development repository is [C29999/pcb-jlc-design.2.0](https://github.com/C29999/pcb-jlc-design.2.0). It retains the full commit history of the [original repository](https://github.com/C29999/pcb-jlc-design); the skill invocation name remains `pcb-jlc-design`.
+
+Most detailed guides and demo pages are currently in Chinese. This README provides the English overview and usage instructions; existing file names are preserved in links and commands.
+
+## What it provides
+
+| Capability | Main deliverables |
+| --- | --- |
+| Requirements and hardware architecture | Peripheral list, editable SVG system diagram, HTML architecture page, MCU selection rationale |
+| Pin and power planning | GPIO/interface allocation, power tree, load budgets, and open questions |
+| Interactive schematics | One full-board SVG, left navigation, functional sections, actual wires, cross-module net highlighting, endpoint inspection, and copying |
+| Native JLCEDA implementation | Native project operations through an available CLI/MCP connection, component and footprint mapping, placement, routing, saving, and readback |
+| Consistency checks | Pin-by-pin JSON netlist comparison, SVG wire geometry checks, and HTML delivery checks |
+| Verification and handoff | Static checks, revision-specific simulations, native rule checks, execution records, and outstanding work |
+
+Start with a new board or continue from an existing stage:
+
+Requirements and peripherals → SVG architecture → Pin and power budgets → Components and footprints → Schematic → Verification → PCB → Manufacturing outputs → Prototype testing.
+
+MCUs, pin numbers, voltages, components, mechanical dimensions, and manufacturing rules must be confirmed for each board. The generator packages existing drawings and connection data; it does not select a circuit or automatically produce a fabrication-ready design.
+
+## Quick start
+
+### 1. Get the project
+
+Use a checkout directory that matches the skill name:
+
+```sh
+git clone https://github.com/C29999/pcb-jlc-design.2.0.git pcb-jlc-design
+cd pcb-jlc-design
+```
+
+### 2. Explore the complete demo
+
+Open the [boat controller demo homepage](demos/boat-controller/index.html) in a local browser to explore the architecture, schematic, component selection, and PCB pages. Viewing the generated pages requires no server, Node.js, or Python. GitHub displays HTML source in its file viewer, so clone or download the repository and open the files locally.
+
+See the [demo README](demos/boat-controller/README.md) for revisions, dependencies, rebuild instructions, and known issues.
+
+### 3. Run the three offline cases
+
+Requires **Python 3.10+** and its standard library only. No EDA installation, model API key, or third-party Python package is needed. Run from the repository root:
+
+```sh
+python -X utf8 scripts/run_contest_cases.py --case all --out ../pcb-contest-cases
+```
+
+The output directory must not already exist. Choose a new directory for each run. Replace `python` with your system's Python 3 command if needed.
+
+| Case | What it checks | Expected result |
+| --- | --- | --- |
+| 01: Complete schematic | Generate a full-board reader from synthetic SVG/JSON inputs | Produce HTML with left navigation and pass the drawing checks |
+| 02: Pin/net change | Change test pin `J1.1` from `3V3` to `INPUT_CHANGED` | Identify exactly one changed pin and the two affected nets |
+| 03: Disconnected wire | Move a wire start away from the `U1.3` pin endpoint | Detect `unwired_pin` and reject the invalid HTML delivery |
+
+All three cases are expected to report `passed`. For case 03, passing means the fault was detected correctly. Results are written to `../pcb-contest-cases/summary.json`; the case 01 page is at `../pcb-contest-cases/01/site/schematic.html`.
+
+These cases use synthetic circuits and verify tool behavior only. They do not call a model or EDA, validate a real circuit, or exercise browser interactions. See the [case guide](competition/README.md) for individual commands and criteria.
+
+## Use as a Skill
+
+Place the complete repository in your Codex skills directory with the following structure. You can also point a task directly to this repository's `SKILL.md`:
+
+```text
+skills/
+└── pcb-jlc-design/
+    ├── SKILL.md
+    ├── agents/
+    ├── assets/
+    ├── references/
+    ├── scripts/
+    ├── tests/
+    ├── competition/
+    └── demos/
+```
+
+Example invocation after installation:
+
+```text
+Use $pcb-jlc-design to continue from the current stage of this board project.
+```
+
+For a new board:
+
+```text
+Use $pcb-jlc-design to define the requirements, architecture, and power budget
+for a new sensor board. Follow the demo's HTML/SVG delivery format, select the
+MCU and allocate pins based on this board's peripherals, and list missing
+parameters as open questions.
+```
+
+For an existing project, specify a scope such as reviewing schematics and footprint mappings, completing placement only, or comparing netlists after a particular change. Create a [project record](assets/project-record.md) for each board to track scope, input revisions, constraints, decisions, evidence, and open items.
+
+Documentation, HTML generation, and netlist comparison can run offline. Editing native projects requires a local JLCEDA Pro installation and a working CLI/MCP connection. This repository does not distribute the EDA application or connection bridge. See [JLCEDA operations](references/lceda-operations.md) for connection, saving, and readback procedures.
+
+## Tools
+
+Run the following commands from the repository root. Replace `../my-board/`, `before.json`, and `after.json` with actual project paths. The linked guides define the input formats and check coverage.
+
+### Generate an interactive schematic
+
+Prepare a single full-board SVG and connection JSON that follow the input contract, then check and package them:
+
+```sh
+python -X utf8 scripts/check_schematic_delivery.py --svg ../my-board/board.svg --data ../my-board/connections.json --report ../my-board/drawing-check.json
+python -X utf8 scripts/build_html_schematic.py --svg ../my-board/board.svg --data ../my-board/connections.json --out ../my-board/site/schematic.html
+```
+
+The output includes HTML, CSS/JS, a standalone SVG, connection JSON, and a check report. Keep the companion files together when sharing or moving the page. The generator rejects inputs that fail the drawing checks. Use `--overwrite` explicitly when rebuilding confirmed derived files.
+
+The reader supports zooming, panning, module navigation, reference/net search, net highlighting, endpoint inspection, and copying net names, endpoint tables, component information, and existing LCSC C codes. Optional `--scheme` and `--pcb` arguments link to architecture and PCB pages; each path must reference an existing HTML file within the output directory.
+
+See [HTML delivery](references/html-delivery.md) for fields, SVG annotations, templates, and interaction acceptance checks.
+
+### Compare logical netlists
+
+```sh
+python -X utf8 scripts/compare_netlists.py before.json after.json --out audit.json
+```
+
+The tool leaves its inputs unchanged and compares added/removed components, supported identity/property fields, pin names and nets, and net endpoint sets. Exit code `0` means no differences in the compared fields, `1` means differences were found, and `2` means an input or output error.
+
+It accepts JSON netlists using the documented schema. Other EDA formats require an explicit field mapping first. See [netlist auditing](references/netlist-audit.md) for input examples, field coverage, and report structure.
+
+## Complete example project
+
+The [boat controller demo](demos/boat-controller/README.md) includes architecture, pin planning, component selection, HTML/SVG schematics, JSON/TEL/BOM outputs, a PCB placement illustration, simulations, and a native JLCEDA `.epro` snapshot. Use it to learn the workflow or continue an existing design stage.
+
+Keep its two revisions separate:
+
+| Item | Rev F pages, generators, and simulations | Later native project snapshot |
+| --- | --- | --- |
+| Power component U902 | TPS62132RGT | TPS563201DDCR |
+| PCB state | Placement illustration without routing | Actual placement, tracks, vias, and copper areas |
+| Verification coverage | Static checks and behavioral/DC simulations for Rev F | Historical DRC report contains 233 entries; production acceptance is incomplete |
+
+The older simulations do not cover the later native power circuit replacement. The example is not ready for fabrication. See the [native project notes](demos/boat-controller/native/README.md) and [handoff gaps](demos/boat-controller/docs/handoff.md).
+
+To rebuild the demo, install **Node.js 24+** and **Python 3.10+**, then run from the repository root:
+
+```sh
+cd demos/boat-controller
+npm ci --ignore-scripts
+npm run build
+npm test
+python -X utf8 scripts/check_native_archive.py
+```
+
+The build uses the lockfile's `jsdom` development dependency. Simulations additionally require ngspice 47; plotting dependencies and execution steps are described in the [simulation guide](demos/boat-controller/docs/simulation.md). Example board parameters are not defaults for other projects.
+
+## Repository guide
+
+| Path | Contents |
+| --- | --- |
+| [SKILL.md](SKILL.md) | Skill entry point, stage routing, and delivery requirements |
+| [agents/openai.yaml](agents/openai.yaml) | Codex display name and default prompt |
+| [references/architecture.md](references/architecture.md) | Architecture, MCU selection, pin and power budgets |
+| [references/schematic.md](references/schematic.md) | Component evidence, footprints, and schematics |
+| [references/html-delivery.md](references/html-delivery.md) | HTML/SVG templates, data contract, and acceptance checks |
+| [references/lceda-operations.md](references/lceda-operations.md) | Native EDA connection, editing, saving, and readback |
+| [references/pcb.md](references/pcb.md) | Placement, stackup, rules, routing, and silkscreen |
+| [references/verification.md](references/verification.md) | Static checks, simulations, hardware tests, and handoff |
+| [references/netlist-audit.md](references/netlist-audit.md) | JSON netlist comparison tool |
+| [references/agent-evidence.md](references/agent-evidence.md) | Input preparation and evidence checks for real model runs |
+| [assets/](assets/) | HTML reader, project records, pin tables, BOM, and handoff templates |
+| [scripts/](scripts/), [tests/](tests/) | Python tools, synthetic circuits, and regression checks |
+| [competition/](competition/README.md) | Competition objectives, offline cases, real agent cases, and video outline |
+| [demos/boat-controller/](demos/boat-controller/README.md) | Complete boat controller example |
+
+## AI competition and execution evidence
+
+The project plans to enter the **AI Agent track (Agent Skill / Workflow)** of the JLCEDA AI ecosystem warm-up competition. The demonstration follows requirements and architecture → a single interactive schematic → a native JLCEDA project → save/readback and net verification. Tools and offline cases are available; real model/native EDA end-to-end evidence and the demonstration video remain outstanding. No completed competition acceptance or full model-provider validation is claimed.
+
+Use the following helpers for real runs. `probe` requires an installed CLI. Before `prepare`, create a dedicated input directory following the [preparation guide](references/agent-evidence.md) and [agent cases](competition/agent-cases.md). Output directories must not already exist:
+
+```sh
+python -X utf8 scripts/agent_evidence.py probe --out ../eda-probe
+python -X utf8 scripts/agent_evidence.py prepare --case A --inputs ../board-case-a --out ../openai-case-a
+```
+
+After the model actually executes the task, saves the native project, and the run details are recorded in `run.json`, check the materials:
+
+```sh
+python -X utf8 scripts/agent_evidence.py check ../openai-case-a/run.json
+```
+
+`prepare` only freezes inputs and creates a `not_run` record. `check` verifies fields, references, and hashes; it does not certify electrical correctness. Ordinary board development does not require competition records.
+
+See the [acceptance checklist](competition/acceptance.md) for objectives and gaps, and [competition adaptation](references/competition.md) for rule sources and development history. Historical examples, work added during the competition, and actual model runs are recorded separately, with the real commit history preserved.
+
+## Development checks
+
+Run the Python regression checks from the repository root:
+
+```sh
+python -X utf8 -m unittest discover -s scripts -p "test_*.py" -v
+python -X utf8 -m unittest discover -s tests -p "test_*.py" -v
+```
+
+Automated reader browser checks additionally require Playwright for Python and a local Chrome/Edge installation. Replace the browser path with the actual executable and use a separate output directory:
+
+```sh
+python -X utf8 tests/check_reader_browser.py --browser "/path/to/chrome-or-edge" --out ../reader-browser-check
+```
+
+The browser checks use synthetic circuits and stub clipboard APIs; they do not verify the operating system clipboard. Viewing and generating normal HTML deliverables does not require these browser test dependencies.
+
+Before submitting changes, check local documentation links and Skill reference paths, and review changes for private project files, account details, tokens, or purchasing information. If `skill-creator` is available in your environment, its `scripts/quick_validate.py` can also validate the skill format.
+
+## Verification boundaries
+
+HTML/SVG expresses a design, JSON/TEL describes logical connections, and SPICE evaluates behavior under the chosen models. These artifacts alone do not prove that a native project was saved, footprints were bound, or hardware works. Production handoff still requires native save/readback, pin-to-pad mapping, ERC/DRC, manufacturing outputs, and the necessary hardware tests for the same revision.
+
+Each delivery records actual check coverage, input revisions, and unfinished work, distinguishing static checks, simulations, and hardware measurements.
+
+## License
+
+Original code and documentation are provided under the [MIT License](LICENSE). See the demo's [third-party notices](demos/boat-controller/THIRD_PARTY_NOTICES.md) and [provenance record](demos/boat-controller/docs/provenance.json) for third-party materials and sources.
+
+Copyright (c) 2026 春之雪 (C29999)
+
+</details>
