@@ -42,13 +42,13 @@ git clone https://github.com/C29999/pcb-jlc-design.2.0.git pcb-jlc-design
 cd pcb-jlc-design
 ```
 
-### 2. Explore the complete demo
+### 2. Explore the complete demo (optional)
 
 Open the [boat controller demo homepage](demos/boat-controller/index.html) in a local browser to explore the architecture, schematic, component selection, and PCB pages. Viewing the generated pages requires no server, Node.js, or Python. GitHub displays HTML source in its file viewer, so clone or download the repository and open the files locally.
 
 See the [demo README](demos/boat-controller/README.md) for revisions, dependencies, rebuild instructions, and known issues.
 
-### 3. Run the three offline cases
+### 3. Run the three offline cases (optional)
 
 Requires **Python 3.10+** and its standard library only. No EDA installation, model API key, or third-party Python package is needed. Run from the repository root:
 
@@ -103,6 +103,12 @@ parameters as open questions.
 For an existing project, specify a scope such as reviewing schematics and footprint mappings, completing placement only, or comparing netlists after a particular change. Create a [project record](assets/project-record.md) for each board to track scope, input revisions, constraints, decisions, evidence, and open items.
 
 Documentation, HTML generation, and netlist comparison can run offline. Editing native projects requires a local JLCEDA Pro installation and a working CLI/MCP connection. This repository does not distribute the EDA application or connection bridge. See [JLCEDA operations](references/lceda-operations.md) for connection, saving, and readback procedures.
+
+### Improve the Skill through user testing
+
+You can specify: "Only update the Skill; I will test and report problems." The agent updates instructions, templates, or scripts, performs agreed offline checks, and delivers the revised version. Native EDA, browser, or hardware checks assigned to the user remain pending user retest. Describe the action, expected behavior, and observed result; include any available error, screenshot, or log without having to complete a reporting form.
+
+See the [feedback workflow](references/feedback.md). A small board such as an LED chaser can be the user's test project, with its own confirmed components and electrical parameters. Running the full demo or competition cases is optional. Software regression results, user reports, and native/hardware acceptance are recorded separately.
 
 ## Tools
 

@@ -49,13 +49,13 @@ git clone https://github.com/C29999/pcb-jlc-design.2.0.git pcb-jlc-design
 cd pcb-jlc-design
 ```
 
-### 2. 先看完整示例
+### 2. 查看完整示例（可选）
 
 用本地浏览器打开 [无人船控制板 demo 首页](demos/boat-controller/index.html)，即可查看方案、原理图、选型和 PCB 页面。查看已生成页面不需要服务器、Node.js 或 Python；在 GitHub 文件页直接点击 HTML 会看到源码，需克隆或下载后在本地打开。
 
 示例的版本、依赖、重建步骤和已知问题见 [demo README](demos/boat-controller/README.md)。
 
-### 3. 运行三个离线案例
+### 3. 运行三个离线案例（可选）
 
 需要 **Python 3.10+**，只使用标准库，无需 EDA、模型 API 密钥或第三方 Python 包。在仓库根目录运行：
 
@@ -109,6 +109,12 @@ skills/
 已有工程也可以指定“检查原理图与封装映射”“只完成布局”或“检查某次改动的网表差异”。建议为每块板复制一份 [项目工作记录](assets/project-record.md)，记录范围、输入版本、约束、决策、证据和未决项。
 
 文档整理、HTML 生成和网表比较可以离线进行。编辑原生工程需要本机安装嘉立创EDA专业版，并具备可用的 CLI/MCP 连接；本仓库不分发 EDA 软件或连接桥。接入与保存读回流程见 [嘉立创操作](references/lceda-operations.md)。
+
+### 由用户测试，按反馈改进 Skill
+
+可以直接指定“只修改 Skill，我来测试并反馈”。Agent 根据问题修改技能、模板或脚本，完成约定范围内的离线检查并交付更新版本；原生 EDA、浏览器或实板测试按分工由用户执行，结果标为待用户复测。反馈时说明做了什么、预期结果和实际现象即可，已有报错、截图或日志可一起提供，无需先填完整材料。
+
+处理规则见 [反馈修复](references/feedback.md)。流水灯等小板可作为用户自己的测试项目，器件和电气参数按该板确定；无需先运行完整 demo 或比赛案例。软件回归、用户报告和原生/实板验收分别记录。
 
 ## 常用工具
 
@@ -294,13 +300,13 @@ git clone https://github.com/C29999/pcb-jlc-design.2.0.git pcb-jlc-design
 cd pcb-jlc-design
 ```
 
-### 2. Explore the complete demo
+### 2. Explore the complete demo (optional)
 
 Open the [boat controller demo homepage](demos/boat-controller/index.html) in a local browser to explore the architecture, schematic, component selection, and PCB pages. Viewing the generated pages requires no server, Node.js, or Python. GitHub displays HTML source in its file viewer, so clone or download the repository and open the files locally.
 
 See the [demo README](demos/boat-controller/README.md) for revisions, dependencies, rebuild instructions, and known issues.
 
-### 3. Run the three offline cases
+### 3. Run the three offline cases (optional)
 
 Requires **Python 3.10+** and its standard library only. No EDA installation, model API key, or third-party Python package is needed. Run from the repository root:
 
@@ -355,6 +361,12 @@ parameters as open questions.
 For an existing project, specify a scope such as reviewing schematics and footprint mappings, completing placement only, or comparing netlists after a particular change. Create a [project record](assets/project-record.md) for each board to track scope, input revisions, constraints, decisions, evidence, and open items.
 
 Documentation, HTML generation, and netlist comparison can run offline. Editing native projects requires a local JLCEDA Pro installation and a working CLI/MCP connection. This repository does not distribute the EDA application or connection bridge. See [JLCEDA operations](references/lceda-operations.md) for connection, saving, and readback procedures.
+
+### Improve the Skill through user testing
+
+You can specify: "Only update the Skill; I will test and report problems." The agent updates instructions, templates, or scripts, performs agreed offline checks, and delivers the revised version. Native EDA, browser, or hardware checks assigned to the user remain pending user retest. Describe the action, expected behavior, and observed result; include any available error, screenshot, or log without having to complete a reporting form.
+
+See the [feedback workflow](references/feedback.md). A small board such as an LED chaser can be the user's test project, with its own confirmed components and electrical parameters. Running the full demo or competition cases is optional. Software regression results, user reports, and native/hardware acceptance are recorded separately.
 
 ## Tools
 
