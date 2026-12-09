@@ -1,147 +1,228 @@
-# PCB 设计与嘉立创全流程 Skill
+# PCB-JLC-Design · PCB 设计与嘉立创全流程
 
-作者：春之雪（C29999）
+**简体中文** | [English](README.en.md)
+
+从板卡需求、交互原理图到嘉立创EDA专业版原生工程的可复用 AI 辅助设计工作流。
+
+作者：春之雪（C29999） · [MIT 许可证](LICENSE)
 
 #嘉立创EDA AI生态热身赛
 
-PCB-JLC-Design · AI-assisted board design, interactive schematics and native EDA verification.
+`pcb-jlc-design` 是一个面向开发板、控制板、接口板和传感器板的 Codex Skill。它将需求分析、MCU 与器件选型、引脚和电源预算、原理图、PCB、验证与交付组织为可复用流程，并提供 Python 工具、HTML/SVG 模板和完整工程示例。
 
-当前开发仓库：[C29999/pcb-jlc-design.2.0](https://github.com/C29999/pcb-jlc-design.2.0)。2026-12-08建立公开仓库并承接[原仓库](https://github.com/C29999/pcb-jlc-design)的完整提交历史；技能调用名称仍为 `pcb-jlc-design`。
+当前开发仓库为 [C29999/pcb-jlc-design.2.0](https://github.com/C29999/pcb-jlc-design.2.0)，承接[原仓库](https://github.com/C29999/pcb-jlc-design)的完整提交历史；技能调用名称仍为 `pcb-jlc-design`。
 
-这是一个面向不同开发板项目的 Codex Skill。它把从需求分析、硬件方案、引脚和电源预算、器件与嘉立创料号选型、原理图、嘉立创EDA专业版 PCB、验证到制造交付的工作整理成可复用流程。方案和原理图以可本地打开的交互式HTML交付，同时保留可编辑SVG及连接数据。
+## 能做什么
 
-它不绑定任何单一项目的 MCU、接口数量、线宽、层叠、器件型号或机械尺寸。每个新项目都必须根据自己的芯片手册、模块资料、负载、机械约束和板厂能力重新确认。
+| 能力 | 主要交付 |
+| --- | --- |
+| 需求与硬件方案 | 外设清单、可编辑 SVG 系统框图、HTML 方案页、MCU 选型依据 |
+| 引脚与电源规划 | GPIO/接口资源分配、电源树、负载预算和待确认事项 |
+| 交互原理图 | 一张整板 SVG、左侧导航、功能分区、真实连线、跨模块同网高亮、端点查看与复制 |
+| 嘉立创原生绘板 | 通过可用 CLI/MCP 操作原生工程，核对器件与封装映射、布局布线、保存及读回 |
+| 一致性检查 | JSON 网表逐引脚比较、SVG 连线几何检查、HTML 交付检查 |
+| 验证与交接 | 静态检查、对应版本的仿真、原生规则检查、运行记录和交付缺项 |
 
-## AI生态热身赛适配
+工作流可以从已有阶段继续：
 
-计划参加 **AI Agent赛道（Agent Skill / Workflow）**，以“需求与方案 → 单张HTML/SVG原理图 → 嘉立创原生工程 → 保存读回与网络核验”为演示主线。赛期新增内容、已有基础和原生验证状态分别记录；当前为开发中，尚未宣称完成赛事验收或模型兼容性验证。
+需求与外设 → SVG 方案框图 → 引脚与电源预算 → 器件与封装 → 原理图 → 验证 → PCB → 制造输出 → 样板调试。
 
-- [参赛目标、安装与三个可运行案例](competition/README.md)
-- [目标验收表与当前缺项](competition/acceptance.md)
-- [真实工程Agent案例及输入准备](competition/agent-cases.md)
-- [运行准备与证据检查](references/agent-evidence.md)：只读诊断CLI、冻结案例输入、检查真实模型运行材料。
-- [运行记录模板](assets/competition-run.json)：模型版本、提示词、命令、输入/输出哈希和原生证据。
+新板的 MCU、脚号、电压、器件、机械尺寸和制造规则均按本板重新确认。生成器负责包装已有图纸与连接数据，不会自行决定电路或自动生成可投板设计。
 
-在仓库根目录使用Python 3.10+运行（标准库，无需模型、EDA或第三方包；输出目录须未存在）：
+## 快速开始
 
-```powershell
-python -X utf8 scripts/run_contest_cases.py --case all --out ../pcb-contest-cases
-```
+### 1. 获取工程
 
-预期三个案例均为 `passed`：生成一张带左侧导航的完整HTML原理图；识别一个指定引脚的网名变化；发现导线未接到引脚的异常。生成的 `summary.json`、逐案例报告及HTML可供检查。它们是合成输入上的离线工具测试；不证明真实芯片正确、模型已通过、嘉立创工程已写入或可投板。逐案例命令及真实工程复现步骤见上述说明。
-
-开发应保留真实连续提交。新立项与仓库建立时间须按事实核对，不能把历史无人船工程作为赛期新设计或重写历史冒充；规则来源和复核日期见 [比赛适配](references/competition.md)。最终提交还需真实模型/EDA运行记录与演示视频。
-
-真实运行新增三个辅助命令，仍只需Python标准库；`probe`另需本机已有CLI。`prepare`的输入目录须按[说明](references/agent-evidence.md)准备，不能直接拿离线合成电路作为真实模型已验证记录：
-
-```powershell
-python -X utf8 scripts/agent_evidence.py probe --out ../eda-probe
-python -X utf8 scripts/agent_evidence.py prepare --case A --inputs ../board-case-a --out ../openai-case-a
-# 由模型实际执行任务、保存原生工程并填写run.json之后：
-python -X utf8 scripts/agent_evidence.py check ../openai-case-a/run.json
-```
-
-准备只创建`not_run`记录，证据检查只说明材料是否齐全；它们不会自动调用模型、修改工程或宣布电气设计通过。普通板卡开发继续按需求执行，不强制生成比赛记录。
-
-## 目录
-
-- `SKILL.md`：自动调用入口和流程路由。
-- `references/architecture.md`：SVG方案框图、外设清单、MCU选型、引脚资源和电源预算。
-- `references/schematic.md`：器件证据、封装、原理图和网络一致性。
-- `references/html-delivery.md`：统一左侧导航、单张整板图、MCU/真实接线、高亮与复制的交付要求。
-- `references/lceda-operations.md`：嘉立创EDA专业版连接、API查询、保存和读回。
-- `references/pcb.md`：布局、叠层、规则、差分、布线、铺铜和丝印。
-- `references/verification.md`：静态检查、仿真、实板验证和交付清单。
-- `references/netlist-audit.md`：只读网表审计工具说明。
-- `references/competition.md`、`competition/`：比赛适配流程、目标验收、复现案例与视频提纲。
-- `scripts/run_contest_cases.py`：三个离线案例的可重复执行、判据检查与证据输出。
-- `scripts/agent_evidence.py`：真实运行的只读连接诊断、冻结输入、证据齐全性/哈希检查。
-- `scripts/compare_netlists.py`：比较两个 JSON 逻辑网表，不修改输入文件。
-- `scripts/test_compare_netlists.py`：网表工具的回归测试。
-- `scripts/build_html_schematic.py`、`scripts/check_schematic_delivery.py`：通用HTML阅读器生成及图形连接检查。
-- `assets/html-reader/`：从原工程提取的方案/原理图HTML、CSS和交互模板，不绑定任何MCU。
-- `tests/`：阅读器和图形检查器的合成电路回归测试。
-- `assets/`：项目记录、引脚映射、BOM 和交接模板。
-- `agents/openai.yaml`：Codex 界面名称和默认提示词。
-- `demos/boat-controller/`：从真实无人船板工程裁剪的完整流程示例，含HTML方案/原理图、生成源码、网表/BOM、布局示意、仿真和后续嘉立创原生快照。
-- `LICENSE`：MIT 许可证正文，版权署名为春之雪（C29999）。
-
-## 使用
-
-克隆当前仓库时指定目录名，保持与技能名称一致：
+克隆时使用与技能名称一致的目录名：
 
 ```sh
 git clone https://github.com/C29999/pcb-jlc-design.2.0.git pcb-jlc-design
 cd pcb-jlc-design
 ```
 
-将本仓库内容放入 Codex 技能目录下名为 `pcb-jlc-design` 的文件夹，确保入口为 `skills/pcb-jlc-design/SKILL.md`。未安装时也可以在任务中直接指定本目录的 `SKILL.md` 路径。安装后调用：
+### 2. 先看完整示例
+
+用本地浏览器打开 [无人船控制板 demo 首页](demos/boat-controller/index.html)，即可查看方案、原理图、选型和 PCB 页面。查看已生成页面不需要服务器、Node.js 或 Python；在 GitHub 文件页直接点击 HTML 会看到源码，需克隆或下载后在本地打开。
+
+示例的版本、依赖、重建步骤和已知问题见 [demo README](demos/boat-controller/README.md)。
+
+### 3. 运行三个离线案例
+
+需要 **Python 3.10+**，只使用标准库，无需 EDA、模型 API 密钥或第三方 Python 包。在仓库根目录运行：
+
+```sh
+python -X utf8 scripts/run_contest_cases.py --case all --out ../pcb-contest-cases
+```
+
+输出目录必须尚不存在；再次运行时换一个新目录。其他系统可将 `python` 替换为本机的 Python 3 命令。
+
+| 案例 | 检查内容 | 预期结果 |
+| --- | --- | --- |
+| 01：完整原理图 | 从合成 SVG/JSON 生成单张整板阅读器 | 生成带左侧导航的 HTML，图形检查通过 |
+| 02：引脚网络变更 | 将测试输入的 `J1.1` 从 `3V3` 改为 `INPUT_CHANGED` | 准确识别一个引脚及两个受影响网络的变化 |
+| 03：导线断开 | 将导线起点移离 `U1.3` 引脚端点 | 检出 `unwired_pin` 并拒绝生成错误交付页 |
+
+三个案例的预期状态均为 `passed`。其中案例 03 的通过表示正确检测到了故障。运行结果位于 `../pcb-contest-cases/summary.json`；案例 01 的页面位于 `../pcb-contest-cases/01/site/schematic.html`。
+
+这些案例使用合成电路，仅验证工具行为，不调用模型或 EDA，也不验证真实电路或浏览器交互。逐案例命令和判据见 [案例说明](competition/README.md)。
+
+## 作为 Skill 使用
+
+将完整仓库放入 Codex 的技能目录，保持以下结构；也可以在任务中直接指定本仓库 `SKILL.md` 的路径：
+
+```text
+skills/
+└── pcb-jlc-design/
+    ├── SKILL.md
+    ├── agents/
+    ├── assets/
+    ├── references/
+    ├── scripts/
+    ├── tests/
+    ├── competition/
+    └── demos/
+```
+
+安装后的调用示例：
 
 ```text
 使用 $pcb-jlc-design，从当前开发板工程所在阶段继续工作。
 ```
 
-建议每个开发板项目保留一份 `assets/project-record.md`，记录本轮范围、输入版本、关键约束、决策、证据和未决项。模板中的空字段必须根据当前项目填写，不能直接沿用其他板子的参数。
+新板可以这样开始：
 
-可以从不同阶段使用，例如“为新的传感器板整理方案和电源预算”“检查当前控制板原理图与封装映射”“在嘉立创中完成这块接口板的布局布线”。每次以当前板卡需求为准；默认沿用示例的左侧导航与单张整板分区原理图，用户明确要求其他形式时再调整。
+```text
+使用 $pcb-jlc-design，为新的传感器板整理需求、方案和电源预算。
+参考 demo 的 HTML/SVG 交付方式，按本板外设选择 MCU 并分配引脚。
+缺少的参数列为待确认事项。
+```
 
-文档整理和网表比较可离线进行。直接编辑原生EDA工程需要嘉立创EDA专业版及当前环境可用的 MCP/CLI 连接能力，本仓库不包含EDA软件或连接桥。工具不可用时，技能会保留原生操作为未完成项。
+已有工程也可以指定“检查原理图与封装映射”“只完成布局”或“检查某次改动的网表差异”。建议为每块板复制一份 [项目工作记录](assets/project-record.md)，记录范围、输入版本、约束、决策、证据和未决项。
 
-## 第一阶段的交付
+文档整理、HTML 生成和网表比较可以离线进行。编辑原生工程需要本机安装嘉立创EDA专业版，并具备可用的 CLI/MCP 连接；本仓库不分发 EDA 软件或连接桥。接入与保存读回流程见 [嘉立创操作](references/lceda-operations.md)。
 
-完整新板先整理功能与外设需求，输出可编辑SVG系统框图，再核对MCU资源和电源预算并更新方案。具体要求见 [方案与预算](references/architecture.md)。交付包括：
+## 常用工具
 
-- 可编辑SVG系统框图，标出MCU、外设、连接器、电源及接口关系。
-- HTML方案页，组织SVG、需求、选型、预算和未决项；提供导航及缩放。
-- 外设需求清单和MCU选型依据。
-- 初步引脚/并发资源预算、电源树和负载预算。
+以下命令均从仓库根目录执行；`../my-board/`、`before.json` 和 `after.json` 需替换为实际项目路径。输入格式和检查范围见对应说明。
 
-候选型号、未知脚号及未定连接显式标注；无MCU的板卡按实际控制器/上游主机表达。方案明确后再细化原理图，SVG与相关清单随设计同步更新。
+### 生成交互原理图
 
-原理图阶段交付一张完整SVG的HTML阅读页，黑框区分模块，MCU及引脚落图，阻容接入真实电路。左侧导航定位同一张图，点击网络全图同步高亮，双击查看端点，支持复制网名、器件信息和已有C编号。网页与原生EDA分别标注版本，保持数据同步；HTML不代替原生封装绑定、ERC/DRC或制造输出。
+先准备符合输入约定的单张整板 SVG 和连接 JSON，再检查并生成 HTML：
 
-具体模板、输入格式与命令见 [统一HTML交付](references/html-delivery.md)。生成器负责包装已有整板电路图，不会自动决定器件或补造电气连接。
+```sh
+python -X utf8 scripts/check_schematic_delivery.py --svg ../my-board/board.svg --data ../my-board/connections.json --report ../my-board/drawing-check.json
+python -X utf8 scripts/build_html_schematic.py --svg ../my-board/board.svg --data ../my-board/connections.json --out ../my-board/site/schematic.html
+```
 
-## 完整工程 demo
+输出包含 HTML、CSS/JS、独立 SVG、连接 JSON 和检查报告。分享或移动页面时保留这些配套文件。生成器会拒绝图形检查失败的输入；覆盖已确认的派生文件需显式使用 `--overwrite`。
 
-从 [无人船控制板示例](demos/boat-controller/README.md) 开始；克隆后用浏览器打开 [demo首页](demos/boat-controller/index.html)，即可进入方案、原理图、选型与PCB页面。GitHub文件页只显示HTML源码，本地查看无需服务器或Node。
+阅读器支持缩放、平移、模块定位、位号/网络检索、同网高亮、端点查看，以及网名、端点表、器件信息和已有嘉立创 C 编号的复制。`--scheme`、`--pcb` 可连接方案页和 PCB 页，路径必须指向输出目录内已存在的 HTML 文件。
 
-示例保留整个开发链路，而非单独的电路仿真：可以重建HTML/SVG/JSON/TEL/BOM，执行静态与交互检查，复跑ngspice行为/平均/DC模型，并导入嘉立创原生`.epro`快照继续绘板。具体命令和依赖见demo说明。
+详细字段、SVG 标注、模板和交互验收见 [统一 HTML 交付](references/html-delivery.md)。
 
-Rev F网页/模型使用TPS62132，后续原生工程已换为TPS563201，两个版本明确分开。原生PCB仍有DRC问题；仿真通过不表示实板通过。例板参数不成为其他开发板的默认值。
+### 比较逻辑网表
 
-## 网表比较
-
-```powershell
+```sh
 python -X utf8 scripts/compare_netlists.py before.json after.json --out audit.json
 ```
 
-需要 Python 3.10+，不依赖第三方包。输入结构见 [网表审计说明](references/netlist-audit.md)。退出码 `0` 为所比较字段无差异，`1` 为有差异，`2` 为输入/输出错误。它比较器件属性、引脚名称/网络和网络端点，不代替原生 EDA 的封装、PCB 几何、ERC、DRC 或制造检查。
+工具只读输入，比较器件增删、支持的身份/属性字段、引脚名称和网络，以及网络端点集合。退出码 `0` 表示所比较字段无差异，`1` 表示存在差异，`2` 表示输入或输出错误。
 
-## 设计边界
+它接受约定结构的 JSON 网表；其他 EDA 格式须先进行明确的字段映射。输入示例、字段覆盖和输出格式见 [网表审计说明](references/netlist-audit.md)。
 
-网页、SVG、JSON、TEL、SPICE 和静态检查结果都要注明证据范围。它们不能单独证明嘉立创原生工程已保存、封装已经绑定、整板已经通过生产检查或实物已经下载通信成功。
+## 完整工程示例
 
-## 开源前检查
+[无人船控制板](demos/boat-controller/README.md) 保留方案、引脚规划、选型、HTML/SVG 原理图、JSON/TEL/BOM、PCB 布局示意、仿真及嘉立创原生 `.epro` 快照，可用于学习工作流或从已有阶段继续设计。
 
-- 删除项目私有的工程文件、账号信息、访问令牌和采购隐私。
-- 确认 `SKILL.md` 中的参考路径都存在。
-- 若环境提供 skill-creator，使用 `python -X utf8 <skill-creator>/scripts/quick_validate.py <本目录>` 校验技能格式。
-- 在本目录运行下列命令验证网表工具：
+两个版本需分别使用：
 
-```powershell
+| 内容 | Rev F 网页、生成器与仿真 | 后续原生工程快照 |
+| --- | --- | --- |
+| 电源器件 U902 | TPS62132RGT | TPS563201DDCR |
+| PCB 状态 | 无布线的布局示意 | 含实际布局、走线、过孔和铜皮 |
+| 验证范围 | 对应 Rev F 的静态检查与行为/DC 仿真 | 历史 DRC 记录仍有 233 条明细，未完成生产验收 |
+
+旧版仿真不覆盖后续原生电源替换，示例尚不可直接投板。具体问题见 [原生阶段说明](demos/boat-controller/native/README.md) 和 [交付缺项](demos/boat-controller/docs/handoff.md)。
+
+需要重建示例时，准备 **Node.js 24+** 和 **Python 3.10+**，从仓库根目录执行：
+
+```sh
+cd demos/boat-controller
+npm ci --ignore-scripts
+npm run build
+npm test
+python -X utf8 scripts/check_native_archive.py
+```
+
+构建使用锁文件中的 `jsdom` 开发依赖。仿真另需 ngspice 47，绘图依赖及运行步骤见 [仿真说明](demos/boat-controller/docs/simulation.md)。示例参数不作为其他板卡的默认值。
+
+## 目录与文档
+
+| 路径 | 内容 |
+| --- | --- |
+| [SKILL.md](SKILL.md) | 技能入口、阶段路由和交付要求 |
+| [agents/openai.yaml](agents/openai.yaml) | Codex 显示名称与默认提示词 |
+| [references/architecture.md](references/architecture.md) | 方案、MCU 选型、引脚与电源预算 |
+| [references/schematic.md](references/schematic.md) | 器件证据、封装与原理图 |
+| [references/html-delivery.md](references/html-delivery.md) | HTML/SVG 模板、数据约定和验收 |
+| [references/lceda-operations.md](references/lceda-operations.md) | 原生 EDA 接入、编辑、保存与读回 |
+| [references/pcb.md](references/pcb.md) | 布局、叠层、规则、布线与丝印 |
+| [references/verification.md](references/verification.md) | 静态检查、仿真、实板验证与交付 |
+| [references/netlist-audit.md](references/netlist-audit.md) | JSON 网表比较工具 |
+| [references/agent-evidence.md](references/agent-evidence.md) | 真实模型运行的输入准备与证据检查 |
+| [assets/](assets/) | HTML 阅读器、项目记录、引脚表、BOM 和交接模板 |
+| [scripts/](scripts/)、[tests/](tests/) | Python 工具、合成电路与回归检查 |
+| [competition/](competition/README.md) | 参赛目标、离线案例、真实 Agent 案例和视频提纲 |
+| [demos/boat-controller/](demos/boat-controller/README.md) | 完整无人船工程示例 |
+
+## AI 生态热身赛与运行证据
+
+计划参加 **AI Agent 赛道（Agent Skill / Workflow）**，演示主线为“需求与方案 → 单张交互原理图 → 嘉立创原生工程 → 保存读回与网络核验”。当前工具与离线案例可运行；真实模型及原生工程端到端证据、演示视频仍待补齐。当前未声明赛事验收完成或任何模型厂商全套通过。
+
+真实运行使用以下辅助流程。`probe` 需要本机已有 CLI；`prepare` 前须按 [运行准备说明](references/agent-evidence.md) 和 [Agent 案例](competition/agent-cases.md) 建立专用输入目录，输出目录须尚不存在：
+
+```sh
+python -X utf8 scripts/agent_evidence.py probe --out ../eda-probe
+python -X utf8 scripts/agent_evidence.py prepare --case A --inputs ../board-case-a --out ../openai-case-a
+```
+
+由模型实际执行任务、保存原生工程并填写 `run.json` 后，再检查材料：
+
+```sh
+python -X utf8 scripts/agent_evidence.py check ../openai-case-a/run.json
+```
+
+`prepare` 只冻结输入并创建 `not_run` 记录；`check` 检查字段、引用和哈希，不认证电气正确。普通板卡开发无需额外生成比赛材料。
+
+目标与缺项见 [验收表](competition/acceptance.md)，规则来源与开发历史说明见 [比赛适配](references/competition.md)。历史示例、赛期新增工作和实际模型运行分别记录，保留真实提交历史。
+
+## 开发与检查
+
+从仓库根目录运行 Python 回归检查：
+
+```sh
 python -X utf8 -m unittest discover -s scripts -p "test_*.py" -v
 python -X utf8 -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-阅读器浏览器测试另需Playwright Python和Chromium；查看、生成正常交付HTML不需要这些测试依赖：
+阅读器的自动浏览器检查另需 Playwright Python 和本机 Chrome/Edge。将浏览器路径替换为实际可执行文件路径，并使用独立输出目录：
 
-```powershell
-python -X utf8 tests/check_reader_browser.py --browser "本机Chrome或Edge可执行文件" --out "仓库外的测试目录"
+```sh
+python -X utf8 tests/check_reader_browser.py --browser "/path/to/chrome-or-edge" --out ../reader-browser-check
 ```
+
+浏览器检查使用合成电路，剪贴板 API 使用测试桩，不等同于操作系统剪贴板实测。查看和生成正常 HTML 不需要这些浏览器测试依赖。
+
+提交前核对本地文档链接与 Skill 参考路径，检查变更中是否包含私有工程、账号、令牌或采购信息。若环境提供 `skill-creator`，还可使用其 `scripts/quick_validate.py` 校验技能格式。
+
+## 验证边界
+
+HTML/SVG 表达设计，JSON/TEL 描述逻辑连接，SPICE 验证给定模型下的行为；这些产物不能单独证明原生工程已保存、封装已绑定或实板可用。生产交付仍需针对同一版本完成原生保存读回、器件到焊盘映射、ERC/DRC、制造输出和必要的实板测试。
+
+每次交付记录实际检查范围、输入版本和未完成项，区分静态检查、仿真和实测结果。
 
 ## 许可证
 
-本项目采用 [MIT 许可证](LICENSE)。
+原创代码与文档采用 [MIT 许可证](LICENSE)。示例中的第三方内容与来源见 [第三方说明](demos/boat-controller/THIRD_PARTY_NOTICES.md) 和 [来源记录](demos/boat-controller/docs/provenance.json)。
 
 Copyright (c) 2026 春之雪 (C29999)
