@@ -61,6 +61,7 @@ Source 导线不自动吸附；引脚必须位于线段端点，T 接先拆分�
 | [create-schematic.js](../assets/cli/create-schematic.js) | `projectName`，新建会话配合 `--allow-project-change`；复用新工程唯一的默认原理图，不承诺本地工程模式 |
 | [read-schematic.js](../assets/cli/read-schematic.js) | 画布目标模式；返回 `netlist` 与完整 DRC，空器件列表拒绝当成功 |
 | [save-schematic.js](../assets/cli/save-schematic.js) | 画布目标模式；`exportPath` 是新绝对路径，父目录已存在，可选 `format:epro/epro2`；逐阶段记录保存、持久化、导出和写文件 |
+| [resolve-preferred-parts.js](../assets/cli/resolve-preferred-parts.js) | `parts`为[优选索引](preferred-parts.md)中选出的条目；只读批量核对C编号、料号、库绑定及列明属性，同料号去重，不放置器件 |
 
 使用前查本机方法/options，不自动切换全局模式。`save:true` 仍须查磁盘并重开；工程导出需要“工程管理 → 下载工程”权限，遇到拒绝保留错误，不改扩展身份绕过。2026-12-09 本机导出权限错误、独立云会话重开失败，见[实测记录](../competition/evidence/cli-smoke-20261209/README.md)。
 

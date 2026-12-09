@@ -126,6 +126,8 @@ python -X utf8 scripts/lceda_cli.py sessions --out ../eda-log/03-sessions
 
 Use `--cli` with the detected executable when it is not on PATH or when multiple editions exist. The runner records commands, frozen JavaScript/arguments, raw output and hashes; it checks explicit canvas or Source targets and never automatically retries writes. See the [CLI guide](references/cli-runner.md).
 
+Resistors and capacitors prefer **0603 imperial (1608 metric)** unless an existing design, an explicit choice, or electrical/thermal requirements dictate otherwise. The [preferred-parts index](references/preferred-parts.md) contains three historically queried passives and a read-only JavaScript template that deduplicates C codes and checks library identities and listed properties in batches. Reuse results for repeated parts within a task; this index is not an importable offline library or proof of electrical suitability or pin-to-pad mapping.
+
 The [December 9, 2026 native smoke test](competition/evidence/cli-smoke-20261209/README.md) verified resistor placement, Source wires, two expected pin/net changes and native region rendering. Project export failed with a permission error, independent reopening failed, and two dangling-wire warnings remain. This is not a completed board or an A/B/C model acceptance run.
 
 ### Generate an interactive schematic

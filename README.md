@@ -132,7 +132,9 @@ python -X utf8 scripts/lceda_cli.py sessions --out ../eda-log/03-sessions
 
 不在 PATH 时，后续命令添加 `--cli "检测返回的executable路径"`。同时安装国内/国际版时按任务选择，不能混用会话。支持 API/格式查询、独立打开副本、明确目标执行 JS、参数与日志冻结、业务失败和超时识别。Source API 可用工程/原理图/页三段身份定位；画布 API 可检查活动工程及页面。
 
-调用方式、三个 JS 模板和错误处理见 [CLI入口](references/cli-runner.md)。检测器取自官方 `easyeda/easyeda-cli-skill` 固定提交，保留 [Apache-2.0与来源](third_party/easyeda-cli/UPSTREAM.md)，不替换本技能的设计和验收流程。
+调用方式、JS 模板和错误处理见 [CLI入口](references/cli-runner.md)。检测器取自官方 `easyeda/easyeda-cli-skill` 固定提交，保留 [Apache-2.0与来源](third_party/easyeda-cli/UPSTREAM.md)，不替换本技能的设计和验收流程。
+
+电阻、电容默认优先 **0603（英制，1608公制）**，已有工程或明确指定优先；电气/热条件不满足时说明封装例外。[优选器件索引](references/preferred-parts.md) 已收录三种有历史查询证据的阻容，并提供按C编号去重、批量核对库身份和参数的只读JS模板。同料号在本次任务内复用查询结果；索引不是原生离线库，也不代表本板电气或焊盘映射已通过。
 
 2026-12-09 已通过真实客户端完成 R1 放置、Source 连线、逐脚网表读回和原生区域渲染，准确检出两处预期改动。工程导出遇到权限错误，独立会话重开失败，DRC保留两条悬空端告警。见 [CLI实测记录](competition/evidence/cli-smoke-20261209/README.md)，这项小测试不计作真实小板 A/B/C 通过。
 
@@ -383,6 +385,8 @@ python -X utf8 scripts/lceda_cli.py sessions --out ../eda-log/03-sessions
 ```
 
 Use `--cli` with the detected executable when it is not on PATH or when multiple editions exist. The runner records commands, frozen JavaScript/arguments, raw output and hashes; it checks explicit canvas or Source targets and never automatically retries writes. See the [CLI guide](references/cli-runner.md).
+
+Resistors and capacitors prefer **0603 imperial (1608 metric)** unless an existing design, an explicit choice, or electrical/thermal requirements dictate otherwise. The [preferred-parts index](references/preferred-parts.md) contains three historically queried passives and a read-only JavaScript template that deduplicates C codes and checks library identities and listed properties in batches. Reuse results for repeated parts within a task; this index is not an importable offline library or proof of electrical suitability or pin-to-pad mapping.
 
 The [December 9, 2026 native smoke test](competition/evidence/cli-smoke-20261209/README.md) verified resistor placement, Source wires, two expected pin/net changes and native region rendering. Project export failed with a permission error, independent reopening failed, and two dangling-wire warnings remain. This is not a completed board or an A/B/C model acceptance run.
 
