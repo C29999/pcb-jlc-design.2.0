@@ -104,6 +104,16 @@ For an existing project, specify a scope such as reviewing schematics and footpr
 
 Documentation, HTML generation, and netlist comparison can run offline. Editing native projects requires a local JLCEDA Pro installation and a working CLI/MCP connection. This repository does not distribute the EDA application or connection bridge. See [JLCEDA operations](references/lceda-operations.md) for connection, saving, and readback procedures.
 
+### What does a one-sentence board request deliver?
+
+A request such as "Make an 8051 LED chaser board" starts a workflow whose default endpoint is **a completed schematic and placed PCB, ready for routing**. The agent selects a documented MCU variant for the actual requirements and resolves critical power, interface and programming ambiguities. Resistors and capacitors still prefer 0603; the 8051 family name does not establish a package or pinout.
+
+The handoff includes an editable native project with schematic, placed PCB and library dependencies; HTML architecture and interactive schematic pages; SVG and connection data; BOM and pin-to-pad mapping; native netlists, placement screenshots, reports, source and operation logs. Board outline, rules, footprints, networks and placement must be implemented and independently reopened before declaring this stage complete. Expected unrouted nets remain; routing, copper pours, final DRC and manufacturing review are still required.
+
+New CLI templates support first import into an empty PCB, placement with baseline checks, native pad/ratline/DRC readback, and saving every schematic page plus the PCB before whole-project export. See the [routing-stage handoff guide](references/ready-for-routing.md) for parameters and acceptance criteria. Circuit decisions and placement planning still require actual engineering work.
+
+This update has offline software checks only. No LED chaser board was tested; previously observed export-permission and independent-reopen failures remain pending validation. Reliable end-to-end native delivery has not yet been demonstrated.
+
 ### Improve the Skill through user testing
 
 You can specify: "Only update the Skill; I will test and report problems." The agent updates instructions, templates, or scripts, performs agreed offline checks, and delivers the revised version. Native EDA, browser, or hardware checks assigned to the user remain pending user retest. Describe the action, expected behavior, and observed result; include any available error, screenshot, or log without having to complete a reporting form.
