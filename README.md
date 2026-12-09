@@ -120,6 +120,12 @@ skills/
 
 本轮仅完成技能维护和离线软件检查，未测试流水灯板；历史导出权限与独立重开问题仍待实际环境复测，尚不承诺“一句话稳定完成原生板卡交付”。
 
+### 布局与布线方法
+
+[PCB实施流程](references/pcb.md) 已加入从实际板卡学习并提炼的方法：根据真实引脚与网络确定器件朝向和通道，按电源脚及回流安排去耦，核对网络类/差分对/时序组的成员与有效规则，再按授权范围分组扇出、分层布线、补长和读回。用 [布线计划模板](assets/routing-plan.md) 记录约束来源、计划、实际结果和长度/时延统计覆盖。
+
+简单控制板只应用相关步骤；阻容仍优先0603，不继承参考板的层数、细线宽或小封装。默认“待布线”交付只进行布局与通道规划。此次增加的是技能指令和记录模板，未新增自动布线算法，也未进行新的原生板卡或实板验证。
+
 ### 由用户测试，按反馈改进 Skill
 
 可以直接指定“只修改 Skill，我来测试并反馈”。Agent 根据问题修改技能、模板或脚本，完成约定范围内的离线检查并交付更新版本；原生 EDA、浏览器或实板测试按分工由用户执行，结果标为待用户复测。反馈时说明做了什么、预期结果和实际现象即可，已有报错、截图或日志可一起提供，无需先填完整材料。
@@ -399,6 +405,12 @@ The handoff includes an editable native project with schematic, placed PCB and l
 New CLI templates support first import into an empty PCB, placement with baseline checks, native pad/ratline/DRC readback, and saving every schematic page plus the PCB before whole-project export. See the [routing-stage handoff guide](references/ready-for-routing.md) for parameters and acceptance criteria. Circuit decisions and placement planning still require actual engineering work.
 
 This update has offline software checks only. No LED chaser board was tested; previously observed export-permission and independent-reopen failures remain pending validation. Reliable end-to-end native delivery has not yet been demonstrated.
+
+### Placement and routing methods
+
+The [PCB workflow](references/pcb.md) now includes methods distilled from an inspected board: use actual pins and nets to choose component orientation and routing corridors, place decoupling around supply pins and return paths, verify net-class/differential-pair/timing-group membership and effective rules, then fan out, route by group and layer, tune lengths, and read back within the authorized scope. The [routing-plan template](assets/routing-plan.md) records constraint sources, plans, actual results, and length/delay measurement coverage.
+
+Simple controllers use only relevant steps. Resistors and capacitors still prefer 0603; reference-board layer counts, fine tracks, and small packages are not defaults. The default ready-for-routing handoff stops after placement and corridor planning. These changes improve instructions and record templates; they add no autorouting algorithm and have not undergone new native-board or hardware validation.
 
 ### Improve the Skill through user testing
 

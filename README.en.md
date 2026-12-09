@@ -114,6 +114,12 @@ New CLI templates support first import into an empty PCB, placement with baselin
 
 This update has offline software checks only. No LED chaser board was tested; previously observed export-permission and independent-reopen failures remain pending validation. Reliable end-to-end native delivery has not yet been demonstrated.
 
+### Placement and routing methods
+
+The [PCB workflow](references/pcb.md) now includes methods distilled from an inspected board: use actual pins and nets to choose component orientation and routing corridors, place decoupling around supply pins and return paths, verify net-class/differential-pair/timing-group membership and effective rules, then fan out, route by group and layer, tune lengths, and read back within the authorized scope. The [routing-plan template](assets/routing-plan.md) records constraint sources, plans, actual results, and length/delay measurement coverage.
+
+Simple controllers use only relevant steps. Resistors and capacitors still prefer 0603; reference-board layer counts, fine tracks, and small packages are not defaults. The default ready-for-routing handoff stops after placement and corridor planning. These changes improve instructions and record templates; they add no autorouting algorithm and have not undergone new native-board or hardware validation.
+
 ### Improve the Skill through user testing
 
 You can specify: "Only update the Skill; I will test and report problems." The agent updates instructions, templates, or scripts, performs agreed offline checks, and delivers the revised version. Native EDA, browser, or hardware checks assigned to the user remain pending user retest. Describe the action, expected behavior, and observed result; include any available error, screenshot, or log without having to complete a reporting form.

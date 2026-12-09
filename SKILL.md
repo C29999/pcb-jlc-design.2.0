@@ -30,7 +30,7 @@ license: MIT
 | 生成或修改方案/原理图 HTML | **必读 [统一HTML交付](references/html-delivery.md)**，使用随包模板 | 与示例相同的左侧导航、单张整板图、模块黑框、同网高亮与复制 |
 | 接入或操作嘉立创专业版 | [嘉立创操作](references/lceda-operations.md) | 新查询的会话和对象、受控编辑、保存及读回证据 |
 | 直接用命令行开发、执行JS或排查CLI失败 | [CLI入口与模板](references/cli-runner.md) | 检测客户端、明确会话/Source目标、执行回执及失败状态 |
-| 布局、规则、走线、铺铜、丝印 | [PCB实施](references/pcb.md) | 与本轮范围一致的原生PCB、规则及前后差异检查 |
+| 布局、规则、走线、铺铜、丝印 | [PCB实施](references/pcb.md) | 按真实引脚与回路布局、网络分组与通道计划、原生PCB及前后读回；按需填 [布线计划](assets/routing-plan.md) |
 | 静态核对、仿真、投板准备、调试 | [验证与交付](references/verification.md) | 分层验证结论、完整输出或明确的未完成项 |
 | 打样可行性、器件重叠、样板装配或首板测试 | **必读 [打样与样板验证](references/prototype-validation.md)**，涉及PCB时同时读 [PCB实施](references/pcb.md) | 同版资料、独立装配检查、具体问题定位图、阶段判据和未测项 |
 | 需要自动比较网表 | [只读网表工具](references/netlist-audit.md) | 逐引脚变化、缺失器件、网络及属性差异报告 |
