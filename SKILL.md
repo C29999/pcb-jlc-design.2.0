@@ -37,7 +37,7 @@ license: MIT
 | 嘉立创AI比赛、参赛改进、模型复现或提交检查 | [比赛适配](references/competition.md)，再读实际设计阶段参考 | 立项边界、目标验收表、至少三个案例、模型与原生工程证据、视频提纲及缺项 |
 | 需要复盘某个旧项目 | 将旧项目作为独立案例读取 | 只提取决策方法和检查点，不把旧板参数带入新板 |
 
-不必每次加载全部参考。新项目可复制 [项目工作记录](assets/project-record.md)，按需使用 [引脚映射表](assets/pin-map.csv)、[BOM选型表](assets/bom.csv)、[交付记录](assets/handoff.md)。只填已知事实；未知填“待确认”及关闭条件。
+不必每次加载全部参考。新项目可复制 [项目工作记录](assets/project-record.md)，按需使用 [引脚映射表](assets/pin-map.csv)、[物理脚与封装焊盘表](assets/pin-pad-map.csv)、[BOM选型表](assets/bom.csv)、[交付记录](assets/handoff.md)。选型按身份、库/映射、电气和机械分别记状态，未入PCB器件不能从清单消失；布局按当前板框和真实端点安排，分开检查单条长飞线、交叉及阻容排列。具体方法见选型/PCB参考，只填已知事实；未知填“待确认”及关闭条件。
 
 打样任务可直接使用 [检查提示词](assets/prototype-review-prompts.md) 与 [样板测试记录模板](assets/prototype-test-record.md)。维护这部分技能时先使用提示词中的“借案例改技能”入口；测试模板中的四项结论分别由对应证据支持，未执行的样板测试保留“待实测”。需要理解装配漏检的具体教训时，读 [C15/C16底层重叠案例](references/cases/2026-12-09-bottom-overlap.md)；案例位号和参数只属于该版本。
 

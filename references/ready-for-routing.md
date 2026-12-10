@@ -23,7 +23,7 @@
 | `native/本板工程.epro2` 或完整 `native/本板工程.eprj3/` | 可编辑的原理图、关联PCB、真实器件封装和库依赖；已按本板保存并独立重开验证。可另附客户端实际支持的 `.epro` 导出 |
 | `design/方案.html`、`design/原理图.html` 及CSS/JS | 本地可读方案与交互原理图，沿用左侧导航；原理图是一张整板SVG，黑框分区、完整MCU引脚、真实阻容连线、跨模块同网高亮/端点定位/复制 |
 | `design/board.svg`、`design/connections.json` | 同一版本的独立整板图与连接数据；保留生成源码 |
-| `tables/BOM.csv`、`tables/pin-map.csv` | 完整料号、值、封装、采购编号/选型状态，以及逻辑脚→物理脚→焊盘映射；未知字段保持未知 |
+| `tables/BOM.csv`、`tables/pin-map.csv`、`tables/pin-pad-map.csv` | 选型各维状态、值/额定、GPIO分配及物理脚组→符号脚→实际焊盘映射；记录应转与已入PCB的差集，未知字段保持未知 |
 | `evidence/schematic-netlist.json`、`evidence/pcb-netlist.json` | 原生读回网表，保留原始响应和明确的字段转换；逐脚核对，不只比较数量 |
 | `evidence/pcb-readback.json`、原生截图、`检查报告.md` | 实际器件位置/面/角度、焊盘网络、板框/孔/禁布区、规则、DRC全部分组、预期未布线网络和重开结果 |
 | `README.md`、`source/`、`logs/` | 打开方式、已选参数与依据、Skill/客户端版本、生成及操作源码、回执、未测项和下一步；不含密钥 |
@@ -52,7 +52,19 @@
 {"schematicUuid":"原理图实体UUID","expectedComponents":[{"designator":"本板位号","uniqueId":"该实例的真实Unique ID"}]}
 ```
 
-`place-pcb.js` 的 `moves[].before` 直接复制 `read-pcb.js` 中对应器件的完整 `placement` 对象，`after` 只写目标 `x/y/rotation/layer`。例如结构为 `{"coordinateSystem":"data-mil","apply":false,"moves":[{"before":实际placement对象,"after":{"x":目标X,"y":目标Y}}]}`。坐标必须是API数据原点和mil，界面原点先通过当前坐标转换接口换算；不把屏幕像素或mm直接传入。锁定器件先按本轮授权单独处理；模板不自动解锁。
+`place-pcb.js` 的参数现在必须带 `baseline.document` 和 `baseline.source`，分别复制同次成功 `read-pcb.js` 返回的 `document` 和完整 `source`；不要传CLI外层回执、哈希摘要或截断源码。`moves[].before` 复制该快照对应器件的完整 `placement` 对象，`after` 只写计划目标 `x/y/rotation/layer`。组装关系如下，`snapshot` 是已审阅的读回结果，`plannedMoves` 是据此制定的移动列表：
+
+```javascript
+const args = {
+  coordinateSystem: 'data-mil', apply: false,
+  baseline: {document: snapshot.document, source: snapshot.source},
+  moves: plannedMoves
+};
+```
+
+参数写入JSON文件，通过 `--args-file` 传入；完整源码可能很长，不直接拼到命令行。坐标必须是API数据原点和mil，界面原点先通过当前坐标转换接口换算；不把屏幕像素或mm直接传入。锁定器件先按本轮授权单独处理；模板不自动解锁。
+
+模板在预检和逐次写入前比对源码，因此待移动器件未变但板框、固定邻件或源码中规则变化，也会停止旧计划。每次自身修改读回通过后更新本批的源码基线；`apply:false` 成功不保证稍后的 `apply:true` 仍可执行，旧参数文件缺少基线会被拒绝。冲突后读取当前工程并重新评估目标位置，不机械地换上新source重放。此检查不是原子事务锁，不能排除正在执行一次修改/读回期间的并发编辑，也不覆盖源码之外的外部规则；小批执行后仍需整板差异、几何、规则和网络复核。部分失败保留已尝试/已读回列表，不自动回滚或重试。
 
 ```json
 {"schematicUuid":"原理图实体UUID","pcbUuid":"PCB UUID","exportPath":"D:/本板交付/native/新的本板工程.epro2","format":"epro2"}

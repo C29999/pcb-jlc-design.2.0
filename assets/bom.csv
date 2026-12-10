@@ -1,2 +1,2 @@
-ref,category,manufacturer,mpn,supplier_part,footprint,device,symbol,status,assembly,evidence
-,,,,,,,,,,
+ref,category,manufacturer,mpn,supplier_part,footprint,device,symbol,status,assembly,evidence,stable_id,value,package_name,electrical_conditions,identity_status,library_status,mapping_status,electrical_status,mechanical_status,pcb_expected,pcb_presence,open_items
+,,,,,,,,,,,,,,,,,,,,,,

@@ -63,7 +63,7 @@ Source 导线不自动吸附；引脚必须位于线段端点，T 接先拆分�
 | [save-schematic.js](../assets/cli/save-schematic.js) | 画布目标模式；`exportPath` 是新绝对路径，父目录已存在，可选 `format:epro/epro2`；逐阶段记录保存、持久化、导出和写文件 |
 | [resolve-preferred-parts.js](../assets/cli/resolve-preferred-parts.js) | `parts`为[优选索引](preferred-parts.md)中选出的条目；只读批量核对C编号、料号、库绑定及列明属性，同料号去重，不放置器件 |
 | [sync-pcb.js](../assets/cli/sync-pcb.js) | 配对的新空PCB首次导入；显式 `schematicUuid` 和 `expectedComponents`，核对Board及实例身份，不用于已有PCB局部ECO |
-| [place-pcb.js](../assets/cli/place-pcb.js) | `coordinateSystem:data-mil`、`apply`、`moves`；按读回的完整旧值应用位置/面/角度，拒绝解锁、旧值变化和网络变化，不自动布线 |
+| [place-pcb.js](../assets/cli/place-pcb.js) | `coordinateSystem:data-mil`、`apply`、`baseline:{document,source}`、`moves`；绑定同次PCB读回，源码/身份或旧值变化即停止，保留部分失败记录，不自动解锁或布线 |
 | [read-pcb.js](../assets/cli/read-pcb.js) | PCB画布目标；读取源码、器件/真实焊盘、网表、规则、全部分页飞线、完整DRC；缺项/不完整结果保留失败状态 |
 | [save-board-project.js](../assets/cli/save-board-project.js) | 单板工程的 `schematicUuid`、`pcbUuid`；保存所有原理图页和PCB，再可选导出到新绝对 `exportPath`，`format` 默认 `epro2`；文件与重开仍须另验 |
 

@@ -124,7 +124,17 @@ The workflow and planning template also cover assembly processes, termination pl
 
 Selected sections and key figures from ten user-provided PDFs inform two conditional guides: [power loops and sensing](references/pcb-power-layout.md) and [high-speed channels](references/pcb-high-speed.md). They cover switching loops versus SW nodes, feedback/Kelvin pickup and thermal paths, channel budgets, local skew compensation, via stubs and pad discontinuities. Optional planning fields record the evidence. Simple LED boards do not inherit PCIe rules; 0603 imperial remains the passive preference, with documented exceptions for specific high-speed parts.
 
-The [reading record](references/layout-routing-library.md) lists page coverage, versions, SHA-256 fingerprints, translation discrepancies and scope limits. One CAJ file remains unread. Source PDFs/CAJ are not redistributed. This update changes instructions and templates only; validation covers format, links and installation consistency, with no demo, native EDA, simulation or hardware tests.
+The [reading record](references/layout-routing-library.md) lists page coverage, versions, SHA-256 fingerprints, translation discrepancies and scope limits. One CAJ file remains unread. Source PDFs/CAJ are not redistributed. That literature review changed instructions and record templates only; its checks covered format, links and installation consistency, with no demo, native EDA, simulation or hardware tests.
+
+### Placement and selection improvements from the FOC case
+
+The user's FOC transcript and existing R05/R06/R08 reports inform a [case review](references/cases/2026-12-10-foc-layout-selection.md) and these changes:
+
+- **Selection:** distinguish the full orderable MPN, manufacturer package and EDA binding. The [BOM template](assets/bom.csv) separates identity, mapping, electrical and mechanical status from expected/actual PCB presence. A [pin-to-pad table](assets/pin-pad-map.csv) covers merged pads and standalone wire pads. Passives still prefer 0603; case-specific power parts and operating conditions are not defaults.
+- **Placement:** plan against the current user-defined outline and actual pins; validate one repeated channel before replicating it. Compare critical endpoints, individual long ratlines, crossings/congestion and passive alignment separately, including regressions. Space underneath modules needs height and through-hole evidence; direct wire connections need real nets and soldering access.
+- **Code:** `place-pcb.js` now requires `baseline.document/source` and stops stale plans when source-visible constraints such as the outline or fixed neighbours change. Partial failures retain attempt records without replay. Existing argument files must follow the [updated contract](references/ready-for-routing.md#模板参数); source checks are not an atomic concurrency lock.
+
+All 26 PCB-template offline checks passed, including six new regression tests. Format, links and CSV structure are checked; installed files are hash-checked after synchronization. No FOC project edits, demos, native EDA, simulations or hardware tests were performed. Historical reports do not count as new native or competition acceptance; actual placement results await user retesting.
 
 ### Improve the Skill through user testing
 

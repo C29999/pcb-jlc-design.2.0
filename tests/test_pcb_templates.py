@@ -15,7 +15,7 @@ const schematic={uuid:'sch',parentProjectUuid:'project',parentBoardName:'board',
 const pcb={uuid:'pcb',parentProjectUuid:'project',parentBoardName:'board'};
 const data={primitiveId:'u1',designator:'U1',uniqueId:'unique1',component:{uuid:'device',libraryUuid:'lib'},
   footprint:{uuid:'fp',libraryUuid:'lib'},layer:1,x:100,y:200,rotation:0,primitiveLock:false};
-let states=[data], padNet='GND';
+let states=[data], padNet='GND', source='observed PCB source';
 const fields={primitiveId:'PrimitiveId',designator:'Designator',uniqueId:'UniqueId',
   component:'Component',footprint:'Footprint',layer:'Layer',x:'X',y:'Y',rotation:'Rotation',primitiveLock:'PrimitiveLock'};
 function comp(state) {
@@ -38,14 +38,14 @@ const eda={
  sch_SourceDocument:{waitForPersistReady:async()=>({ok:true,value:{notApplicable:true}})},
  pcb_PrimitiveComponent:{getAll:async()=>states.map(comp),get:async id=>{const s=states.find(s=>s.primitiveId===id);return s&&comp(s);},
    getAllPinsByPrimitiveId:async id=>pads(id),
-   modify:async(id,props)=>{calls.push(['modify',id,props]);Object.assign(states.find(s=>s.primitiveId===id),props);return comp(states.find(s=>s.primitiveId===id));}},
+   modify:async(id,props)=>{calls.push(['modify',id,props]);Object.assign(states.find(s=>s.primitiveId===id),props);source+='|move:'+id;return comp(states.find(s=>s.primitiveId===id));}},
  pcb_Document:{getRatlines:async options=>({items:[],hasMore:false,total:0}),
    importChanges:async(...args)=>{calls.push(['import',...args]);states=[data];return true;},
    save:async()=>{calls.push(['save',active.uuid]);return true;}},
  pcb_Net:{getNetlist:async()=>JSON.stringify({components:{u1:{props:{Designator:'U1'}}}})},
  pcb_Drc:{getCurrentRuleConfiguration:async()=>({clearance:{enabled:true}}),
    checkDetailed:async()=>({state:'failed',failedItems:0,totalCount:1,violations:[{rule:'unconnected'}],groups:[{name:'unconnected',count:1}]})},
- sys_FileManager:{getDocumentSource:async()=> 'observed PCB source',
+ sys_FileManager:{getDocumentSource:async()=>source,
    getProjectFileByProjectUuid:async(...args)=>{calls.push(['export',...args]);return {name:'board.epro2',size:12};}},
  sys_FileSystem:{saveFileToFileSystem:async(path,file)=>{calls.push(['write',path]);return true;}}
 };
@@ -79,7 +79,74 @@ catch(e){error=e.message;}console.log(JSON.stringify({result,error,calls}));})()
 
     def moves(self, apply=True):
         return {"coordinateSystem": "data-mil", "apply": apply,
+                "baseline": {"document": {"uuid": "pcb", "parentProjectUuid": "project", "documentType": 3},
+                             "source": "observed PCB source"},
                 "moves": [{"before": PLACEMENT, "after": {"x": 300, "y": 400}}]}
+
+    def test_placement_requires_source_and_document_baseline(self):
+        for baseline in [None, {}, {"document": {"uuid": "pcb"}, "source": "observed PCB source"},
+                         {"document": {"uuid": "pcb", "parentProjectUuid": "other", "documentType": 3},
+                          "source": "observed PCB source"}]:
+            with self.subTest(baseline=baseline):
+                args = self.moves()
+                args["baseline"] = baseline
+                out = self.run_template("place-pcb.js", args=args)
+                self.assertFalse(out["result"]["ok"])
+                self.assertEqual(out["result"]["stage"], "baseline")
+                self.assertEqual(out["calls"], [])
+
+    def test_outline_or_fixed_neighbour_change_blocks_unchanged_moving_part(self):
+        for change in ["outline resized", "fixed neighbour moved", "rules changed"]:
+            for apply in [False, True]:
+                with self.subTest(change=change, apply=apply):
+                    out = self.run_template("place-pcb.js", "source=" + json.dumps(change) + ";", self.moves(apply))
+                    self.assertFalse(out["result"]["ok"])
+                    self.assertEqual(out["result"]["attempts"], [])
+                    self.assertEqual(out["calls"], [])
+
+    def test_source_change_during_preflight_blocks_all_writes(self):
+        out = self.run_template("place-pcb.js", """
+const originalPins=eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId;
+eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId=async id=>{source='user resized board';return originalPins(id);};
+""", self.moves())
+        self.assertFalse(out["result"]["ok"])
+        self.assertEqual(out["calls"], [])
+
+    def test_multiple_moves_advance_source_without_rejecting_own_edits(self):
+        args = self.moves()
+        second = {**PLACEMENT, "primitiveId": "u2", "designator": "U2", "uniqueId": "unique2"}
+        args["moves"].append({"before": second, "after": {"rotation": 90}})
+        out = self.run_template("place-pcb.js", "states.push(" + json.dumps(second) + ");", args)
+        self.assertTrue(out["result"]["ok"])
+        self.assertEqual(out["result"]["attempts"], ["u1", "u2"])
+        self.assertEqual(len(out["result"]["changed"]), 2)
+
+    def test_external_edit_between_moves_stops_remaining_batch(self):
+        args = self.moves()
+        second = {**PLACEMENT, "primitiveId": "u2", "designator": "U2", "uniqueId": "unique2"}
+        args["moves"].append({"before": second, "after": {"x": 500}})
+        setup = "states.push(" + json.dumps(second) + ");" + """
+const originalGet=eda.pcb_PrimitiveComponent.get;
+eda.pcb_PrimitiveComponent.get=async id=>{
+ if(id==='u2' && calls.some(c=>c[0]==='modify')) source+='|user moved fixed connector';
+ return originalGet(id);
+};
+"""
+        out = self.run_template("place-pcb.js", setup, args)
+        self.assertFalse(out["result"]["ok"])
+        self.assertEqual(out["result"]["stage"], "recheck")
+        self.assertEqual(out["result"]["attempts"], ["u1"])
+        self.assertEqual(len(out["calls"]), 1)
+
+    def test_missing_source_after_write_reports_partial_change(self):
+        out = self.run_template("place-pcb.js", """
+const original=eda.pcb_PrimitiveComponent.modify;
+eda.pcb_PrimitiveComponent.modify=async(...a)=>{const result=await original(...a);source='';return result;};
+""", self.moves())
+        self.assertFalse(out["result"]["ok"])
+        self.assertEqual(out["result"]["stage"], "readback")
+        self.assertEqual(out["result"]["attempts"], ["u1"])
+        self.assertEqual(len(out["result"]["changed"]), 1)
 
     def test_read_keeps_all_ratline_pages_and_unconnected_drc(self):
         out = self.run_template("read-pcb.js", """

@@ -1,4 +1,5 @@
-// Apply an observed placement plan without changing nets, identities or locks.
+// Apply a plan bound to an observed PCB document and its complete source.
+// No atomic compare-and-swap is available: use small batches and review readback.
 // Coordinates are API data-origin mil. No automatic placement or routing.
 const args = __CLI__.args;
 if (args.coordinateSystem !== 'data-mil' || typeof args.apply !== 'boolean' ||
@@ -31,9 +32,27 @@ async function guard() {
   if (active?.uuid !== current.uuid || active.parentProjectUuid !== current.parentProjectUuid)
     throw new Error('Active document changed');
 }
-let stage = 'preflight';
+let stage = 'baseline';
 const changed = [], attempts = [], nets = new Map(), seen = new Set();
+let expectedSource;
+async function sourceUnchanged() {
+  await guard();
+  const actual = await eda.sys_FileManager.getDocumentSource();
+  await guard();
+  if (actual !== expectedSource)
+    throw new Error('PCB source baseline changed; read current constraints and replan');
+}
 try {
+  const b = args.baseline;
+  if (!b?.document || b.document.documentType !== 3 ||
+      typeof b.document.uuid !== 'string' || !b.document.uuid ||
+      typeof b.document.parentProjectUuid !== 'string' || !b.document.parentProjectUuid ||
+      b.document.uuid !== current.uuid || b.document.parentProjectUuid !== current.parentProjectUuid ||
+      typeof b.source !== 'string' || !b.source.trim())
+    throw new Error('Require baseline.document and baseline.source from the same successful read-pcb snapshot');
+  expectedSource = b.source;
+  await sourceUnchanged();
+  stage = 'preflight';
   for (const move of args.moves) {
     const b = move?.before, a = move?.after;
     if (!b || !a || typeof b.primitiveId !== 'string' || !b.primitiveId || seen.has(b.primitiveId) ||
@@ -51,6 +70,8 @@ try {
     if (canonical(actual) !== canonical(b)) throw new Error('Placement baseline changed: ' + b.primitiveId);
     nets.set(b.primitiveId, await padNets(b.primitiveId));
   }
+  // Includes changes to board outline, fixed neighbours and source-visible rules.
+  await sourceUnchanged();
   if (!args.apply) return {ok: true, applied: false, count: args.moves.length, document: current};
   for (const move of args.moves) {
     const id = move.before.primitiveId;
@@ -59,6 +80,7 @@ try {
     if (canonical(placement(await eda.pcb_PrimitiveComponent.get(id))) !== canonical(move.before) ||
         canonical(await padNets(id)) !== canonical(nets.get(id)))
       throw new Error('Component or pad nets changed before write: ' + id);
+    await sourceUnchanged();
     stage = 'modify';
     attempts.push(id); // A throw may follow a partial editor change.
     await eda.pcb_PrimitiveComponent.modify(id, move.after);
@@ -69,11 +91,20 @@ try {
         canonical(await padNets(id)) !== canonical(nets.get(id)))
       throw new Error('Placement or pad-net readback mismatch: ' + id);
     changed.push(actual);
+    // Advance only after verified own writes. This is not a transaction lock;
+    // concurrent edits during modify/readback still require whole-board review.
+    expectedSource = await eda.sys_FileManager.getDocumentSource();
+    await guard();
+    if (typeof expectedSource !== 'string' || !expectedSource.trim())
+      throw new Error('PCB source missing after write');
   }
+  await sourceUnchanged();
   return {ok: true, applied: true, changed, attempts, document: current,
-          scope: 'Specified positions applied and pad nets preserved. Check clearance, body geometry, routability and save.'};
+          scope: 'Specified positions applied and pad nets preserved. Source checks are not an atomic lock. Review the whole-board diff, clearance, body geometry and routability before saving.'};
 } catch (error) {
   return {ok: false, stage, changed, attempts, document: current,
           error: {name: error.name, message: error.message},
-          recovery: 'Partial changes may exist. Read back; do not replay the whole plan or overwrite user edits.'};
+          recovery: attempts.length
+            ? 'Partial changes may exist. Read back; do not replay the whole plan or overwrite user edits.'
+            : 'No write attempted. Read the current PCB and replan affected moves; do not only replace the baseline to bypass a conflict.'};
 }
