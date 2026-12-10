@@ -128,6 +128,10 @@ skills/
 
 结合用户提供的PCB经验文章，进一步补齐装配工艺、端接位置、热与敏感区域、测试可达性、串扰检查和覆铜后复验，并同步到布线计划模板。固定线宽/孔径/间距需按本板条件确认；资料读取状态、原厂核对依据与未采纳的经验值见 [来源与适用边界](references/layout-routing-sources.md)。
 
+已按重点章节学习用户提供的10份PDF，并核对关键布局图，新增 [电源回路与采样布局](references/pcb-power-layout.md) 和 [高速通道布局](references/pcb-high-speed.md)：区分开关换流回路与SW节点、检查反馈/Kelvin取样和热路径，按通道分段核对损耗、局部失配、过孔残桩与焊盘不连续。布线计划增加相应可选记录，普通流水灯板不套用PCIe规则；0603英制仍为阻容偏好，高速例外需有具体依据。
+
+[资料学习记录](references/layout-routing-library.md) 列出阅读页码、版本、SHA-256和未采用的经验值，注明中英译文差异、样章范围及论文混页。1份CAJ尚未取得正文，未算作已学习；原PDF/CAJ不上传仓库。本次只更新技能与模板，验证范围为格式、引用和同步一致性，未运行demo、原生EDA、仿真或实板测试。
+
 ### 由用户测试，按反馈改进 Skill
 
 可以直接指定“只修改 Skill，我来测试并反馈”。Agent 根据问题修改技能、模板或脚本，完成约定范围内的离线检查并交付更新版本；原生 EDA、浏览器或实板测试按分工由用户执行，结果标为待用户复测。反馈时说明做了什么、预期结果和实际现象即可，已有报错、截图或日志可一起提供，无需先填完整材料。
@@ -234,6 +238,9 @@ python -X utf8 scripts/check_native_archive.py
 | [references/lceda-operations.md](references/lceda-operations.md) | 原生 EDA 接入、编辑、保存与读回 |
 | [references/cli-runner.md](references/cli-runner.md) | 直接调用CLI、Source目标核对、JS模板和执行日志 |
 | [references/pcb.md](references/pcb.md) | 布局、叠层、规则、布线与丝印 |
+| [references/pcb-power-layout.md](references/pcb-power-layout.md) | 开关电源回路、反馈、热路径与Kelvin采样 |
+| [references/pcb-high-speed.md](references/pcb-high-speed.md) | 高速通道、局部匹配、过孔与焊盘不连续 |
+| [references/layout-routing-library.md](references/layout-routing-library.md) | 本地资料阅读范围、文件指纹与适用边界 |
 | [references/verification.md](references/verification.md) | 静态检查、仿真、实板验证与交付 |
 | [references/prototype-validation.md](references/prototype-validation.md) | 同版制造资料、双面装配、首板测试与问题关闭流程；附 [记录模板](assets/prototype-test-record.md) 与 [维护/审查提示词](assets/prototype-review-prompts.md) |
 | [references/netlist-audit.md](references/netlist-audit.md) | JSON 网表比较工具 |
@@ -416,6 +423,10 @@ Simple controllers use only relevant steps. Resistors and capacitors still prefe
 
 The workflow and planning template also cover assembly processes, termination placement, thermal and sensitive regions, test access, coupling checks, and verification after copper fill. Article-based trace, hole, and spacing values require board-specific justification. See [sources and applicability](references/layout-routing-sources.md) for reading status, manufacturer references, and heuristics that were not adopted as defaults.
 
+Selected sections and key figures from ten user-provided PDFs inform two conditional guides: [power loops and sensing](references/pcb-power-layout.md) and [high-speed channels](references/pcb-high-speed.md). They cover switching loops versus SW nodes, feedback/Kelvin pickup and thermal paths, channel budgets, local skew compensation, via stubs and pad discontinuities. Optional planning fields record the evidence. Simple LED boards do not inherit PCIe rules; 0603 imperial remains the passive preference, with documented exceptions for specific high-speed parts.
+
+The [reading record](references/layout-routing-library.md) lists page coverage, versions, SHA-256 fingerprints, translation discrepancies and scope limits. One CAJ file remains unread. Source PDFs/CAJ are not redistributed. This update changes instructions and templates only; validation covers format, links and installation consistency, with no demo, native EDA, simulation or hardware tests.
+
 ### Improve the Skill through user testing
 
 You can specify: "Only update the Skill; I will test and report problems." The agent updates instructions, templates, or scripts, performs agreed offline checks, and delivers the revised version. Native EDA, browser, or hardware checks assigned to the user remain pending user retest. Describe the action, expected behavior, and observed result; include any available error, screenshot, or log without having to complete a reporting form.
@@ -519,6 +530,9 @@ The build uses the lockfile's `jsdom` development dependency. Simulations additi
 | [references/html-delivery.md](references/html-delivery.md) | HTML/SVG templates, data contract, and acceptance checks |
 | [references/lceda-operations.md](references/lceda-operations.md) | Native EDA connection, editing, saving, and readback |
 | [references/pcb.md](references/pcb.md) | Placement, stackup, rules, routing, and silkscreen |
+| [references/pcb-power-layout.md](references/pcb-power-layout.md) | Switching loops, feedback, thermal paths and Kelvin sensing |
+| [references/pcb-high-speed.md](references/pcb-high-speed.md) | High-speed channels, local matching, vias and pad discontinuities |
+| [references/layout-routing-library.md](references/layout-routing-library.md) | Local reading coverage, fingerprints and applicability |
 | [references/verification.md](references/verification.md) | Static checks, simulations, hardware tests, and handoff |
 | [references/prototype-validation.md](references/prototype-validation.md) | Manufacturing revisions, checks on both assembly sides, first-board tests, and issue closure; includes a [record template](assets/prototype-test-record.md) and [maintenance/review prompts](assets/prototype-review-prompts.md) |
 | [references/netlist-audit.md](references/netlist-audit.md) | JSON netlist comparison tool |
