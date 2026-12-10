@@ -120,6 +120,8 @@ The [PCB workflow](references/pcb.md) now includes methods distilled from an ins
 
 Simple controllers use only relevant steps. Resistors and capacitors still prefer 0603; reference-board layer counts, fine tracks, and small packages are not defaults. The default ready-for-routing handoff stops after placement and corridor planning. These changes improve instructions and record templates; they add no autorouting algorithm and have not undergone new native-board or hardware validation.
 
+The workflow and planning template also cover assembly processes, termination placement, thermal and sensitive regions, test access, coupling checks, and verification after copper fill. Article-based trace, hole, and spacing values require board-specific justification. See [sources and applicability](references/layout-routing-sources.md) for reading status, manufacturer references, and heuristics that were not adopted as defaults.
+
 ### Improve the Skill through user testing
 
 You can specify: "Only update the Skill; I will test and report problems." The agent updates instructions, templates, or scripts, performs agreed offline checks, and delivers the revised version. Native EDA, browser, or hardware checks assigned to the user remain pending user retest. Describe the action, expected behavior, and observed result; include any available error, screenshot, or log without having to complete a reporting form.

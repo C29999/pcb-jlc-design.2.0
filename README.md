@@ -126,6 +126,8 @@ skills/
 
 简单控制板只应用相关步骤；阻容仍优先0603，不继承参考板的层数、细线宽或小封装。默认“待布线”交付只进行布局与通道规划。此次增加的是技能指令和记录模板，未新增自动布线算法，也未进行新的原生板卡或实板验证。
 
+结合用户提供的PCB经验文章，进一步补齐装配工艺、端接位置、热与敏感区域、测试可达性、串扰检查和覆铜后复验，并同步到布线计划模板。固定线宽/孔径/间距需按本板条件确认；资料读取状态、原厂核对依据与未采纳的经验值见 [来源与适用边界](references/layout-routing-sources.md)。
+
 ### 由用户测试，按反馈改进 Skill
 
 可以直接指定“只修改 Skill，我来测试并反馈”。Agent 根据问题修改技能、模板或脚本，完成约定范围内的离线检查并交付更新版本；原生 EDA、浏览器或实板测试按分工由用户执行，结果标为待用户复测。反馈时说明做了什么、预期结果和实际现象即可，已有报错、截图或日志可一起提供，无需先填完整材料。
@@ -411,6 +413,8 @@ This update has offline software checks only. No LED chaser board was tested; pr
 The [PCB workflow](references/pcb.md) now includes methods distilled from an inspected board: use actual pins and nets to choose component orientation and routing corridors, place decoupling around supply pins and return paths, verify net-class/differential-pair/timing-group membership and effective rules, then fan out, route by group and layer, tune lengths, and read back within the authorized scope. The [routing-plan template](assets/routing-plan.md) records constraint sources, plans, actual results, and length/delay measurement coverage.
 
 Simple controllers use only relevant steps. Resistors and capacitors still prefer 0603; reference-board layer counts, fine tracks, and small packages are not defaults. The default ready-for-routing handoff stops after placement and corridor planning. These changes improve instructions and record templates; they add no autorouting algorithm and have not undergone new native-board or hardware validation.
+
+The workflow and planning template also cover assembly processes, termination placement, thermal and sensitive regions, test access, coupling checks, and verification after copper fill. Article-based trace, hole, and spacing values require board-specific justification. See [sources and applicability](references/layout-routing-sources.md) for reading status, manufacturer references, and heuristics that were not adopted as defaults.
 
 ### Improve the Skill through user testing
 
