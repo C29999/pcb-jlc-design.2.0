@@ -122,6 +122,8 @@ skills/
 
 ### 布局与布线方法
 
+新板沿用用户的机械偏好：**板框尽可能小，四角各一个M3螺钉固定孔**。先预留四孔及螺钉头、垫圈、支柱和工具空间，再在电气、散热、可布性与装配约束内缩板；记录最终尺寸、面积及继续缩小的限制。成品孔径和公差按五金与加工条件确定，不把M3直接当成3.0mm孔。已有机壳/板框/孔位约定优先；具体流程与原生孔读回要求见 [机械布局规则](references/pcb.md#紧凑板框与四角m3固定孔)。此次更新规则与记录模板，尚未通过实际板卡验证。
+
 [PCB实施流程](references/pcb.md) 已加入从实际板卡学习并提炼的方法：根据真实引脚与网络确定器件朝向和通道，按电源脚及回流安排去耦，核对网络类/差分对/时序组的成员与有效规则，再按授权范围分组扇出、分层布线、补长和读回。用 [布线计划模板](assets/routing-plan.md) 记录约束来源、计划、实际结果和长度/时延统计覆盖。
 
 简单控制板只应用相关步骤；阻容仍优先0603，不继承参考板的层数、细线宽或小封装。默认“待布线”交付只进行布局与通道规划。此次增加的是技能指令和记录模板，未新增自动布线算法，也未进行新的原生板卡或实板验证。
@@ -426,6 +428,8 @@ New CLI templates support first import into an empty PCB, placement with baselin
 This update has offline software checks only. No LED chaser board was tested; previously observed export-permission and independent-reopen failures remain pending validation. Reliable end-to-end native delivery has not yet been demonstrated.
 
 ### Placement and routing methods
+
+New boards follow the user's mechanical preference: **make the outline as compact as practical and place one M3 screw mounting hole at each of the four corners**. Reserve fastener and tool clearance before reducing the outline, while preserving electrical, thermal, routing and assembly requirements. Record final dimensions, area and the constraints preventing further reduction. Choose finished hole diameter and tolerance from the actual hardware and fabrication conditions; M3 does not directly specify a 3.0 mm hole. Existing enclosure, outline and hole-position requirements take precedence. See the [mechanical placement workflow](references/pcb.md#紧凑板框与四角m3固定孔) for native-hole readback and handoff requirements. This change updates instructions and record templates; actual board validation remains pending.
 
 The [PCB workflow](references/pcb.md) now includes methods distilled from an inspected board: use actual pins and nets to choose component orientation and routing corridors, place decoupling around supply pins and return paths, verify net-class/differential-pair/timing-group membership and effective rules, then fan out, route by group and layer, tune lengths, and read back within the authorized scope. The [routing-plan template](assets/routing-plan.md) records constraint sources, plans, actual results, and length/delay measurement coverage.
 
