@@ -104,6 +104,22 @@ For an existing project, specify a scope such as reviewing schematics and footpr
 
 Documentation, HTML generation, and netlist comparison can run offline. Editing native projects requires a local JLCEDA Pro installation and a working CLI/MCP connection. This repository does not distribute the EDA application or connection bridge. See [JLCEDA operations](references/lceda-operations.md) for connection, saving, and readback procedures.
 
+### Two PCB delivery modes
+
+Copy one prompt and replace the three bracketed fields.
+
+**Mode 1 — Review the design before opening EasyEDA Pro**
+
+```text
+Use $pcb-jlc-design to design a board for [purpose and functions], powered by [voltage and source], with [dimensions, connector locations, or reference image]. First work offline and send me an HTML schematic of the whole board and a PCB placement sketch. Show the board outline, mounting holes, connectors, and orientation of key components. Wait for my explicit approval before opening EasyEDA Pro. Then create the native schematic and PCB, finish placement, routing, and copper pours, and run the design checks.
+```
+
+**Mode 2 — Complete the board in one pass**
+
+```text
+Use $pcb-jlc-design to design a board for [purpose and functions], powered by [voltage and source], with [dimensions, connector locations, or reference image]. Start directly in EasyEDA Pro. Use subagents for part selection, schematic design, placement, routing, and copper pours. Save and reopen the project, verify the netlist, and review the DRC results. Deliver the editable native project, HTML schematic, BOM, and check results.
+```
+
 ### What does a one-sentence board request deliver?
 
 A request such as "Make an 8051 LED chaser board" starts a workflow whose default endpoint is **a completed schematic and placed PCB, ready for routing**. The agent selects a documented MCU variant for the actual requirements and resolves critical power, interface and programming ambiguities. Resistors and capacitors still prefer 0603; the 8051 family name does not establish a package or pinout.
