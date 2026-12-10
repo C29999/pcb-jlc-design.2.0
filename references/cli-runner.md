@@ -64,10 +64,36 @@ Source 导线不自动吸附；引脚必须位于线段端点，T 接先拆分�
 | [resolve-preferred-parts.js](../assets/cli/resolve-preferred-parts.js) | `parts`为[优选索引](preferred-parts.md)中选出的条目；只读批量核对C编号、料号、库绑定及列明属性，同料号去重，不放置器件 |
 | [sync-pcb.js](../assets/cli/sync-pcb.js) | 配对的新空PCB首次导入；显式 `schematicUuid` 和 `expectedComponents`，核对Board及实例身份，不用于已有PCB局部ECO |
 | [place-pcb.js](../assets/cli/place-pcb.js) | `coordinateSystem:data-mil`、`apply`、`baseline:{document,source}`、`moves`；绑定同次PCB读回，源码/身份或旧值变化即停止，保留部分失败记录，不自动解锁或布线 |
+| [autoroute-widths.js](../assets/cli/autoroute-widths.js) | 用逐网线宽和适用层启动原生自动布线，按作业回执跟踪结果。参数见下方“逐网线宽” |
+| [route-widths.js](../assets/cli/route-widths.js) | 已知折线路径时，按计划取宽绘制线段。传 `coordinateSystem:"data-mil"`、`apply`、同次读回的 `baseline:{document,source}`、`allowedNets`、`widthPlan` 和 `routes:[{net,layerId,points:[[x,y],...]}]`。先用 `apply:false` 预检 |
 | [read-pcb.js](../assets/cli/read-pcb.js) | PCB画布目标；读取源码、器件/真实焊盘、网表、规则、全部分页飞线、完整DRC；缺项/不完整结果保留失败状态 |
 | [save-board-project.js](../assets/cli/save-board-project.js) | 单板工程的 `schematicUuid`、`pcbUuid`；保存所有原理图页和PCB，再可选导出到新绝对 `exportPath`，`format` 默认 `epro2`；文件与重开仍须另验 |
 
 上述PCB模板配合 `--expect-project` **和** `--expect-document` 使用；新板从已配对空PCB导入后继续完成板框、规则与布局，不能停在导入状态。参数示例和整包验收见 [待布线交付](ready-for-routing.md)。`getProjectFileByProjectUuid` 第二参数只是文件名，原 `save-schematic.js` 也导出整工程，但它只主动保存当前原理图，不能代替整板保存流程。
+
+### 逐网线宽
+
+由设计智能体根据本板原理图、器件工况和叠层生成条件文件，只向用户确认缺少的关键输入。下例用于演示输入和单位。单根 VCC 铜线的预算为 50 mV，回流路径另算。
+
+```json
+{
+  "minWidthMil": 4,
+  "constraints": {
+    "SDA": {"kind": "signal"},
+    "VCC": {"kind": "power", "layerId": 1, "layerType": "external", "copperUm": 35, "currentA": 1, "ambientC": 25, "temperatureRiseC": 10, "lengthMm": 50, "maxDropV": 0.05}
+  }
+}
+```
+
+```powershell
+python -X utf8 scripts/plan_trace_widths.py conditions.json --pcb pcb-readback.json --out widths.json
+```
+
+这里的 `--pcb` 取 [read-pcb.js](../assets/cli/read-pcb.js) 成功读回的同版原生数据。离线方案已有完整网名清单时，可在输入中给出 `"nets":["SDA","VCC"]` 并省略 `--pcb`。计算器为每个网输出一行。上述工况下，SDA 为 6 mil，VCC 的 IPC-2221 经验温升估算约为 11.83 mil，按热态铜电阻估算的直流压降下限约为 20.54 mil，向上取整后为 21 mil。实际载流能力仍取决于叠层、邻铜和散热环境。
+
+显式铜线回流使用 `kind:"return"` 和同样的工况字段。受控阻抗线使用 `kind:"impedance"`，填写真实 `layerId`、经确认的 `widthMil` 及 `source`。普通信号已有专用规则时也可填写 `widthMil` 和 `source`。退出码 0 表示全部定宽，1 表示计划内有未定项（`widthMil:null` 并附原因），2 表示输入无效。计划中出现待定网时，可先布本轮范围内已定宽的网。
+
+原生自动布线用 `baseline:{document,source}` 绑定当前 PCB，`plan` 传入完整线宽计划，`scopeNets` 列出本轮要布的网，`layerIds` 列出实际允许的信号层。选中差分对时同时包含两端成员，用 `pairGapsMil` 按原生差分对名称传入核实过的边缘间距（mil）。先传 `action:"preview"` 查验网络类，再用 `action:"start"` 启动。每次用 `{action:"status", receipt:启动返回的receipt}` 跟踪同一作业，直到 `done:true`。作业终态、失败网和实际铜线读回均需核对，保存后按 [逐网定宽与布线](pcb.md#逐网定宽与布线) 复验。
 
 使用前查本机方法/options，不自动切换全局模式。`save:true` 仍须查磁盘并重开；工程导出需要“工程管理 → 下载工程”权限，遇到拒绝保留错误，不改扩展身份绕过。2026-12-09 本机导出权限错误、独立云会话重开失败，见[实测记录](../competition/evidence/cli-smoke-20261209/README.md)。
 
