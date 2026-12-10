@@ -117,13 +117,13 @@ skills/
 **模式一：先审阅方案，确认后进入嘉立创**
 
 ```text
-用 $pcb-jlc-design 设计【用途与功能】板，供电【电压与来源】，布局要求【尺寸、接口位置或参考图】。先离线交付 HTML 整板原理图和 PCB 布局参考图，标出板框、固定孔、接口及关键器件朝向，交给我审阅。等我明确确认后，再接入嘉立创 EDA，绘制原生原理图和 PCB，完成布局、布线、覆铜及检查。
+用 $pcb-jlc-design 设计【用途与功能】板，供电【电压与来源】，布局要求【尺寸、接口位置或参考图】。先离线交付 HTML 整板原理图和 PCB 布局参考图，标出板框、固定孔、接口及关键器件朝向，交给我审阅。等我明确确认后，再接入嘉立创 EDA，绘制原生原理图和 PCB，完成布局并设置逐网线宽规则。交付检查后的待布线工程，由我手动布线。
 ```
 
 **模式二：一步到位**
 
 ```text
-用 $pcb-jlc-design 设计【用途与功能】板，供电【电压与来源】，布局要求【尺寸、接口位置或参考图】。直接接入嘉立创 EDA，调用子智能体协作完成选型、原理图、PCB 布局、布线和覆铜。保存并重开工程，核对网表与 DRC，交付可编辑的原生工程、HTML 原理图、BOM 和检查结果。
+用 $pcb-jlc-design 设计【用途与功能】板，供电【电压与来源】，布局要求【尺寸、接口位置或参考图】。直接接入嘉立创 EDA，调用子智能体完成选型、原理图和 PCB 布局。普通信号首选 6 mil，按工况设置其他网络的线宽规则，交给我手动布线。保存并重开工程，核对网表与 DRC，交付可编辑的原生工程、HTML 原理图、BOM 和检查结果。
 ```
 
 ### 一句话制作一块板，会交付什么？
@@ -440,13 +440,13 @@ Copy one prompt and replace the three bracketed fields.
 **Mode 1 — Review the design before opening EasyEDA Pro**
 
 ```text
-Use $pcb-jlc-design to design a board for [purpose and functions], powered by [voltage and source], with [dimensions, connector locations, or reference image]. First work offline and send me an HTML schematic of the whole board and a PCB placement sketch. Show the board outline, mounting holes, connectors, and orientation of key components. Wait for my explicit approval before opening EasyEDA Pro. Then create the native schematic and PCB, finish placement, routing, and copper pours, and run the design checks.
+Use $pcb-jlc-design to design a board for [purpose and functions], powered by [voltage and source], with [dimensions, connector locations, or reference image]. First work offline and send me an HTML schematic of the whole board and a PCB placement sketch. Show the board outline, mounting holes, connectors, and orientation of key components. Wait for my explicit approval before opening EasyEDA Pro. Then create the native schematic and PCB, finish placement, assign the trace width rules, and check the board. Hand it over for me to route manually.
 ```
 
 **Mode 2 — Complete the board in one pass**
 
 ```text
-Use $pcb-jlc-design to design a board for [purpose and functions], powered by [voltage and source], with [dimensions, connector locations, or reference image]. Start directly in EasyEDA Pro. Use subagents for part selection, schematic design, placement, routing, and copper pours. Save and reopen the project, verify the netlist, and review the DRC results. Deliver the editable native project, HTML schematic, BOM, and check results.
+Use $pcb-jlc-design to design a board for [purpose and functions], powered by [voltage and source], with [dimensions, connector locations, or reference image]. Start directly in EasyEDA Pro. Use subagents for part selection, schematic design, and placement. Set the preferred width of ordinary signals to 6 mil and assign widths to other nets from their design conditions. I will route the board manually. Save and reopen the project, verify the netlist, and review the DRC results. Deliver the editable native project, HTML schematic, BOM, and check results.
 ```
 
 ### What does a one-sentence board request deliver?

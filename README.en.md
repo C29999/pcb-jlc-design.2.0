@@ -111,13 +111,13 @@ Copy one prompt and replace the three bracketed fields.
 **Mode 1 — Review the design before opening EasyEDA Pro**
 
 ```text
-Use $pcb-jlc-design to design a board for [purpose and functions], powered by [voltage and source], with [dimensions, connector locations, or reference image]. First work offline and send me an HTML schematic of the whole board and a PCB placement sketch. Show the board outline, mounting holes, connectors, and orientation of key components. Wait for my explicit approval before opening EasyEDA Pro. Then create the native schematic and PCB, finish placement, routing, and copper pours, and run the design checks.
+Use $pcb-jlc-design to design a board for [purpose and functions], powered by [voltage and source], with [dimensions, connector locations, or reference image]. First work offline and send me an HTML schematic of the whole board and a PCB placement sketch. Show the board outline, mounting holes, connectors, and orientation of key components. Wait for my explicit approval before opening EasyEDA Pro. Then create the native schematic and PCB, finish placement, assign the trace width rules, and check the board. Hand it over for me to route manually.
 ```
 
 **Mode 2 — Complete the board in one pass**
 
 ```text
-Use $pcb-jlc-design to design a board for [purpose and functions], powered by [voltage and source], with [dimensions, connector locations, or reference image]. Start directly in EasyEDA Pro. Use subagents for part selection, schematic design, placement, routing, and copper pours. Save and reopen the project, verify the netlist, and review the DRC results. Deliver the editable native project, HTML schematic, BOM, and check results.
+Use $pcb-jlc-design to design a board for [purpose and functions], powered by [voltage and source], with [dimensions, connector locations, or reference image]. Start directly in EasyEDA Pro. Use subagents for part selection, schematic design, and placement. Set the preferred width of ordinary signals to 6 mil and assign widths to other nets from their design conditions. I will route the board manually. Save and reopen the project, verify the netlist, and review the DRC results. Deliver the editable native project, HTML schematic, BOM, and check results.
 ```
 
 ### What does a one-sentence board request deliver?
