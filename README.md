@@ -31,6 +31,7 @@ Choose a language below to read the full guide on this page. Opening one languag
 | 嘉立创原生绘板 | 通过可用 CLI/MCP 操作原生工程，核对器件与封装映射、布局布线、保存及读回 |
 | 一致性检查 | JSON 网表逐引脚比较、SVG 连线几何检查、HTML 交付检查 |
 | 验证与交接 | 静态检查、对应版本的仿真、原生规则检查、运行记录和交付缺项 |
+| 焊接与分组调试 | 双面器件定位、装配顺序、独立的焊接/测试记录及有证据的采购追溯 |
 
 工作流可以从已有阶段继续：
 
@@ -166,6 +167,14 @@ skills/
 
 处理规则见 [反馈修复](references/feedback.md)。流水灯等小板可作为用户自己的测试项目，器件和电气参数按该板确定；无需先运行完整 demo 或比赛案例。软件回归、用户报告和原生/实板验收分别记录。
 
+### 双面焊接助手与逐组测试
+
+[焊接助手指南](references/soldering-assistant.md) 介绍怎样在现有工程网站加入正反面定位、器件高亮、引脚与极性、同网追踪、焊接顺序和进度恢复。每件焊后做无电检查。整组焊齐后核对测试前提，按测点和判据记录结果，装配进度与实测分开保存。
+
+查找料袋或商家时，用位号、完整MPN、封装和C编号关联BOM、分商家清单与订单证据，区分配单、下单、付款、发货和到货。两类任务均有可直接使用的 [提示词](assets/prototype-review-prompts.md) 与 [记录模板](assets/prototype-test-record.md)。
+
+指南和记录模板可在不同板卡间复用。生成 HTML 时需接入目标项目的数据与页面生成代码。硬件测试结果需以实际样板测量为准。
+
 ## 常用工具
 
 以下命令均从仓库根目录执行；`../my-board/`、`before.json` 和 `after.json` 需替换为实际项目路径。输入格式和检查范围见对应说明。
@@ -271,6 +280,7 @@ python -X utf8 scripts/check_native_archive.py
 | [references/layout-routing-library.md](references/layout-routing-library.md) | 本地资料阅读范围、文件指纹与适用边界 |
 | [references/verification.md](references/verification.md) | 静态检查、仿真、实板验证与交付 |
 | [references/prototype-validation.md](references/prototype-validation.md) | 同版制造资料、双面装配、首板测试与问题关闭流程；附 [记录模板](assets/prototype-test-record.md) 与 [维护/审查提示词](assets/prototype-review-prompts.md) |
+| [references/soldering-assistant.md](references/soldering-assistant.md) | 双面焊接页面、装配/测试状态、进度备份、测量指导与采购证据 |
 | [references/netlist-audit.md](references/netlist-audit.md) | JSON 网表比较工具 |
 | [references/agent-evidence.md](references/agent-evidence.md) | 真实模型运行的输入准备与证据检查 |
 | [assets/](assets/) | HTML 阅读器、项目记录、引脚表、BOM 和交接模板 |
@@ -353,6 +363,7 @@ Most detailed guides and demo pages are currently in Chinese. This README provid
 | Native JLCEDA implementation | Native project operations through an available CLI/MCP connection, component and footprint mapping, placement, routing, saving, and readback |
 | Consistency checks | Pin-by-pin JSON netlist comparison, SVG wire geometry checks, and HTML delivery checks |
 | Verification and handoff | Static checks, revision-specific simulations, native rule checks, execution records, and outstanding work |
+| Soldering and staged tests | Two-sided component navigation, assembly order, separate soldering/test records, and evidence-based purchasing traceability |
 
 Start with a new board or continue from an existing stage:
 
@@ -479,6 +490,14 @@ You can specify: "Only update the Skill; I will test and report problems." The a
 
 See the [feedback workflow](references/feedback.md). A small board such as an LED chaser can be the user's test project, with its own confirmed components and electrical parameters. Running the full demo or competition cases is optional. Software regression results, user reports, and native/hardware acceptance are recorded separately.
 
+### Two-sided soldering assistance and staged tests
+
+The [soldering guide](references/soldering-assistant.md) covers both board faces, part and pin details, polarity, net navigation, assembly order and progress recovery. Inspect each part with power off. After a group is complete, check the test prerequisites and record measurements separately from assembly progress.
+
+To find a part bag or supplier, match the designator, full MPN, package and LCSC part number across the BOM, supplier lists and order records. Report allocation, ordering, payment, shipment and receipt separately. Use the [prompts](assets/prototype-review-prompts.md) and [record template](assets/prototype-test-record.md) for either workflow.
+
+Use these instructions and templates with the project’s existing data and page generator. Hardware results require measurements on the actual board.
+
 ## Tools
 
 Run the following commands from the repository root. Replace `../my-board/`, `before.json`, and `after.json` with actual project paths. The linked guides define the input formats and check coverage.
@@ -581,6 +600,7 @@ The build uses the lockfile's `jsdom` development dependency. Simulations additi
 | [references/layout-routing-library.md](references/layout-routing-library.md) | Local reading coverage, fingerprints and applicability |
 | [references/verification.md](references/verification.md) | Static checks, simulations, hardware tests, and handoff |
 | [references/prototype-validation.md](references/prototype-validation.md) | Manufacturing revisions, checks on both assembly sides, first-board tests, and issue closure; includes a [record template](assets/prototype-test-record.md) and [maintenance/review prompts](assets/prototype-review-prompts.md) |
+| [references/soldering-assistant.md](references/soldering-assistant.md) | Two-sided soldering UI, assembly/test state, progress backups, measurement guidance and purchasing evidence |
 | [references/netlist-audit.md](references/netlist-audit.md) | JSON netlist comparison tool |
 | [references/agent-evidence.md](references/agent-evidence.md) | Input preparation and evidence checks for real model runs |
 | [assets/](assets/) | HTML reader, project records, pin tables, BOM, and handoff templates |

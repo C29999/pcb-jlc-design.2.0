@@ -24,6 +24,7 @@ Most detailed guides and demo pages are currently in Chinese. This README provid
 | Native JLCEDA implementation | Native project operations through an available CLI/MCP connection, component and footprint mapping, placement, routing, saving, and readback |
 | Consistency checks | Pin-by-pin JSON netlist comparison, SVG wire geometry checks, and HTML delivery checks |
 | Verification and handoff | Static checks, revision-specific simulations, native rule checks, execution records, and outstanding work |
+| Soldering and staged tests | Two-sided component navigation, assembly order, separate soldering/test records, and evidence-based purchasing traceability |
 
 Start with a new board or continue from an existing stage:
 
@@ -160,6 +161,14 @@ You can specify: "Only update the Skill; I will test and report problems." The a
 
 See the [feedback workflow](references/feedback.md). A small board such as an LED chaser can be the user's test project, with its own confirmed components and electrical parameters. Running the full demo or competition cases is optional. Software regression results, user reports, and native/hardware acceptance are recorded separately.
 
+### Two-sided soldering assistance and staged tests
+
+The [soldering guide](references/soldering-assistant.md) covers both board faces, part and pin details, polarity, net navigation, assembly order and progress recovery. Inspect each part with power off. After a group is complete, check the test prerequisites and record measurements separately from assembly progress.
+
+To find a part bag or supplier, match the designator, full MPN, package and LCSC part number across the BOM, supplier lists and order records. Report allocation, ordering, payment, shipment and receipt separately. Use the [prompts](assets/prototype-review-prompts.md) and [record template](assets/prototype-test-record.md) for either workflow.
+
+Use these instructions and templates with the project’s existing data and page generator. Hardware results require measurements on the actual board.
+
 ## Tools
 
 Run the following commands from the repository root. Replace `../my-board/`, `before.json`, and `after.json` with actual project paths. The linked guides define the input formats and check coverage.
@@ -262,6 +271,7 @@ The build uses the lockfile's `jsdom` development dependency. Simulations additi
 | [references/layout-routing-library.md](references/layout-routing-library.md) | Local reading coverage, fingerprints and applicability |
 | [references/verification.md](references/verification.md) | Static checks, simulations, hardware tests, and handoff |
 | [references/prototype-validation.md](references/prototype-validation.md) | Manufacturing revisions, checks on both assembly sides, first-board tests, and issue closure; includes a [record template](assets/prototype-test-record.md) and [maintenance/review prompts](assets/prototype-review-prompts.md) |
+| [references/soldering-assistant.md](references/soldering-assistant.md) | Two-sided soldering UI, assembly/test state, progress backups, measurement guidance and purchasing evidence |
 | [references/netlist-audit.md](references/netlist-audit.md) | JSON netlist comparison tool |
 | [references/agent-evidence.md](references/agent-evidence.md) | Input preparation and evidence checks for real model runs |
 | [assets/](assets/) | HTML reader, project records, pin tables, BOM, and handoff templates |
